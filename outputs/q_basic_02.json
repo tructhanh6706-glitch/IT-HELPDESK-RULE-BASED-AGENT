@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-BASIC-02",
+  "query": "Recommend(PC01, RestartRouter)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {},
+      "proof_tree": {
+        "goal": "Recommend(PC01, RestartRouter)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireGatewayInspection(PC01)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectGatewayIssue(PC01)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC01)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "WifiAssociated(PC01)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "GatewayUnreachable(PC01)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R01",
+                "substitution": {
+                  "?d": "PC01"
+                }
+              }
+            ],
+            "rule_id": "R02",
+            "substitution": {
+              "?d": "PC01"
+            }
+          }
+        ],
+        "rule_id": "R03",
+        "substitution": {
+          "?d": "PC01"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)"
+      ],
+      "used_rules": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.2333
+  }
+}
