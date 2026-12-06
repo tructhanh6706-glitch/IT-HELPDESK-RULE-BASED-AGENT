@@ -1,60 +1,71 @@
-# FILE MAP — P06 Đợt 2 / Cả nhóm
+# FILE MAP — P06 Đợt 3 / Cả nhóm
 
-Bản đồ này ghi đường dẫn tương đối tính từ thư mục gốc `P06_Dot2_Nhom4/`.
+Đường dẫn tính từ thư mục gốc `P06_Dot3_Nhom4/`.
 
-## A. Trúc (TV1) — TV1-04 đến TV1-07
+## A. Trúc (TV1)
 
-| File | Folder | Nhiệm vụ | Nội dung |
+| File | Folder | Task | Nội dung |
 |---|---|---|---|
-| `docs/data_dictionary.md` | `docs/` | TV1-04 | Giải thích vocabulary, arity, argument types và ví dụ |
-| `data/knowledge_base/predicates.json` | `data/knowledge_base/` | TV1-04 | 24 predicate dùng chung |
-| `docs/knowledge_base_design.md` | `docs/` | TV1-05 | Thiết kế Horn KB, các nhánh suy luận và lưu ý ngữ nghĩa |
-| `data/knowledge_base/rules.json` | `data/knowledge_base/` | TV1-05 | 20 definite Horn rules |
-| `data/knowledge_base/facts.json` | `data/knowledge_base/` | TV1-06 | 62 unique ground facts |
-| `data/scenarios/all_scenarios.json` | `data/scenarios/` | TV1-06 | 12 ticket scenarios và expected result |
-| `data/queries/basic_queries.json` | `data/queries/` | TV1-06 | Bộ query ground |
-| `data/queries/variable_queries.json` | `data/queries/` | TV1-06 | Bộ query có biến |
-| `docs/input_output_schema.md` | `docs/` | TV1-07 | Giải thích hợp đồng JSON input/output |
-| `schemas/input.schema.json` | `schemas/` | TV1-07 | Schema dữ liệu đầu vào |
-| `schemas/output.schema.json` | `schemas/` | TV1-07 và TV3-02 | Schema kết quả truy vấn dùng chung FC/BC |
-| `examples/input_gateway.json` | `examples/` | TV1-07 | Ví dụ input |
-| `examples/output_gateway_proved.json` | `examples/` | TV1-07 | Output mẫu PROVED |
-| `examples/output_unknown.json` | `examples/` | TV1-07 | Output mẫu UNKNOWN |
-| `examples/output_timeout.json` | `examples/` | TV1-07 | Output mẫu TIMEOUT |
-| `docs/TV1_Dot2_Handoff.md` | `docs/` | TV1-04 → TV1-07 | Bàn giao phần Trúc |
+| `docs/truc/interface_contract.md` | `docs/truc/` | TV1-08 | Contract chữ ký, kiểu dữ liệu, ownership và quy tắc tích hợp |
+| `core/vocabulary.py` | `core/` | TV1-08/09 | Nạp và tra arity từ vocabulary JSON |
+| `core/knowledge_base.py` | `core/` | TV1-09 | Lưu vocabulary, unique ground facts và rules; kiểm tra arity/safe rule |
+| `services/kb_loader.py` | `services/` | TV1-09 | Nạp facts/rules bằng parser và model dùng chung |
+| `docs/truc/core_model_review.md` | `docs/truc/` | TV1-09 | Kết quả review core model và các quyết định đã thống nhất |
+| `tests/test_core_models.py` | `tests/` | TV1-09 (phối hợp) | Equality/hash, substitution composition, standardize-apart |
 
-## B. Mạnh (TV2) — TV2-02 và TV2-03
+## B. Mạnh (TV2)
 
-| File | Folder | Nhiệm vụ | Nội dung |
+| File | Folder | Task | Nội dung |
 |---|---|---|---|
-| `docs/manh/mini_horn_grammar.md` | `docs/manh/` | TV2-02 | Token, EBNF, cú pháp fact/rule/query, ràng buộc và ví dụ đúng/sai |
-| `docs/manh/term_predicate_rule_design.md` | `docs/manh/` | TV2-03 | Hợp đồng Term, Variable, Constant, Predicate và Rule; interface Python đề xuất |
-| `schemas/horn_ast.schema.json` | `schemas/` | TV2-03 | JSON Schema cho AST đã parse |
-| `examples/manh/grammar_and_model_examples.json` | `examples/manh/` | TV2-02, TV2-03 | Ví dụ hợp lệ/không hợp lệ và AST kỳ vọng |
+| `parser/lexer.py` | `parser/` | TV2-04 | Tokenizer có position và lỗi từ vựng |
+| `parser/parser.py` | `parser/` | TV2-05/06 | Recursive-descent parse fact, query, multi-premise rule |
+| `parser/validator.py` | `parser/` | TV2-05/07 | Kiểm tra tên predicate, arity, fact ground và unsafe rule |
+| `core/term.py` | `core/` | TV2-03 reuse | Variable/Constant model |
+| `core/predicate.py` | `core/` | TV1-09/TV2-03 reuse | Predicate structural equality/hash |
+| `core/rule.py` | `core/` | TV1-09/TV2-03 reuse | Definite Horn Rule model |
+| `docs/manh/phase3_parser_implementation.md` | `docs/manh/` | TV2-04 → TV2-07 | Tóm tắt parser, error codes, lệnh test |
+| `tests/test_parser.py` | `tests/` | TV2-04 → TV2-07 | Lexer/parser/validator test cases |
 
-## C. Thư (TV3) — TV3-02
+## C. Thư (TV3)
 
-| File | Folder | Nhiệm vụ | Nội dung |
+| File | Folder | Task | Nội dung |
 |---|---|---|---|
-| `docs/thu/query_result_schema_design.md` | `docs/thu/` | TV3-02 | Hợp đồng QueryResult, status, answers, substitutions, proof tree, used facts/rules và execution time |
-| `schemas/output.schema.json` | `schemas/` | TV3-02 | Schema output chuẩn dùng chung (file do TV1 tạo, TV3 xác nhận/tuân theo) |
-| `examples/thu/query_multiple_answers_proved.json` | `examples/thu/` | TV3-02 | Query biến trả hai substitution/proof khác nhau |
-| `examples/thu/query_unknown.json` | `examples/thu/` | TV3-02 | Query hoàn tất nhưng không có chứng minh → UNKNOWN |
-| `examples/thu/query_timeout.json` | `examples/thu/` | TV3-02 | Query chạm step bound → TIMEOUT kèm error |
+| `inference/backward_chaining.py` | `inference/` | TV3-03 → TV3-06 | Fresh rule variables, SLD, query substitution, deduplicate answers |
+| `explanation/proof_tree.py` | `explanation/` | TV3-04/05 | FACT/RULE proof nodes, serialization and used facts/rules |
+| `core/substitution.py` | `core/` | TV3-05 (shared) | Apply and compose substitution |
+| `core/unification.py` | `core/` | Dependency for TV3-04; TV2 shared | Unify term/predicate; returns substitution or failure |
+| `docs/thu/phase3_backward_chaining_implementation.md` | `docs/thu/` | TV3-03 → TV3-06 | Thuật toán, phase boundary, command test |
+| `tests/test_backward_chaining.py` | `tests/` | TV3-03 → TV3-06 | Ground/variable query, multiple answers, UNKNOWN/TIMEOUT |
 
-## D. File điều phối và kiểm tra chung
+## D. Shared / inherited files
+
+| File / folder | Nội dung |
+|---|---|
+| `data/knowledge_base/` | Phase-2 predicates, facts, rules authored by Trúc |
+| `data/scenarios/`, `data/queries/` | 12 ticket scenarios and query fixtures |
+| `schemas/` | Input, output and AST JSON schemas |
+| `examples/` | Phase-2 input/output and member examples |
+| `outputs/phase3/` | Runtime result JSON generated during verification |
+| `validation_report_phase3.json` | Test/validation summary |
+| `README.md` | Install, test, demo and phase boundary |
+| `pyproject.toml`, `requirements.txt` | Project/test dependencies |
+| `.gitignore` | Ignore Python cache, venv and secrets |
+| `MANIFEST.json` | SHA-256 manifest for packaged files |
+
+## E. Work not claimed complete
+
+Forward Chaining/fixpoint/provenance, full FC inference façade, enhanced loop detection/memoization, completed CLI and benchmark remain later-phase tasks. The current `core/unification.py` is the shared primitive needed by the TV3 SLD module; it does not mark TV2's later dedicated unification integration/test task as complete.
+
+## F. Chạy lại và minh chứng kiểm thử
 
 | File | Folder | Nội dung |
 |---|---|---|
-| `README.md` | Gốc | Hướng dẫn gói bàn giao cả nhóm |
-| `docs/FILE_MAP.md` | `docs/` | Bản đồ file theo thành viên/nhiệm vụ |
-| `validation_report.json` | Gốc | Kết quả kiểm tra bộ data Trúc |
-| `validation_report_group.json` | Gốc | Kết quả kiểm tra schema AST và output fixtures Mạnh/Thư |
-| `MANIFEST.json` | Gốc | SHA-256 phục vụ kiểm tra tính toàn vẹn |
-
-## E. Quy tắc sử dụng khi đưa vào repository
-
-- Giữ nguyên một bộ `data/knowledge_base/` và một bộ `schemas/output.schema.json`; không nhân bản thành phiên bản riêng theo thành viên.
-- Mọi thay đổi predicate hoặc arity phải cập nhật đồng thời data dictionary, predicates JSON, facts, rules, scenarios và test.
-- Mọi thay đổi output phải cập nhật schema chung và toàn bộ ví dụ trong `examples/` và `examples/thu/`.
-- `schemas/horn_ast.schema.json` là schema của AST parser sau khi parse, không thay thế `schemas/input.schema.json` (định dạng file input của hệ thống).
+| `scripts/run_phase3_examples.py` | `scripts/` | Chạy lại mọi query có `strategy=backward` và validate output schema |
+| `outputs/phase3/q_basic_01.json` | `outputs/phase3/` | Query ground SuspectGatewayIssue(PC01) |
+| `outputs/phase3/q_basic_02.json` | `outputs/phase3/` | Query ground Recommend(PC01, RestartRouter) |
+| `outputs/phase3/q_var_01.json` | `outputs/phase3/` | Query biến trả 5 thiết bị |
+| `outputs/phase3/q_var_02.json` | `outputs/phase3/` | Query biến trả 2 recommendation |
+| `outputs/phase3/q_var_03.json` | `outputs/phase3/` | Query biến trả 7 ticket |
+| `outputs/phase3/q_unknown_01.json` | `outputs/phase3/` | Query không chứng minh được → UNKNOWN |
+| `outputs/phase3/run_summary.json` | `outputs/phase3/` | Tổng hợp số lượng đáp án và trạng thái schema |
+| `validation_report_phase3.json` | Gốc | Kết quả pytest, KB load và JSON Schema validation |

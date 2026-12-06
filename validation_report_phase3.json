@@ -1,0 +1,83 @@
+{
+  "project": "P06 - IT Helpdesk Rule-Based Agent",
+  "phase": 3,
+  "verified_on": "2026-12-06",
+  "source_basis": "Phancongchitiet_congviec_AI_N4 (1).xlsx; sheets TRÚC, MANH, THƯ, Kiến trúc Interface, Nguyên tắc kỹ thuật, Test Cases",
+  "task_status": {
+    "TV1-08": "Chờ review",
+    "TV1-09": "Chờ review",
+    "TV2-04": "Chờ review",
+    "TV2-05": "Chờ review",
+    "TV2-06": "Chờ review",
+    "TV2-07": "Chờ review",
+    "TV3-03": "Chờ review",
+    "TV3-04": "Chờ review",
+    "TV3-05": "Chờ review",
+    "TV3-06": "Chờ review"
+  },
+  "checks": {
+    "python_compileall": "PASS",
+    "pytest_collected": 22,
+    "pytest_passed": 22,
+    "knowledge_base": {
+      "predicates": 24,
+      "ground_facts": 62,
+      "rules": 20
+    },
+    "runtime_outputs_validated": 6,
+    "all_runtime_outputs_match_output_schema": true
+  },
+  "runtime_outputs": [
+    {
+      "file": "outputs/phase3/q_basic_01.json",
+      "query_id": "Q-BASIC-01",
+      "status": "PROVED",
+      "answer_count": 1,
+      "schema_valid": true
+    },
+    {
+      "file": "outputs/phase3/q_basic_02.json",
+      "query_id": "Q-BASIC-02",
+      "status": "PROVED",
+      "answer_count": 1,
+      "schema_valid": true
+    },
+    {
+      "file": "outputs/phase3/q_unknown_01.json",
+      "query_id": "Q-UNKNOWN-01",
+      "status": "UNKNOWN",
+      "answer_count": 0,
+      "schema_valid": true
+    },
+    {
+      "file": "outputs/phase3/q_var_01.json",
+      "query_id": "Q-VAR-01",
+      "status": "PROVED",
+      "answer_count": 5,
+      "schema_valid": true
+    },
+    {
+      "file": "outputs/phase3/q_var_02.json",
+      "query_id": "Q-VAR-02",
+      "status": "PROVED",
+      "answer_count": 2,
+      "schema_valid": true
+    },
+    {
+      "file": "outputs/phase3/q_var_03.json",
+      "query_id": "Q-VAR-03",
+      "status": "PROVED",
+      "answer_count": 7,
+      "schema_valid": true
+    }
+  ],
+  "not_claimed_complete": [
+    "Forward Chaining/fixpoint/provenance (later TV2 tasks)",
+    "Advanced visited/memo/loop detection and dedicated bound implementation (later TV3 tasks TV3-07/08)",
+    "Inference facade, integrated query service and finished CLI (later TV1 tasks)"
+  ],
+  "notes": [
+    "core/unification.py is a shared unification primitive used by BC; TV2 full Phase-4 integration and extended test matrix remain pending.",
+    "A search that hits the configured depth/step bound returns TIMEOUT and no partial answers; a normally completed unsuccessful search returns UNKNOWN."
+  ]
+}
