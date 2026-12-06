@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-BOUND-01",
+  "query": "SuspectGatewayIssue(PC01)",
+  "strategy": "backward",
+  "status": "TIMEOUT",
+  "answers": [],
+  "execution": {"time_ms": 1000.0},
+  "error": {
+    "code": "STEP_LIMIT_EXCEEDED",
+    "message": "Query stopped because the configured inference step limit was reached."
+  }
+}
