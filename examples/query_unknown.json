@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-UNKNOWN-01",
+  "query": "SuspectGatewayIssue(PC99)",
+  "strategy": "backward",
+  "status": "UNKNOWN",
+  "answers": [],
+  "execution": {"time_ms": 0.42}
+}
