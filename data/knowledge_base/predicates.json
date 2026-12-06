@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "description": "Predicate vocabulary cho P06 IT Helpdesk Rule-Based Agent; constants và arity thống nhất dùng trong facts, rules và queries.",
+  "conventions": {
+    "predicate_name": "PascalCase",
+    "variable": "Tên biến bắt đầu bằng dấu ?, ví dụ ?d, ?t, ?h.",
+    "constant": "Hằng bắt đầu bằng chữ hoa hoặc đặt trong dấu nháy.",
+    "function_symbols": "Không hỗ trợ trong phiên bản bắt buộc.",
+    "core_logic": "Chỉ definite Horn clauses với predicate dương."
+  },
+  "predicates": [
+    {
+      "name": "NoInternet",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Thiết bị không truy cập được Internet",
+      "example": "NoInternet(PC01)"
+    },
+    {
+      "name": "WifiAssociated",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Thiết bị đã liên kết với mạng Wi-Fi",
+      "example": "WifiAssociated(PC01)"
+    },
+    {
+      "name": "WifiDisconnected",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Thiết bị đang mất kết nối Wi-Fi",
+      "example": "WifiDisconnected(PC03)"
+    },
+    {
+      "name": "GatewayUnreachable",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Không thể truy cập Gateway của thiết bị",
+      "example": "GatewayUnreachable(PC01)"
+    },
+    {
+      "name": "GatewayReachable",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Có thể truy cập Gateway của thiết bị",
+      "example": "GatewayReachable(PC05)"
+    },
+    {
+      "name": "DNSLookupFailed",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Truy vấn/phân giải DNS thất bại trên thiết bị",
+      "example": "DNSLookupFailed(PC02)"
+    },
+    {
+      "name": "NetworkTimeout",
+      "arity": 2,
+      "argument_types": [
+        "DeviceID",
+        "HostID"
+      ],
+      "category": "Observation",
+      "description": "Kết nối từ thiết bị tới host bị timeout",
+      "example": "NetworkTimeout(PC04, Server01)"
+    },
+    {
+      "name": "HasValidIP",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Thiết bị được ghi nhận có địa chỉ IP hợp lệ",
+      "example": "HasValidIP(PC01)"
+    },
+    {
+      "name": "IPAssigned",
+      "arity": 2,
+      "argument_types": [
+        "DeviceID",
+        "IPAddressID"
+      ],
+      "category": "Observation",
+      "description": "Địa chỉ IP được gán cho thiết bị",
+      "example": "IPAssigned(PC01, IP01)"
+    },
+    {
+      "name": "UsesDNS",
+      "arity": 2,
+      "argument_types": [
+        "DeviceID",
+        "DNSServerID"
+      ],
+      "category": "Observation",
+      "description": "Thiết bị sử dụng DNS server được chỉ định",
+      "example": "UsesDNS(PC01, DNS01)"
+    },
+    {
+      "name": "MissingGatewayData",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Observation",
+      "description": "Thông tin Gateway của thiết bị đang thiếu trong ticket",
+      "example": "MissingGatewayData(PC06)"
+    },
+    {
+      "name": "Ticket",
+      "arity": 2,
+      "argument_types": [
+        "TicketID",
+        "DeviceID"
+      ],
+      "category": "Context",
+      "description": "Ticket liên quan đến một thiết bị",
+      "example": "Ticket(T1, PC01)"
+    },
+    {
+      "name": "SuspectGatewayIssue",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Giả thuyết nghi ngờ sự cố Gateway",
+      "example": "SuspectGatewayIssue(PC01)"
+    },
+    {
+      "name": "RequireGatewayInspection",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Cần kiểm tra Gateway",
+      "example": "RequireGatewayInspection(PC01)"
+    },
+    {
+      "name": "SuspectDNSIssue",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Giả thuyết nghi ngờ sự cố DNS",
+      "example": "SuspectDNSIssue(PC02)"
+    },
+    {
+      "name": "RequireDNSCheck",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Cần kiểm tra cấu hình DNS",
+      "example": "RequireDNSCheck(PC02)"
+    },
+    {
+      "name": "SuspectWiFiIssue",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Giả thuyết nghi ngờ sự cố Wi-Fi",
+      "example": "SuspectWiFiIssue(PC03)"
+    },
+    {
+      "name": "RequireWiFiReconnect",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Cần kết nối lại Wi-Fi",
+      "example": "RequireWiFiReconnect(PC03)"
+    },
+    {
+      "name": "SuspectNetworkTimeoutIssue",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Giả thuyết nghi ngờ vấn đề timeout mạng",
+      "example": "SuspectNetworkTimeoutIssue(PC04)"
+    },
+    {
+      "name": "RequireNetworkStabilityCheck",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Cần kiểm tra độ ổn định mạng",
+      "example": "RequireNetworkStabilityCheck(PC04)"
+    },
+    {
+      "name": "SuspectNetworkConfigurationIssue",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Giả thuyết nghi ngờ lỗi cấu hình mạng do quan sát xung đột",
+      "example": "SuspectNetworkConfigurationIssue(PC05)"
+    },
+    {
+      "name": "NeedMoreGatewayData",
+      "arity": 1,
+      "argument_types": [
+        "DeviceID"
+      ],
+      "category": "Derived",
+      "description": "Cần thu thập thêm dữ liệu Gateway",
+      "example": "NeedMoreGatewayData(PC06)"
+    },
+    {
+      "name": "Recommend",
+      "arity": 2,
+      "argument_types": [
+        "DeviceID",
+        "Action"
+      ],
+      "category": "Output",
+      "description": "Đề xuất hành động xử lý cho thiết bị",
+      "example": "Recommend(PC01, RestartRouter)"
+    },
+    {
+      "name": "Flag",
+      "arity": 2,
+      "argument_types": [
+        "TicketID",
+        "Team"
+      ],
+      "category": "Output",
+      "description": "Phân loại/chuyển ticket cho nhóm xử lý",
+      "example": "Flag(T1, NetworkTeam)"
+    }
+  ]
+}

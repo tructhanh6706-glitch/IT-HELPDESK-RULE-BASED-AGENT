@@ -1,0 +1,50 @@
+{
+  "task_scope": [
+    "TV1-04",
+    "TV1-05",
+    "TV1-06",
+    "TV1-07"
+  ],
+  "predicate_count": 24,
+  "rule_count": 20,
+  "ground_fact_count": 62,
+  "unique_ground_fact_count": 62,
+  "scenario_count": 12,
+  "scenario_ids": [
+    "SC01",
+    "SC02",
+    "SC03",
+    "SC04",
+    "SC05",
+    "SC06",
+    "SC07",
+    "SC08",
+    "SC09",
+    "SC10",
+    "SC11",
+    "SC12"
+  ],
+  "all_rules_have_one_positive_head": true,
+  "unsafe_head_variable_errors": [],
+  "fact_and_scenario_predicate_arity_checks": "PASS",
+  "scenario_queries_check": "PASS",
+  "scenario_additional_rules_check": "PASS",
+  "input_schema_example": "PASS",
+  "output_schema_examples": {
+    "PROVED": "PASS",
+    "UNKNOWN": "PASS",
+    "TIMEOUT": "PASS"
+  },
+  "three_rule_inference_paths": [
+    "R01 -> R02 -> R03",
+    "R05 -> R06 -> R07",
+    "R09 -> R10 -> R11",
+    "R13 -> R14 -> R15"
+  ],
+  "notes": [
+    "SC11 additional_rules chi phuc vu kiem thu loop, khong dua vao production ruleset mac dinh.",
+    "PROVED/UNKNOWN/TIMEOUT examples da duoc validate bang JSON Schema.",
+    "Chua co inference engine; day la kiem tra tinh hop le cua bo thiet ke va du lieu."
+  ],
+  "result": "PASS"
+}

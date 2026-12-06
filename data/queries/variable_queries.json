@@ -1,0 +1,19 @@
+{
+  "queries": [
+    {
+      "id": "Q-VAR-01",
+      "expression": "SuspectGatewayIssue(?device)",
+      "strategy": "backward"
+    },
+    {
+      "id": "Q-VAR-02",
+      "expression": "Recommend(PC10, ?action)",
+      "strategy": "backward"
+    },
+    {
+      "id": "Q-VAR-03",
+      "expression": "Flag(?ticket, NetworkTeam)",
+      "strategy": "backward"
+    }
+  ]
+}
