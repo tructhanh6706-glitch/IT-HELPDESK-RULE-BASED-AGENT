@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 12,
+  "note": "Mỗi scenario dùng ruleset chung; additional_rules chỉ dùng cho tình huống kiểm tra chu trình và không thuộc production rule set.",
+  "scenarios": [
+    {
+      "id": "SC01",
+      "title": "Gateway connectivity failure",
+      "purpose": "Chẩn đoán Gateway và đề xuất RestartRouter.",
+      "facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)",
+        "Ticket(T1, PC01)"
+      ],
+      "query": {
+        "id": "Q01",
+        "expression": "Recommend(PC01, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "RestartRouter"
+          }
+        ],
+        "proof_rules": [
+          "R01",
+          "R02",
+          "R03"
+        ]
+      }
+    },
+    {
+      "id": "SC02",
+      "title": "DNS resolution failure",
+      "purpose": "Chẩn đoán DNS và đề xuất kiểm tra DNS.",
+      "facts": [
+        "NoInternet(PC02)",
+        "DNSLookupFailed(PC02)",
+        "Ticket(T2, PC02)"
+      ],
+      "query": {
+        "id": "Q02",
+        "expression": "Recommend(PC02, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CheckDNSSettings"
+          }
+        ],
+        "proof_rules": [
+          "R05",
+          "R06",
+          "R07"
+        ]
+      }
+    },
+    {
+      "id": "SC03",
+      "title": "Wi-Fi disconnected",
+      "purpose": "Chẩn đoán mất kết nối Wi-Fi và đề xuất kết nối lại.",
+      "facts": [
+        "NoInternet(PC03)",
+        "WifiDisconnected(PC03)",
+        "Ticket(T3, PC03)"
+      ],
+      "query": {
+        "id": "Q03",
+        "expression": "Recommend(PC03, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "ReconnectWiFi"
+          }
+        ],
+        "proof_rules": [
+          "R09",
+          "R10",
+          "R11"
+        ]
+      }
+    },
+    {
+      "id": "SC04",
+      "title": "Network timeout",
+      "purpose": "Kiểm tra chuỗi suy luận cho timeout mạng.",
+      "facts": [
+        "NetworkTimeout(PC04, Server01)",
+        "GatewayUnreachable(PC04)",
+        "Ticket(T4, PC04)"
+      ],
+      "query": {
+        "id": "Q04",
+        "expression": "Recommend(PC04, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CheckNetworkStability"
+          }
+        ],
+        "proof_rules": [
+          "R13",
+          "R14",
+          "R15"
+        ]
+      }
+    },
+    {
+      "id": "SC05",
+      "title": "Conflicting Gateway observations",
+      "purpose": "Kiểm tra hai quan sát Gateway trái ngược; không dùng phủ định logic.",
+      "facts": [
+        "GatewayReachable(PC05)",
+        "GatewayUnreachable(PC05)",
+        "NoInternet(PC05)",
+        "Ticket(T5, PC05)"
+      ],
+      "query": {
+        "id": "Q05",
+        "expression": "Recommend(PC05, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CollectGatewayDiagnostics"
+          }
+        ],
+        "proof_rules": [
+          "R16",
+          "R17"
+        ]
+      }
+    },
+    {
+      "id": "SC06",
+      "title": "Missing Gateway information",
+      "purpose": "Kiểm tra biểu diễn thiếu thông tin bằng một observation fact dương.",
+      "facts": [
+        "MissingGatewayData(PC06)",
+        "NoInternet(PC06)",
+        "Ticket(T6, PC06)"
+      ],
+      "query": {
+        "id": "Q06",
+        "expression": "Recommend(PC06, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CollectGatewayData"
+          }
+        ],
+        "proof_rules": [
+          "R18",
+          "R19"
+        ]
+      }
+    },
+    {
+      "id": "SC07",
+      "title": "Duplicate conclusion from multiple rules",
+      "purpose": "R04 và R08 cùng suy ra Flag(T7, NetworkTeam); KB chỉ lưu một ground fact nhưng có thể lưu hai nguồn chứng minh.",
+      "facts": [
+        "NoInternet(PC07)",
+        "WifiAssociated(PC07)",
+        "GatewayUnreachable(PC07)",
+        "DNSLookupFailed(PC07)",
+        "Ticket(T7, PC07)"
+      ],
+      "query": {
+        "id": "Q07",
+        "expression": "Flag(T7, NetworkTeam)",
+        "strategy": "forward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "unique_derived_fact": "Flag(T7, NetworkTeam)",
+        "possible_proof_rules": [
+          "R04",
+          "R08"
+        ],
+        "fact_must_not_be_duplicated": true
+      }
+    },
+    {
+      "id": "SC08",
+      "title": "Three inference layers",
+      "purpose": "Xác nhận chuỗi R01 -> R02 -> R03 tạo khuyến nghị qua ba tầng rule.",
+      "facts": [
+        "NoInternet(PC08)",
+        "WifiAssociated(PC08)",
+        "GatewayUnreachable(PC08)",
+        "Ticket(T8, PC08)"
+      ],
+      "query": {
+        "id": "Q08",
+        "expression": "Recommend(PC08, RestartRouter)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "proof_rules": [
+          "R01",
+          "R02",
+          "R03"
+        ],
+        "minimum_rule_depth": 3
+      }
+    },
+    {
+      "id": "SC09",
+      "title": "Variable query",
+      "purpose": "Truy vấn có biến phải trả phép thế cho thiết bị phù hợp.",
+      "facts": [
+        "NoInternet(PC09)",
+        "WifiAssociated(PC09)",
+        "GatewayUnreachable(PC09)",
+        "Ticket(T9, PC09)"
+      ],
+      "query": {
+        "id": "Q09",
+        "expression": "SuspectGatewayIssue(?device)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?device": "PC09"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SC10",
+      "title": "Multiple distinct answers",
+      "purpose": "Một thiết bị có bằng chứng cả Gateway và DNS; query biến phải trả hai hành động khác nhau.",
+      "facts": [
+        "NoInternet(PC10)",
+        "WifiAssociated(PC10)",
+        "GatewayUnreachable(PC10)",
+        "DNSLookupFailed(PC10)",
+        "Ticket(T10, PC10)"
+      ],
+      "query": {
+        "id": "Q10",
+        "expression": "Recommend(PC10, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "RestartRouter"
+          },
+          {
+            "?action": "CheckDNSSettings"
+          }
+        ],
+        "answer_count": 2
+      }
+    },
+    {
+      "id": "SC11",
+      "title": "Cycle / loop prevention",
+      "purpose": "Hai rule test-only tạo chu trình RequireGatewayInspection -> SuspectGatewayIssue -> RequireGatewayInspection; không có fact nền chứng minh PC11.",
+      "facts": [
+        "Ticket(T11, PC11)"
+      ],
+      "additional_rules": [
+        {
+          "id": "RCYCLE01",
+          "expression": "RequireGatewayInspection(?d) => SuspectGatewayIssue(?d)"
+        }
+      ],
+      "query": {
+        "id": "Q11",
+        "expression": "RequireGatewayInspection(PC11)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "reason": "Chu trình được phát hiện và nhánh không có fact nền; không được lặp vô hạn."
+      }
+    },
+    {
+      "id": "SC12",
+      "title": "Unknown query / insufficient evidence",
+      "purpose": "Không có fact hoặc rule có head DNSLookupFailed cho PC99; không áp dụng Closed World Assumption.",
+      "facts": [
+        "HasValidIP(PC12)",
+        "WifiAssociated(PC12)"
+      ],
+      "query": {
+        "id": "Q12",
+        "expression": "DNSLookupFailed(PC99)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "substitutions": []
+      }
+    }
+  ]
+}

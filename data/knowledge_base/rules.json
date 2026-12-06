@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "logic": "Definite Horn clauses; positive predicates only; one head per rule.",
+  "rule_format": "Rule(body, head); body is conjunction (&); expression uses =>.",
+  "rules": [
+    {
+      "id": "R01",
+      "expression": "NoInternet(?d) & WifiAssociated(?d) & GatewayUnreachable(?d) => SuspectGatewayIssue(?d)",
+      "category": "gateway"
+    },
+    {
+      "id": "R02",
+      "expression": "SuspectGatewayIssue(?d) => RequireGatewayInspection(?d)",
+      "category": "gateway"
+    },
+    {
+      "id": "R03",
+      "expression": "RequireGatewayInspection(?d) => Recommend(?d, RestartRouter)",
+      "category": "gateway"
+    },
+    {
+      "id": "R04",
+      "expression": "SuspectGatewayIssue(?d) & Ticket(?t, ?d) => Flag(?t, NetworkTeam)",
+      "category": "gateway"
+    },
+    {
+      "id": "R05",
+      "expression": "NoInternet(?d) & DNSLookupFailed(?d) => SuspectDNSIssue(?d)",
+      "category": "dns"
+    },
+    {
+      "id": "R06",
+      "expression": "SuspectDNSIssue(?d) => RequireDNSCheck(?d)",
+      "category": "dns"
+    },
+    {
+      "id": "R07",
+      "expression": "RequireDNSCheck(?d) => Recommend(?d, CheckDNSSettings)",
+      "category": "dns"
+    },
+    {
+      "id": "R08",
+      "expression": "SuspectDNSIssue(?d) & Ticket(?t, ?d) => Flag(?t, NetworkTeam)",
+      "category": "dns"
+    },
+    {
+      "id": "R09",
+      "expression": "NoInternet(?d) & WifiDisconnected(?d) => SuspectWiFiIssue(?d)",
+      "category": "wifi"
+    },
+    {
+      "id": "R10",
+      "expression": "SuspectWiFiIssue(?d) => RequireWiFiReconnect(?d)",
+      "category": "wifi"
+    },
+    {
+      "id": "R11",
+      "expression": "RequireWiFiReconnect(?d) => Recommend(?d, ReconnectWiFi)",
+      "category": "wifi"
+    },
+    {
+      "id": "R12",
+      "expression": "SuspectWiFiIssue(?d) & Ticket(?t, ?d) => Flag(?t, WirelessTeam)",
+      "category": "wifi"
+    },
+    {
+      "id": "R13",
+      "expression": "NetworkTimeout(?d, ?h) & GatewayUnreachable(?d) => SuspectNetworkTimeoutIssue(?d)",
+      "category": "timeout"
+    },
+    {
+      "id": "R14",
+      "expression": "SuspectNetworkTimeoutIssue(?d) => RequireNetworkStabilityCheck(?d)",
+      "category": "timeout"
+    },
+    {
+      "id": "R15",
+      "expression": "RequireNetworkStabilityCheck(?d) => Recommend(?d, CheckNetworkStability)",
+      "category": "timeout"
+    },
+    {
+      "id": "R16",
+      "expression": "GatewayReachable(?d) & GatewayUnreachable(?d) => SuspectNetworkConfigurationIssue(?d)",
+      "category": "conflict"
+    },
+    {
+      "id": "R17",
+      "expression": "SuspectNetworkConfigurationIssue(?d) => Recommend(?d, CollectGatewayDiagnostics)",
+      "category": "conflict"
+    },
+    {
+      "id": "R18",
+      "expression": "MissingGatewayData(?d) & NoInternet(?d) => NeedMoreGatewayData(?d)",
+      "category": "missing"
+    },
+    {
+      "id": "R19",
+      "expression": "NeedMoreGatewayData(?d) => Recommend(?d, CollectGatewayData)",
+      "category": "missing"
+    },
+    {
+      "id": "R20",
+      "expression": "SuspectNetworkConfigurationIssue(?d) & Ticket(?t, ?d) => Flag(?t, NetworkTeam)",
+      "category": "conflict"
+    }
+  ]
+}
