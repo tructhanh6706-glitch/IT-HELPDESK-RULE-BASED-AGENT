@@ -40,6 +40,8 @@ class MiniHornParser:
             return Variable(token.value)
         if token.kind == "STRING":
             self._advance()
+            if token.value == "":
+                raise ParseError("INVALID_TERM", "Quoted constants must not be empty.", token.position)
             return Constant(token.value)
         if token.kind == "IDENT":
             if not token.value[0].isupper():

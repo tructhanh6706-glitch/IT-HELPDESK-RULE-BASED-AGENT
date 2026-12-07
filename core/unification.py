@@ -1,8 +1,4 @@
-"""First-order unification helper used by SLD in Phase 3.
-
-The dedicated TV2 Phase-4 work can extend this shared implementation with a full
-unit-test matrix and standardize-apart integration for all inference strategies.
-"""
+"""First-order MGU unification for the mini-Horn term and predicate model."""
 from __future__ import annotations
 from .term import Term, Variable, Constant
 from .predicate import Predicate
@@ -41,7 +37,7 @@ def _unify_terms(left: Term, right: Term, mapping: dict[str, Term]) -> bool:
 
 
 def unify(left: Term | Predicate, right: Term | Predicate) -> Substitution | None:
-    """Return an MGU-like substitution, or None when terms cannot be unified."""
+    """Return a most-general unifier, or None when the inputs cannot unify."""
     mapping: dict[str, Term] = {}
     if isinstance(left, Predicate) and isinstance(right, Predicate):
         if left.name != right.name or left.arity != right.arity:
