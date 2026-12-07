@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "valid": {
+    "facts": [
+      {
+        "expression": "NoInternet(PC01)",
+        "expected_kind": "ground_predicate",
+        "expected_ast": {
+          "kind": "predicate",
+          "name": "NoInternet",
+          "args": [
+            {
+              "kind": "constant",
+              "value": "PC01"
+            }
+          ]
+        }
+      },
+      {
+        "expression": "Ticket(T1, PC01)",
+        "expected_kind": "ground_predicate",
+        "expected_ast": {
+          "kind": "predicate",
+          "name": "Ticket",
+          "args": [
+            {
+              "kind": "constant",
+              "value": "T1"
+            },
+            {
+              "kind": "constant",
+              "value": "PC01"
+            }
+          ]
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "R01",
+        "expression": "NoInternet(?d) & WifiAssociated(?d) & GatewayUnreachable(?d) => SuspectGatewayIssue(?d)",
+        "expected_kind": "rule",
+        "body_count": 3,
+        "head": "SuspectGatewayIssue(?d)",
+        "expected_ast": {
+          "kind": "rule",
+          "rule_id": "R01",
+          "body": [
+            {
+              "kind": "predicate",
+              "name": "NoInternet",
+              "args": [
+                {
+                  "kind": "variable",
+                  "name": "?d"
+                }
+              ]
+            },
+            {
+              "kind": "predicate",
+              "name": "WifiAssociated",
+              "args": [
+                {
+                  "kind": "variable",
+                  "name": "?d"
+                }
+              ]
+            },
+            {
+              "kind": "predicate",
+              "name": "GatewayUnreachable",
+              "args": [
+                {
+                  "kind": "variable",
+                  "name": "?d"
+                }
+              ]
+            }
+          ],
+          "head": {
+            "kind": "predicate",
+            "name": "SuspectGatewayIssue",
+            "args": [
+              {
+                "kind": "variable",
+                "name": "?d"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "R07",
+        "expression": "RequireDNSCheck(?d) => Recommend(?d, CheckDNSSettings)",
+        "expected_kind": "rule",
+        "body_count": 1,
+        "head": "Recommend(?d, CheckDNSSettings)",
+        "expected_ast": {
+          "kind": "rule",
+          "rule_id": "R07",
+          "body": [
+            {
+              "kind": "predicate",
+              "name": "RequireDNSCheck",
+              "args": [
+                {
+                  "kind": "variable",
+                  "name": "?d"
+                }
+              ]
+            }
+          ],
+          "head": {
+            "kind": "predicate",
+            "name": "Recommend",
+            "args": [
+              {
+                "kind": "variable",
+                "name": "?d"
+              },
+              {
+                "kind": "constant",
+                "value": "CheckDNSSettings"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "queries": [
+      "SuspectGatewayIssue(PC01)",
+      "Recommend(PC10, ?action)",
+      "Flag(?ticket, NetworkTeam)"
+    ]
+  },
+  "invalid": [
+    {
+      "expression": "NoInternet(?d)",
+      "context": "fact",
+      "expected_error": "FACT_NOT_GROUND",
+      "reason": "Fact không được chứa biến."
+    },
+    {
+      "expression": "NoInternet(?d) => SuspectGatewayIssue(?x)",
+      "context": "rule",
+      "expected_error": "UNSAFE_RULE",
+      "reason": "Biến ?x ở head không xuất hiện trong body."
+    },
+    {
+      "expression": "NoInternet(PC01) => SuspectGatewayIssue(PC01) & RequireGatewayInspection(PC01)",
+      "context": "rule",
+      "expected_error": "INVALID_RULE_SHAPE",
+      "reason": "Rule chỉ được có một head."
+    },
+    {
+      "expression": "NoInternet(PC01) | WifiAssociated(PC01) => SuspectGatewayIssue(PC01)",
+      "context": "rule",
+      "expected_error": "UNEXPECTED_TOKEN",
+      "reason": "Không hỗ trợ OR."
+    },
+    {
+      "expression": "NoInternet(f(PC01))",
+      "context": "query",
+      "expected_error": "INVALID_TERM",
+      "reason": "Không hỗ trợ function symbols."
+    },
+    {
+      "expression": "Ticket(T1)",
+      "context": "fact",
+      "expected_error": "ARITY_MISMATCH",
+      "reason": "Ticket có arity 2 trong vocabulary dùng chung."
+    }
+  ]
+}

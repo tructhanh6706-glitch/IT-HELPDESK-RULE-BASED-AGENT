@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-VAR-02",
+  "query": "Recommend(PC10, ?action)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {
+        "?action": "RestartRouter"
+      },
+      "proof_tree": {
+        "goal": "Recommend(PC10, RestartRouter)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireGatewayInspection(PC10)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectGatewayIssue(PC10)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "WifiAssociated(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "GatewayUnreachable(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R01",
+                "substitution": {
+                  "?d": "PC10"
+                }
+              }
+            ],
+            "rule_id": "R02",
+            "substitution": {
+              "?d": "PC10"
+            }
+          }
+        ],
+        "rule_id": "R03",
+        "substitution": {
+          "?d": "PC10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "WifiAssociated(PC10)",
+        "GatewayUnreachable(PC10)"
+      ],
+      "used_rules": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    },
+    {
+      "substitution": {
+        "?action": "CheckDNSSettings"
+      },
+      "proof_tree": {
+        "goal": "Recommend(PC10, CheckDNSSettings)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireDNSCheck(PC10)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectDNSIssue(PC10)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "DNSLookupFailed(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R05",
+                "substitution": {
+                  "?d": "PC10"
+                }
+              }
+            ],
+            "rule_id": "R06",
+            "substitution": {
+              "?d": "PC10"
+            }
+          }
+        ],
+        "rule_id": "R07",
+        "substitution": {
+          "?d": "PC10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "DNSLookupFailed(PC10)"
+      ],
+      "used_rules": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.5145
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-TIMEOUT",
+  "query": "SuspectGatewayIssue(PC99)",
+  "strategy": "backward",
+  "status": "TIMEOUT",
+  "answers": [],
+  "execution": {
+    "time_ms": 1000.0
+  },
+  "error": {
+    "code": "TIME_LIMIT_EXCEEDED",
+    "message": "Configured execution time limit was reached."
+  }
+}

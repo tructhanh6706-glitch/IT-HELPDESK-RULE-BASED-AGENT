@@ -1,0 +1,12 @@
+[project]
+name = "p06-it-helpdesk-rule-agent"
+version = "0.3.0"
+description = "P06 mini-Horn parser and backward-chaining prototype"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "jsonschema>=4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,19 @@
+{
+  "queries": [
+    {
+      "id": "Q-BASIC-01",
+      "expression": "SuspectGatewayIssue(PC01)",
+      "strategy": "backward"
+    },
+    {
+      "id": "Q-BASIC-02",
+      "expression": "Recommend(PC01, RestartRouter)",
+      "strategy": "backward"
+    },
+    {
+      "id": "Q-BASIC-03",
+      "expression": "Flag(T1, NetworkTeam)",
+      "strategy": "forward"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-VAR-03",
+  "query": "Flag(?ticket, NetworkTeam)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {
+        "?ticket": "T1"
+      },
+      "proof_tree": {
+        "goal": "Flag(T1, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC01)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC01)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC01)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC01)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC01"
+            }
+          },
+          {
+            "goal": "Ticket(T1, PC01)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC01",
+          "?t": "T1"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)",
+        "Ticket(T1, PC01)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T7"
+      },
+      "proof_tree": {
+        "goal": "Flag(T7, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC07)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC07)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC07)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC07)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC07"
+            }
+          },
+          {
+            "goal": "Ticket(T7, PC07)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC07",
+          "?t": "T7"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC07)",
+        "WifiAssociated(PC07)",
+        "GatewayUnreachable(PC07)",
+        "Ticket(T7, PC07)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T8"
+      },
+      "proof_tree": {
+        "goal": "Flag(T8, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC08)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC08)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC08)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC08)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC08"
+            }
+          },
+          {
+            "goal": "Ticket(T8, PC08)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC08",
+          "?t": "T8"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC08)",
+        "WifiAssociated(PC08)",
+        "GatewayUnreachable(PC08)",
+        "Ticket(T8, PC08)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T9"
+      },
+      "proof_tree": {
+        "goal": "Flag(T9, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC09)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC09)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC09)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC09)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC09"
+            }
+          },
+          {
+            "goal": "Ticket(T9, PC09)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC09",
+          "?t": "T9"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC09)",
+        "WifiAssociated(PC09)",
+        "GatewayUnreachable(PC09)",
+        "Ticket(T9, PC09)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T10"
+      },
+      "proof_tree": {
+        "goal": "Flag(T10, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC10)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC10)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC10)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC10)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC10"
+            }
+          },
+          {
+            "goal": "Ticket(T10, PC10)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC10",
+          "?t": "T10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "WifiAssociated(PC10)",
+        "GatewayUnreachable(PC10)",
+        "Ticket(T10, PC10)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T2"
+      },
+      "proof_tree": {
+        "goal": "Flag(T2, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectDNSIssue(PC02)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "NoInternet(PC02)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "DNSLookupFailed(PC02)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R05",
+            "substitution": {
+              "?d": "PC02"
+            }
+          },
+          {
+            "goal": "Ticket(T2, PC02)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R08",
+        "substitution": {
+          "?d": "PC02",
+          "?t": "T2"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC02)",
+        "DNSLookupFailed(PC02)",
+        "Ticket(T2, PC02)"
+      ],
+      "used_rules": [
+        "R05",
+        "R08"
+      ]
+    },
+    {
+      "substitution": {
+        "?ticket": "T5"
+      },
+      "proof_tree": {
+        "goal": "Flag(T5, NetworkTeam)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "SuspectNetworkConfigurationIssue(PC05)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "GatewayReachable(PC05)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC05)",
+                "source": "FACT",
+                "children": []
+              }
+            ],
+            "rule_id": "R16",
+            "substitution": {
+              "?d": "PC05"
+            }
+          },
+          {
+            "goal": "Ticket(T5, PC05)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R20",
+        "substitution": {
+          "?d": "PC05",
+          "?t": "T5"
+        }
+      },
+      "used_facts": [
+        "GatewayReachable(PC05)",
+        "GatewayUnreachable(PC05)",
+        "Ticket(T5, PC05)"
+      ],
+      "used_rules": [
+        "R16",
+        "R20"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 1.2874
+  }
+}

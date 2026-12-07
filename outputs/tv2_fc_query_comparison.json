@@ -1,0 +1,189 @@
+{
+  "title": "TV2-16 Forward Chaining vs standard queries",
+  "expected_source": "Backward Chaining/SLD on the same Knowledge Base",
+  "closure": {
+    "initial_facts": 62,
+    "closure_facts": 104,
+    "derived_facts": 42,
+    "rule_activations": 134,
+    "attempted_unifications": 1222
+  },
+  "query_count": 6,
+  "all_match": true,
+  "queries": [
+    {
+      "query_id": "Q-BASIC-01",
+      "expression": "SuspectGatewayIssue(PC01)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {}
+      ],
+      "actual_answers": [
+        {}
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    },
+    {
+      "query_id": "Q-BASIC-02",
+      "expression": "Recommend(PC01, RestartRouter)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {}
+      ],
+      "actual_answers": [
+        {}
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    },
+    {
+      "query_id": "Q-BASIC-03",
+      "expression": "Flag(T1, NetworkTeam)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {}
+      ],
+      "actual_answers": [
+        {}
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    },
+    {
+      "query_id": "Q-VAR-01",
+      "expression": "SuspectGatewayIssue(?device)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {
+          "?device": "PC01"
+        },
+        {
+          "?device": "PC07"
+        },
+        {
+          "?device": "PC08"
+        },
+        {
+          "?device": "PC09"
+        },
+        {
+          "?device": "PC10"
+        }
+      ],
+      "actual_answers": [
+        {
+          "?device": "PC01"
+        },
+        {
+          "?device": "PC07"
+        },
+        {
+          "?device": "PC08"
+        },
+        {
+          "?device": "PC09"
+        },
+        {
+          "?device": "PC10"
+        }
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    },
+    {
+      "query_id": "Q-VAR-02",
+      "expression": "Recommend(PC10, ?action)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {
+          "?action": "CheckDNSSettings"
+        },
+        {
+          "?action": "RestartRouter"
+        }
+      ],
+      "actual_answers": [
+        {
+          "?action": "CheckDNSSettings"
+        },
+        {
+          "?action": "RestartRouter"
+        }
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    },
+    {
+      "query_id": "Q-VAR-03",
+      "expression": "Flag(?ticket, NetworkTeam)",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "expected_answers": [
+        {
+          "?ticket": "T1"
+        },
+        {
+          "?ticket": "T10"
+        },
+        {
+          "?ticket": "T2"
+        },
+        {
+          "?ticket": "T5"
+        },
+        {
+          "?ticket": "T7"
+        },
+        {
+          "?ticket": "T8"
+        },
+        {
+          "?ticket": "T9"
+        }
+      ],
+      "actual_answers": [
+        {
+          "?ticket": "T1"
+        },
+        {
+          "?ticket": "T10"
+        },
+        {
+          "?ticket": "T2"
+        },
+        {
+          "?ticket": "T5"
+        },
+        {
+          "?ticket": "T7"
+        },
+        {
+          "?ticket": "T8"
+        },
+        {
+          "?ticket": "T9"
+        }
+      ],
+      "matches": true,
+      "expected_only": [],
+      "actual_only": [],
+      "explanation": "Khớp: mọi nghiệm SLD đều có trong closure FC và không có nghiệm dư."
+    }
+  ]
+}

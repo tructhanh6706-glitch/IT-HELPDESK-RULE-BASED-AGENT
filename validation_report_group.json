@@ -1,0 +1,91 @@
+{
+  "scope": "P06 Đợt 2 - bổ sung nhiệm vụ TV2/TV3",
+  "design_only": true,
+  "members": {
+    "TV2_Manh": {
+      "tasks": [
+        "TV2-02",
+        "TV2-03"
+      ],
+      "deliverables": [
+        "docs/manh/mini_horn_grammar.md",
+        "docs/manh/term_predicate_rule_design.md",
+        "schemas/horn_ast.schema.json",
+        "examples/manh/grammar_and_model_examples.json"
+      ],
+      "ast_schema_valid": true,
+      "ast_examples": [
+        {
+          "category": "facts",
+          "source": "NoInternet(PC01)",
+          "valid": true,
+          "errors": []
+        },
+        {
+          "category": "facts",
+          "source": "Ticket(T1, PC01)",
+          "valid": true,
+          "errors": []
+        },
+        {
+          "category": "rules",
+          "source": "NoInternet(?d) & WifiAssociated(?d) & GatewayUnreachable(?d) => SuspectGatewayIssue(?d)",
+          "valid": true,
+          "errors": []
+        },
+        {
+          "category": "rules",
+          "source": "RequireDNSCheck(?d) => Recommend(?d, CheckDNSSettings)",
+          "valid": true,
+          "errors": []
+        }
+      ],
+      "note": "Chưa hiện thực tokenizer/parser/Term/Predicate/Rule; hiện thực thuộc các đợt sau."
+    },
+    "TV3_Thu": {
+      "tasks": [
+        "TV3-02"
+      ],
+      "deliverables": [
+        "docs/thu/query_result_schema_design.md",
+        "schemas/output.schema.json (schema chung do TV1 chuẩn bị)",
+        "examples/thu/query_multiple_answers_proved.json",
+        "examples/thu/query_unknown.json",
+        "examples/thu/query_timeout.json"
+      ],
+      "output_schema_valid": true,
+      "output_examples": [
+        {
+          "file": "query_multiple_answers_proved.json",
+          "status": "PROVED",
+          "answer_count": 2,
+          "valid": true,
+          "errors": []
+        },
+        {
+          "file": "query_unknown.json",
+          "status": "UNKNOWN",
+          "answer_count": 0,
+          "valid": true,
+          "errors": []
+        },
+        {
+          "file": "query_timeout.json",
+          "status": "TIMEOUT",
+          "answer_count": 0,
+          "valid": true,
+          "errors": []
+        }
+      ],
+      "note": "Đây là thiết kế hợp đồng và ví dụ; chưa hiện thực thuật toán Backward Chaining/proof-tree generator."
+    }
+  },
+  "shared_tv1_baseline": {
+    "predicate_count": 24,
+    "rule_count": 20,
+    "unique_ground_fact_count": 62,
+    "scenario_count": 12,
+    "validation_result": "PASS"
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-VAR-01",
+  "query": "SuspectGatewayIssue(?device)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {
+        "?device": "PC01"
+      },
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC01)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC01)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC01)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC01)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC01"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    },
+    {
+      "substitution": {
+        "?device": "PC07"
+      },
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC07)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC07)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC07)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC07)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC07"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC07)",
+        "WifiAssociated(PC07)",
+        "GatewayUnreachable(PC07)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    },
+    {
+      "substitution": {
+        "?device": "PC08"
+      },
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC08)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC08)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC08)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC08)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC08"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC08)",
+        "WifiAssociated(PC08)",
+        "GatewayUnreachable(PC08)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    },
+    {
+      "substitution": {
+        "?device": "PC09"
+      },
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC09)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC09)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC09)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC09)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC09"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC09)",
+        "WifiAssociated(PC09)",
+        "GatewayUnreachable(PC09)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    },
+    {
+      "substitution": {
+        "?device": "PC10"
+      },
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC10)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC10)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC10)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC10)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "WifiAssociated(PC10)",
+        "GatewayUnreachable(PC10)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.6172
+  }
+}
