@@ -20,6 +20,13 @@ Các tài liệu và JSON dưới đây đã được tạo thành bộ thiết 
 3. Constants, variables, AND `&`, implication `=>` dùng đúng mini-Horn grammar.
 4. Parser trả thông báo rõ cho sai cú pháp, arity và unsafe head variable.
 
+### Kết quả review TV2
+
+Đã đối chiếu model/interface với code hiện tại; parser nạp được facts, queries
+và `additional_rules` của cả 12 scenarios. Kết quả kiểm thử được ghi tại
+`tests/test_tv2_components.py`. Workbook nằm ngoài repo nên trạng thái task
+không được cập nhật tự động.
+
 ## Các điểm cần TV3 xác nhận
 
 1. Output có thể biểu diễn answers nhiều lời giải duy nhất.
