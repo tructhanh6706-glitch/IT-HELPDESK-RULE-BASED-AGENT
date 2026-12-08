@@ -5,6 +5,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from core.knowledge_base import KnowledgeBase
+from core.vocabulary import Vocabulary
 from inference.backward_chaining import BackwardChainingSolver
 from inference.forward_chaining import run_forward_chaining
 from parser.parser import MiniHornParser
@@ -65,3 +66,20 @@ def test_ticket_scenario(scenario):
 
 def sorted_items(substitution):
     return sorted(substitution.items())
+
+
+def test_trace_records_failed_body_before_trying_next_rule():
+    parser = MiniHornParser()
+    kb = KnowledgeBase(Vocabulary({"Missing": 1, "Known": 1, "Answer": 1}))
+    kb.add_fact(parser.parse_fact("Known(PC01)"))
+    kb.add_rule(parser.parse_rule("Missing(?d) => Answer(?d)", "FAILED"))
+    kb.add_rule(parser.parse_rule("Known(?d) => Answer(?d)", "SUCCEEDS"))
+    events = []
+    result = BackwardChainingSolver(kb, trace=events.append).solve(parser.parse_query("Answer(PC01)"))
+
+    assert result["status"] == "PROVED"
+    assert result["answers"][0]["used_rules"] == ["SUCCEEDS"]
+    backtrack = next(i for i, event in enumerate(events) if event["event"] == "backtrack")
+    assert events[backtrack]["rule_id"] == "FAILED"
+    assert events[backtrack]["reason"] == "unproved_premises"
+    assert events[backtrack + 1]["rule_id"] == "SUCCEEDS"

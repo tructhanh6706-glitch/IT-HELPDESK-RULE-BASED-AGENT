@@ -133,9 +133,11 @@ class BackwardChainingSolver:
                 old_name: renamed[old_name]
                 for old_name in renamed
             }
+            proved_body = False
             for final_substitution, children in self._prove_conjunction(
                 fresh_rule.body, combined, depth + 1, ancestors
             ):
+                proved_body = True
                 yield final_substitution, ProofNode(
                     goal=goal,
                     source="RULE",
@@ -143,6 +145,10 @@ class BackwardChainingSolver:
                     rule_bindings=original_variable_bindings,
                     children=children,
                 )
+            if self.trace is not None and not proved_body:
+                self.trace({"event": "backtrack", "reason": "unproved_premises",
+                            "goal": format_predicate(resolved_goal), "depth": depth,
+                            "rule_id": original_rule.rule_id})
 
     def _prove_conjunction(self, goals: list[Predicate], substitution: Substitution, depth: int,
                            ancestors: frozenset[Predicate]
@@ -160,7 +166,6 @@ class BackwardChainingSolver:
     def solve(self, query: Predicate, query_id: str = "Q-BACKWARD") -> dict:
         started = perf_counter()
         self._budget = SearchBudget(self.max_depth, self.max_steps)
-        self._prepare_recursion()
         self._rule_serial = count(1)
         self._reserved_var_names = _variables(query)
         for rule in self.kb.rules:
@@ -175,6 +180,7 @@ class BackwardChainingSolver:
         error = None
 
         try:
+            self._prepare_recursion()
             for final_substitution, root_node in self._prove_goal(query, Substitution(), 0):
                 answer_substitution: dict[str, str] = {}
                 for variable_name in sorted(query_variables):
@@ -205,6 +211,10 @@ class BackwardChainingSolver:
             status = "TIMEOUT"
             answers = []
             error = {"code": "SEARCH_BOUND_REACHED", "message": str(exc)}
+        except MemoryError:
+            status = "OUT_OF_MEMORY"
+            answers.clear()
+            error = {"code": "OUT_OF_MEMORY", "message": "Inference could not allocate memory."}
         if self.trace is not None:
             self.trace({"event": "finished", "status": status, "answer_count": len(answers)})
 

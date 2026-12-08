@@ -1,6 +1,5 @@
 """Compare FC and BC on identical queries and record how each metric is counted."""
 import json
-from pathlib import Path
 from statistics import median
 from time import perf_counter
 import tracemalloc
@@ -85,5 +84,29 @@ def benchmark():
 
 if __name__ == "__main__":
     output = ROOT / "outputs" / "tv3_benchmark.json"
-    output.write_text(json.dumps(benchmark(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report = benchmark()
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# So sánh Forward Chaining và Backward Chaining",
+        "",
+        "Sáu truy vấn có cùng trạng thái và tập nghiệm trên cùng cơ sở tri thức.",
+        "",
+        "| Truy vấn | Trạng thái | Nghiệm | FC trung vị (ms) | BC trung vị (ms) | FC đỉnh (byte) | BC đỉnh (byte) |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for row in report["queries"]:
+        fc, bc = row["forward"], row["backward"]
+        lines.append(
+            f"| {row['query_id']} | {row['status']} | {len(row['answers'])} | "
+            f"{fc['median_ms']:.4f} | {bc['median_ms']:.4f} | "
+            f"{fc['peak_python_bytes']} | {bc['peak_python_bytes']} |"
+        )
+    lines.extend([
+        "",
+        "Thời gian là trung vị của 5 lần chạy. FC dựng closure cho mỗi query. "
+        "Đỉnh bộ nhớ là số byte cấp phát Python đo bằng tracemalloc trong lần chạy riêng.",
+        "",
+        "Chi tiết cấu hình và số lượt hợp nhất có trong [JSON benchmark](tv3_benchmark.json).",
+    ])
+    output.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(output)
