@@ -1,0 +1,117 @@
+{
+  "phase": "Đợt 5 – Integration Test Matrix",
+  "generated_at_utc": "2026-12-06T18:18:21.426078+00:00",
+  "rows": [
+    {
+      "test_id": "INT-DATA-01",
+      "area": "DATA / KB",
+      "expected": "24 predicates, 20 Horn rules, at least 50 ground facts",
+      "actual": "24 predicates, 20 rules, 62 unique base facts",
+      "owner": "Trúc + Mạnh + Thư",
+      "result": "PASS",
+      "evidence": "data/knowledge_base/; tests/test_backward_chaining.py"
+    },
+    {
+      "test_id": "INT-PARSER-01",
+      "area": "Parser / Validator",
+      "expected": "Valid/invalid syntax, arity, vocabulary, ground fact and unsafe rule handling",
+      "actual": "All phase-5 parser/validator tests passed",
+      "owner": "Mạnh",
+      "result": "PASS",
+      "evidence": "tests/test_phase5_tv2_parser_unify.py; outputs/phase5/pytest.log"
+    },
+    {
+      "test_id": "INT-UNIFY-01",
+      "area": "Unification / Substitution",
+      "expected": "MGU, mismatch, variable composition and model substitution",
+      "actual": "All phase-5 MGU/substitution tests passed",
+      "owner": "Mạnh",
+      "result": "PASS",
+      "evidence": "tests/test_phase5_tv2_parser_unify.py; tests/test_unification_phase4.py"
+    },
+    {
+      "test_id": "INT-FC-01",
+      "area": "Forward Chaining",
+      "expected": "One-step, multi-layer, fixpoint, duplicate, provenance and finite cycle",
+      "actual": "All phase-5 FC tests passed; closure and cycle terminate",
+      "owner": "Mạnh",
+      "result": "PASS",
+      "evidence": "tests/test_phase5_tv2_forward_chaining.py; outputs/phase4/forward_closure_and_provenance.json"
+    },
+    {
+      "test_id": "INT-FC-QUERY-01",
+      "area": "FC standard query comparison",
+      "expected": "All basic ground queries exist in FC closure",
+      "actual": "3/3 standard queries found in closure",
+      "owner": "Mạnh + Trúc",
+      "result": "PASS",
+      "evidence": "outputs/phase5/fc_standard_query_check.csv"
+    },
+    {
+      "test_id": "INT-SCENARIO-01",
+      "area": "Ticket scenarios",
+      "expected": "At least 12 scenarios with expected outputs",
+      "actual": "12/12 scenarios passed; 62 base facts",
+      "owner": "Thư + Trúc + Mạnh",
+      "result": "PASS",
+      "evidence": "outputs/phase5/ticket_scenario_results.csv; outputs/phase5/scenarios/"
+    },
+    {
+      "test_id": "INT-UNKNOWN-BOUND-01",
+      "area": "UNKNOWN / Loop / Bound",
+      "expected": "Distinguish UNKNOWN, cycle-pruned and TIMEOUT",
+      "actual": "SC12 UNKNOWN; SC11 loop detected; step/depth bound return TIMEOUT",
+      "owner": "Thư",
+      "result": "PASS",
+      "evidence": "tests/test_phase5_tv3_unknown_bound.py; outputs/phase5/scenarios/SC11.json; SC12.json"
+    },
+    {
+      "test_id": "INT-SEMANTICS-01",
+      "area": "Conclusion semantics",
+      "expected": "Suspect is hypothesis; UNKNOWN is not FALSE/UNSAT; recommendation not execution",
+      "actual": "All semantic review cases consistent with open-world positive Horn semantics",
+      "owner": "Trúc",
+      "result": "PASS",
+      "evidence": "docs/truc/phase5_semantic_review.md; outputs/phase5/semantic_review_cases.json"
+    },
+    {
+      "test_id": "INT-SCHEMA-CLI-01",
+      "area": "QueryResult / CLI",
+      "expected": "QueryResult follows schema; CLI returns parseable output",
+      "actual": "CLI integration tests passed; every scenario output validated by Draft 2020-12 schema",
+      "owner": "Trúc",
+      "result": "PASS",
+      "evidence": "tests/test_phase5_truc_integration_semantics.py; schemas/output.schema.json"
+    },
+    {
+      "test_id": "INT-FCBC-01",
+      "area": "FC vs BC parity",
+      "expected": "Same KB/query yields same status and answer substitutions",
+      "actual": "3/3 benchmark queries matched",
+      "owner": "Thư + Mạnh",
+      "result": "PASS",
+      "evidence": "outputs/phase5/fc_bc_benchmark.csv"
+    },
+    {
+      "test_id": "INT-BENCH-01",
+      "area": "Performance measurement",
+      "expected": "Record latency and peak memory with reproducible config",
+      "actual": "20 runs per strategy/query; median, mean, p95 and tracemalloc peaks recorded",
+      "owner": "Thư",
+      "result": "PASS",
+      "evidence": "outputs/phase5/fc_bc_benchmark.json"
+    },
+    {
+      "test_id": "INT-TESTS-01",
+      "area": "Automated test suite",
+      "expected": "All existing and new regression tests pass",
+      "actual": "75/75 tests passed",
+      "owner": "Trúc + Mạnh + Thư",
+      "result": "PASS",
+      "evidence": "outputs/phase5/pytest.log"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "test_count": 75
+}

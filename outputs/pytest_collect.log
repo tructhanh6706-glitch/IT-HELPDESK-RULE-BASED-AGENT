@@ -1,0 +1,17 @@
+$ /opt/pyvenv/bin/python -m pytest --collect-only -q
+
+STDOUT
+tests/test_backward_chaining.py: 6
+tests/test_core_models.py: 6
+tests/test_forward_chaining.py: 5
+tests/test_integration_phase4.py: 5
+tests/test_parser.py: 10
+tests/test_phase5_truc_integration_semantics.py: 4
+tests/test_phase5_tv2_forward_chaining.py: 6
+tests/test_phase5_tv2_parser_unify.py: 9
+tests/test_phase5_tv3_scenarios.py: 15
+tests/test_phase5_tv3_unknown_bound.py: 3
+tests/test_unification_phase4.py: 6
+
+
+STDERR

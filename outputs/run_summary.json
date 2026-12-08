@@ -1,76 +1,22 @@
 {
-  "phase": "4",
-  "checks": [
-    {
-      "query_id": "Q-BASIC-01",
-      "strategy": "backward",
-      "status": "PROVED",
-      "answers": 1,
-      "schema": "PASS"
-    },
-    {
-      "query_id": "Q-BASIC-02",
-      "strategy": "backward",
-      "status": "PROVED",
-      "answers": 1,
-      "schema": "PASS"
-    },
-    {
-      "query_id": "Q-BASIC-03",
-      "strategy": "forward",
-      "status": "PROVED",
-      "answers": 1,
-      "schema": "PASS"
-    },
-    {
-      "case": "FC_BC_PARITY",
-      "status": "PASS",
-      "answers": 2
-    },
-    {
-      "case": "KB_UPDATE_AND_DUPLICATE",
-      "status": "PASS",
-      "added_once": true,
-      "duplicate_ignored": true,
-      "new_revision": 83
-    },
-    {
-      "case": "UNKNOWN_COMPLETED_SEARCH",
-      "status": "PASS"
-    },
-    {
-      "case": "BC_LOOP_DETECTION",
-      "status": "PASS",
-      "loop_events": 1
-    },
-    {
-      "case": "BC_DEPTH_BOUND",
-      "status": "PASS",
-      "status_code": "TIMEOUT"
-    }
-  ],
-  "outputs": [
-    "q_basic_01.json",
-    "q_basic_02.json",
-    "q_basic_03.json",
-    "q_fc_variable.json",
-    "q_bc_variable.json",
-    "q_kb_update.json",
-    "q_kb_update_forward.json",
-    "q_unknown_completed_search.json",
-    "q_cycle_loop_detected.json",
-    "q_depth_bound_timeout.json",
-    "forward_closure_and_provenance.json"
-  ],
-  "forward_metrics": {
-    "iterations": 4,
-    "rule_activations": 134,
-    "attempted_unifications": 1222,
-    "derived_facts": 42
+  "phase": "Đợt 5 – Kiểm thử / Thực nghiệm",
+  "generated_at_utc": "2026-12-06T18:18:21.018309+00:00",
+  "ticket_scenarios": {
+    "passed": 12,
+    "total": 12,
+    "ground_facts": 62
   },
-  "base_facts": 62,
-  "closure_facts": 104,
-  "provenance_conclusions": 42,
-  "all_checks_passed": true,
-  "output_schema_validation": "PASS"
+  "fc_bc_benchmark": {
+    "parity_passed": 3,
+    "parity_total": 3,
+    "repetitions_per_pair": 20
+  },
+  "outputs": [
+    "outputs/phase5/ticket_scenario_results.json",
+    "outputs/phase5/ticket_scenario_results.csv",
+    "outputs/phase5/fc_bc_benchmark.json",
+    "outputs/phase5/fc_bc_benchmark.csv",
+    "outputs/phase5/scenarios/SC01.json ... SC12.json",
+    "outputs/phase5/comparisons/bench-01_forward.json ... bench-03_backward.json"
+  ]
 }

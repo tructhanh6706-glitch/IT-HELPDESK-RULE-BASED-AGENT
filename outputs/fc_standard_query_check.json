@@ -1,0 +1,31 @@
+{
+  "phase": "TV2-16 – Forward closure vs standard queries",
+  "base_facts": 62,
+  "closure_facts": 104,
+  "derived_facts": 42,
+  "rows": [
+    {
+      "query_id": "Q-BASIC-01",
+      "query": "SuspectGatewayIssue(PC01)",
+      "expected_in_closure": true,
+      "actual_in_closure": true,
+      "status": "PASS"
+    },
+    {
+      "query_id": "Q-BASIC-02",
+      "query": "Recommend(PC01, RestartRouter)",
+      "expected_in_closure": true,
+      "actual_in_closure": true,
+      "status": "PASS"
+    },
+    {
+      "query_id": "Q-BASIC-03",
+      "query": "Flag(T1, NetworkTeam)",
+      "expected_in_closure": true,
+      "actual_in_closure": true,
+      "status": "PASS"
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}
