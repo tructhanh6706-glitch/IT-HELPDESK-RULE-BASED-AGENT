@@ -8,9 +8,9 @@ Khi goal hiện tại đã có trong active path, nhánh được prune, trace g
 
 ## TV3-08 – Depth/step bound
 
-`SearchBudget` kiểm tra `max_depth` và `max_steps`. Khi vượt một trong hai giới hạn, solver trả `TIMEOUT` kèm `error.code = SEARCH_BOUND_REACHED`; không đổi thành `UNKNOWN`. `UNKNOWN` chỉ được trả nếu việc tìm kiếm kết thúc bình thường nhưng không có chứng minh.
+Backward Chaining kiểm tra `max_depth`, `max_steps` và thời gian thực thi. Forward Chaining áp dụng giới hạn bước và thời gian tương ứng. Khi chạm giới hạn bước/độ sâu, kết quả có `status=TIMEOUT` và `error.code=SEARCH_BOUND_REACHED`; khi chạm giới hạn thời gian, mã là `TIME_LIMIT_REACHED`. `UNKNOWN` chỉ được trả nếu tìm kiếm kết thúc bình thường mà không có chứng minh. Cả hai chiến lược trả `OUT_OF_MEMORY` nếu Python phát sinh `MemoryError`.
 
-CLI nhận `--max-depth` và `--max-steps`; giá trị phải dương.
+CLI nhận `--max-depth`, `--max-steps` và `--max-time-ms`; các giá trị phải dương.
 
 ## TV3-09 – ProofNode/ProofTree
 

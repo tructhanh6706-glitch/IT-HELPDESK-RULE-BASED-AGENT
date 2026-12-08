@@ -31,6 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
                      help="Add a ground fact before querying; may be repeated.")
     cli.add_argument("--max-depth", type=int, default=80)
     cli.add_argument("--max-steps", type=int, default=20000)
+    cli.add_argument("--max-time-ms", type=float, default=5000,
+                     help="Maximum inference wall time per query, in milliseconds.")
     cli.add_argument("--output", type=Path, help="Write JSON result(s) to this path.")
     cli.add_argument("--pretty", action="store_true", help="Indent JSON output.")
     return cli
@@ -45,7 +47,9 @@ def run_cli(argv: list[str] | None = None) -> int:
         parser = MiniHornParser(vocabulary.as_dict())
 
         if args.input:
-            kb, queries = load_input_payload(args.input, vocabulary)
+            kb, queries = load_input_payload(
+                args.input, vocabulary, root / "schemas" / "input.schema.json"
+            )
         else:
             kb = load_knowledge_base(root)
             queries_path = args.queries_file or (root / "data" / "queries" / "basic_queries.json")
@@ -57,7 +61,10 @@ def run_cli(argv: list[str] | None = None) -> int:
             } for item in query_payload.get("queries", [])]
 
         update_log = []
-        service = QueryService(kb, max_depth=args.max_depth, max_steps=args.max_steps)
+        service = QueryService(
+            kb, max_depth=args.max_depth, max_steps=args.max_steps,
+            max_time_ms=args.max_time_ms,
+        )
         for expression in args.add_fact:
             update_log.append({"expression": expression, **service.add_fact(parser.parse_fact(expression))})
 

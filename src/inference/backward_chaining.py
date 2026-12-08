@@ -1,7 +1,9 @@
 """Depth-first SLD-style Backward Chaining with loop and resource controls."""
 from __future__ import annotations
 from dataclasses import dataclass
+from math import isfinite
 from time import perf_counter
+from time import monotonic
 from itertools import count, product
 from typing import Iterator
 
@@ -20,14 +22,25 @@ from explanation.proof_tree import format_predicate, format_term
 class SearchLimitReached(RuntimeError):
     """Raised when an explicitly configured SLD depth/step bound is reached."""
 
+    def __init__(self, message: str, code: str = "SEARCH_BOUND_REACHED"):
+        super().__init__(message)
+        self.code = code
+
 
 @dataclass
 class SearchBudget:
     max_depth: int
     max_steps: int
+    max_time_ms: float
     steps: int = 0
+    started_at: float = 0.0
 
     def tick(self, depth: int) -> None:
+        if (monotonic() - self.started_at) * 1000.0 > self.max_time_ms:
+            raise SearchLimitReached(
+                f"Maximum inference time ({self.max_time_ms:g} ms) reached.",
+                "TIME_LIMIT_REACHED",
+            )
         if depth > self.max_depth:
             raise SearchLimitReached(f"Maximum proof depth ({self.max_depth}) reached.")
         self.steps += 1
@@ -46,12 +59,14 @@ def standardize_apart(rule: Rule, serial: int, reserved_names: set[str] | None =
 
 class BackwardChainingSolver:
     def __init__(self, knowledge_base: KnowledgeBase, max_depth: int = 80, max_steps: int = 20000,
+                 max_time_ms: float = 5000,
                  *, trace=None):
-        if max_depth < 1 or max_steps < 1:
-            raise ValueError("max_depth and max_steps must be positive integers.")
+        if max_depth < 1 or max_steps < 1 or not isfinite(max_time_ms) or max_time_ms <= 0:
+            raise ValueError("max_depth, max_steps and max_time_ms must be positive.")
         self.kb = knowledge_base
         self.max_depth = max_depth
         self.max_steps = max_steps
+        self.max_time_ms = max_time_ms
         self.trace = trace
         self._budget: SearchBudget | None = None
         self._rule_serial = count(1)
@@ -227,7 +242,7 @@ class BackwardChainingSolver:
 
     def solve(self, query: Predicate, query_id: str = "Q-BACKWARD") -> dict:
         started = perf_counter()
-        self._budget = SearchBudget(self.max_depth, self.max_steps)
+        self._budget = SearchBudget(self.max_depth, self.max_steps, self.max_time_ms, started_at=monotonic())
         self._rule_serial = count(1)
         self._trace_events = []
         self._loop_pruned = 0
@@ -275,13 +290,20 @@ class BackwardChainingSolver:
         except SearchLimitReached as exc:
             status = "TIMEOUT"
             answers = []
-            error = {"code": "SEARCH_BOUND_REACHED", "message": str(exc)}
+            error = {"code": exc.code, "message": str(exc)}
         except MemoryError:
             status = "OUT_OF_MEMORY"
             answers.clear()
             error = {"code": "OUT_OF_MEMORY", "message": "Inference could not allocate memory."}
 
         elapsed_ms = (perf_counter() - started) * 1000.0
+        if status in {"PROVED", "UNKNOWN"} and elapsed_ms > self.max_time_ms:
+            status = "TIMEOUT"
+            answers = []
+            error = {
+                "code": "TIME_LIMIT_REACHED",
+                "message": f"Maximum inference time ({self.max_time_ms:g} ms) reached.",
+            }
         result = {
             "schema_version": "1.0",
             "query_id": query_id,
@@ -309,5 +331,6 @@ class BackwardChainingSolver:
 
 
 def solve(query: Predicate, knowledge_base: KnowledgeBase, query_id: str = "Q-BACKWARD",
-          max_depth: int = 80, max_steps: int = 20000) -> dict:
-    return BackwardChainingSolver(knowledge_base, max_depth=max_depth, max_steps=max_steps).solve(query, query_id)
+          max_depth: int = 80, max_steps: int = 20000, max_time_ms: float = 5000) -> dict:
+    return BackwardChainingSolver(knowledge_base, max_depth=max_depth, max_steps=max_steps,
+                                  max_time_ms=max_time_ms).solve(query, query_id)

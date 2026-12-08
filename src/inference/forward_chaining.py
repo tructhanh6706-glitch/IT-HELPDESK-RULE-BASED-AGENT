@@ -2,6 +2,8 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 from itertools import count
+from math import isfinite
+from time import monotonic
 from core.knowledge_base import KnowledgeBase
 from core.predicate import Predicate
 from core.rule import Rule
@@ -19,6 +21,7 @@ class ForwardMetrics:
     rule_activations: int = 0
     attempted_unifications: int = 0
     derived_facts: int = 0
+    steps: int = 0
 
     def to_dict(self) -> dict:
         return {
@@ -26,7 +29,40 @@ class ForwardMetrics:
             "rule_activations": self.rule_activations,
             "attempted_unifications": self.attempted_unifications,
             "derived_facts": self.derived_facts,
+            "steps": self.steps,
         }
+
+
+class ForwardLimitReached(RuntimeError):
+    """Raised when forward inference reaches its configured execution budget."""
+
+    def __init__(self, message: str, code: str, metrics: ForwardMetrics):
+        super().__init__(message)
+        self.code = code
+        self.metrics = metrics
+
+
+class _ForwardBudget:
+    def __init__(self, max_steps: int, max_time_ms: float, metrics: ForwardMetrics):
+        if max_steps < 1 or not isfinite(max_time_ms) or max_time_ms <= 0:
+            raise ValueError("max_steps and max_time_ms must be positive.")
+        self.max_steps = max_steps
+        self.max_time_ms = max_time_ms
+        self.metrics = metrics
+        self.started_at = monotonic()
+
+    def tick(self) -> None:
+        if (monotonic() - self.started_at) * 1000.0 > self.max_time_ms:
+            raise ForwardLimitReached(
+                f"Maximum inference time ({self.max_time_ms:g} ms) reached.",
+                "TIME_LIMIT_REACHED", self.metrics,
+            )
+        self.metrics.steps += 1
+        if self.metrics.steps > self.max_steps:
+            raise ForwardLimitReached(
+                f"Maximum inference steps ({self.max_steps}) reached.",
+                "SEARCH_BOUND_REACHED", self.metrics,
+            )
 
 
 @dataclass
@@ -66,6 +102,7 @@ def _match_body(
     index: int = 0,
     substitution: Substitution | None = None,
     used: tuple[Predicate, ...] = (),
+    budget: _ForwardBudget | None = None,
 ):
     """Yield each satisfying ground tuple for a rule body."""
     current = substitution or Substitution()
@@ -75,15 +112,19 @@ def _match_body(
 
     atom = current.apply(body[index])
     for candidate in facts_by_name.get(atom.name, []):
+        if budget is not None:
+            budget.tick()
         metrics.attempted_unifications += 1
         theta = unify(atom, candidate)
         if theta is None:
             continue
         composed = current.compose(theta)
-        yield from _match_body(body, facts_by_name, metrics, index + 1, composed, (*used, candidate))
+        yield from _match_body(body, facts_by_name, metrics, index + 1, composed,
+                               (*used, candidate), budget)
 
 
-def run_forward_chaining(knowledge_base: KnowledgeBase) -> ForwardChainingResult:
+def run_forward_chaining(knowledge_base: KnowledgeBase, max_steps: int = 20000,
+                         max_time_ms: float = 5000) -> ForwardChainingResult:
     """Compute the least fixed point of a positive definite Horn KB.
 
     Only new ground facts are appended. Each distinct derivation is retained in
@@ -97,6 +138,7 @@ def run_forward_chaining(knowledge_base: KnowledgeBase) -> ForwardChainingResult
     provenance: dict[Predicate, list[dict]] = {}
     derivation_keys: dict[Predicate, set[tuple]] = {}
     metrics = ForwardMetrics()
+    budget = _ForwardBudget(max_steps, max_time_ms, metrics)
     serial_counter = count(1)
 
     while True:
@@ -109,13 +151,15 @@ def run_forward_chaining(knowledge_base: KnowledgeBase) -> ForwardChainingResult
         pending_set: set[Predicate] = set()
 
         for rule_index, rule in enumerate(knowledge_base.rules, start=1):
+            budget.tick()
             serial = next(serial_counter)
             reserved = {
                 arg.name for atom in [*rule.body, rule.head] for arg in atom.args
                 if isinstance(arg, Variable)
             }
             fresh_rule, renamed = standardize_apart(rule, serial, reserved)
-            for substitution, premises in _match_body(fresh_rule.body, facts_by_name, metrics):
+            for substitution, premises in _match_body(fresh_rule.body, facts_by_name, metrics,
+                                                      budget=budget):
                 metrics.rule_activations += 1
                 conclusion = substitution.apply(fresh_rule.head)
                 if not isinstance(conclusion, Predicate) or not conclusion.is_ground:
