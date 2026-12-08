@@ -5,7 +5,7 @@
 - `parser/lexer.py`: nhận diện identifier, variable, quoted string, `(`, `)`, `,`, `&`, `=>`; bỏ qua whitespace và gắn vị trí lỗi.
 - `parser/parser.py`: recursive-descent parser cho `parse_fact`, `parse_query`, `parse_rule`.
 - `parser/validator.py`: kiểm tra vocabulary, arity, fact ground và safe head variables.
-- `tests/test_parser.py`: positive/negative syntax tests.
+- `tests/test_tv2_components.py`: positive/negative parser checks and all shared scenario expressions.
 
 ## Parser result
 
@@ -24,5 +24,5 @@ Hỗ trợ facts, positive atom queries, rule body có nhiều premise nối b�
 ## Test command
 
 ```bash
-python -m pytest tests/test_parser.py -q
+python -m unittest discover -s tests -v
 ```

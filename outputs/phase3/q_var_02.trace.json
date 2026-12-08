@@ -1,0 +1,660 @@
+[
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R03",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "RequireGatewayInspection(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "RequireGatewayInspection(PC10)",
+    "rule_id": "R02",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "SuspectGatewayIssue(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectGatewayIssue(PC10)",
+    "rule_id": "R01",
+    "depth": 2,
+    "matched": true,
+    "premises": [
+      "NoInternet(PC10)",
+      "WifiAssociated(PC10)",
+      "GatewayUnreachable(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC02)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC03)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC05)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC06)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC08)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC09)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?action": "RestartRouter"
+    },
+    "used_facts": [
+      "NoInternet(PC10)",
+      "WifiAssociated(PC10)",
+      "GatewayUnreachable(PC10)"
+    ],
+    "used_rules": [
+      "R01",
+      "R02",
+      "R03"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R07",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "RequireDNSCheck(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "RequireDNSCheck(PC10)",
+    "rule_id": "R06",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "SuspectDNSIssue(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectDNSIssue(PC10)",
+    "rule_id": "R05",
+    "depth": 2,
+    "matched": true,
+    "premises": [
+      "NoInternet(PC10)",
+      "DNSLookupFailed(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC02)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC03)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC05)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC06)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC08)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC09)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?action": "CheckDNSSettings"
+    },
+    "used_facts": [
+      "NoInternet(PC10)",
+      "DNSLookupFailed(PC10)"
+    ],
+    "used_rules": [
+      "R05",
+      "R06",
+      "R07"
+    ]
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R11",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "RequireWiFiReconnect(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "RequireWiFiReconnect(PC10)",
+    "rule_id": "R10",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "SuspectWiFiIssue(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectWiFiIssue(PC10)",
+    "rule_id": "R09",
+    "depth": 2,
+    "matched": true,
+    "premises": [
+      "NoInternet(PC10)",
+      "WifiDisconnected(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC02)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC03)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC05)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC06)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC07)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC08)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC09)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC10)",
+    "fact": "NoInternet(PC10)",
+    "depth": 3,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiDisconnected(PC10)",
+    "fact": "WifiDisconnected(PC03)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "SuspectWiFiIssue(PC10)",
+    "depth": 2,
+    "rule_id": "R09"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "RequireWiFiReconnect(PC10)",
+    "depth": 1,
+    "rule_id": "R10"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "Recommend(PC10, ?action)",
+    "depth": 0,
+    "rule_id": "R11"
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R15",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "RequireNetworkStabilityCheck(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "RequireNetworkStabilityCheck(PC10)",
+    "rule_id": "R14",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "SuspectNetworkTimeoutIssue(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectNetworkTimeoutIssue(PC10)",
+    "rule_id": "R13",
+    "depth": 2,
+    "matched": true,
+    "premises": [
+      "NetworkTimeout(PC10, ?__p06_12_1_h)",
+      "GatewayUnreachable(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10",
+      "?h": "?__p06_12_1_h"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NetworkTimeout(PC10, ?__p06_12_1_h)",
+    "fact": "NetworkTimeout(PC04, Server01)",
+    "depth": 3,
+    "matched": false
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "SuspectNetworkTimeoutIssue(PC10)",
+    "depth": 2,
+    "rule_id": "R13"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "RequireNetworkStabilityCheck(PC10)",
+    "depth": 1,
+    "rule_id": "R14"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "Recommend(PC10, ?action)",
+    "depth": 0,
+    "rule_id": "R15"
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R17",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "SuspectNetworkConfigurationIssue(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectNetworkConfigurationIssue(PC10)",
+    "rule_id": "R16",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "GatewayReachable(PC10)",
+      "GatewayUnreachable(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayReachable(PC10)",
+    "fact": "GatewayReachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "SuspectNetworkConfigurationIssue(PC10)",
+    "depth": 1,
+    "rule_id": "R16"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "Recommend(PC10, ?action)",
+    "depth": 0,
+    "rule_id": "R17"
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Recommend(PC10, ?action)",
+    "rule_id": "R19",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "NeedMoreGatewayData(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "NeedMoreGatewayData(PC10)",
+    "rule_id": "R18",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "MissingGatewayData(PC10)",
+      "NoInternet(PC10)"
+    ],
+    "substitution": {
+      "?d": "PC10"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "MissingGatewayData(PC10)",
+    "fact": "MissingGatewayData(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "NeedMoreGatewayData(PC10)",
+    "depth": 1,
+    "rule_id": "R18"
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "Recommend(PC10, ?action)",
+    "depth": 0,
+    "rule_id": "R19"
+  },
+  {
+    "event": "finished",
+    "status": "PROVED",
+    "answer_count": 2
+  }
+]

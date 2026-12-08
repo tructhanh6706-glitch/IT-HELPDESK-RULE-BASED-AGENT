@@ -39,7 +39,7 @@ constant    = upper_identifier | quoted_string ;
 predicate_name = upper_identifier ;
 upper_identifier = uppercase_letter , { letter | digit | "_" } ;
 identifier  = (letter | "_") , { letter | digit | "_" } ;
-quoted_string = '"' , { escaped_character | any_non_quote_character } , '"' ;
+quoted_string = '"' , json_string_character , { json_string_character } , '"' ;
 ```
 
 `atom` và `ground_atom` phải có ít nhất một đối số trong phiên bản hiện tại. Arity thực tế phải khớp với `data/knowledge_base/predicates.json`.
@@ -114,8 +114,9 @@ Một expression có thể đúng cú pháp nhưng vẫn sai ngữ nghĩa, ví d
 
 ## 8. File liên quan
 
-- Grammar và ngữ nghĩa: `docs/manh/mini_horn_grammar.md`.
-- Model Term/Predicate/Rule: `docs/manh/term_predicate_rule_design.md`.
+- Ghi chú TV2-01: `docs/tv2_syntax_algorithm_notes.md`.
+- Grammar và ngữ nghĩa: `docs/mini_horn_grammar.md`.
+- Model Term/Predicate/Rule: `docs/term_predicate_rule_design.md`.
 - Schema AST: `schemas/horn_ast.schema.json`.
-- Test cases cho grammar/model: `examples/manh/grammar_and_model_examples.json`.
+- Test cases cho grammar/model: `tests/test_tv2_components.py`.
 - Vocabulary/rules/facts chuẩn dùng chung: `data/knowledge_base/`.

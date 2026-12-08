@@ -1,4 +1,5 @@
 """First-order unification for the function-free mini-Horn term language."""
+"""First-order MGU unification for the mini-Horn term and predicate model."""
 from __future__ import annotations
 from collections.abc import Iterable
 from .term import Term, Variable, Constant
@@ -44,6 +45,8 @@ def unify(left: Term | Predicate, right: Term | Predicate) -> Substitution | Non
     Supported values are individual Term objects and Predicate objects. A
     predicate pair must have the same name and arity.
     """
+    """Return a most-general unifier, or None when the inputs cannot unify."""
+    mapping: dict[str, Term] = {}
     if isinstance(left, Predicate) and isinstance(right, Predicate):
         if left.name != right.name or left.arity != right.arity:
             return None

@@ -12,7 +12,8 @@ The repository uses top-level packages `core/`, `parser/`, `inference/`, `explan
 | `core/predicate.py` | `Predicate(name, args)` | TV1 + TV2 | Immutable, structural equality/hash, ordered tuple args |
 | `core/rule.py` | `Rule(body, head, rule_id=None, category=None)` | TV1 + TV2 | Non-empty body; one positive head |
 | `core/substitution.py` | `Substitution(mapping)`, `.apply()`, `.compose()` | TV2 | Shared mapping contract consumed by BC |
-| `core/unification.py` | `unify(term_or_predicate, term_or_predicate) -> Substitution \| None` | TV2 | Common unification primitive used by BC; full Phase-4 test expansion remains TV2 work |
+| `core/unification.py` | `unify(term_or_predicate, term_or_predicate) -> Substitution \| None` | TV2 | Common unification primitive used by FC and BC |
+| `inference/forward_chaining.py` | `run_forward_chaining(kb) -> ForwardResult` | TV2 | Fixpoint closure, derivation provenance and metrics |
 | `core/vocabulary.py` | `Vocabulary.from_json(path)`, `.arity_of(name)`, `.as_dict()` | TV1 | Arity lookup |
 | `core/knowledge_base.py` | `KnowledgeBase(vocabulary)`, `.add_fact()`, `.add_rule()`, `.facts`, `.rules` | TV1 | Unique ground facts, rules and vocabulary |
 | `parser/lexer.py` | `tokenize(text) -> list[Token]` | TV2 | Token stream and positional syntax errors |
@@ -33,13 +34,13 @@ The repository uses top-level packages `core/`, `parser/`, `inference/`, `explan
 
 ## 3. Agreed future integration signatures
 
-These signatures complete the interface plan requested by TV1-08. Modules marked Phase 4 are contracts only in this package; they are not claimed implemented in this Phase-3 handoff.
+These signatures complete the interface plan requested by TV1-08. The Forward Chaining core is implemented; the Phase 4 inference facade and query service remain contracts for integration.
 
 | API | Proposed signature | Phase / owner | Contract |
 |---|---|---|---|
 | Parser | `parse_fact(text) -> Predicate`; `parse_rule(text) -> Rule`; `parse_query(text) -> Predicate` | Phase 3 / TV2 | Syntax and semantic validation before inference |
 | Unification | `unify(left, right) -> Substitution | None` | Shared dependency / TV2 | Same implementation for FC and BC |
-| Forward Chaining | `run_forward_chaining(kb) -> ForwardResult` | Phase 4 / TV2 | Closure, provenance and metrics; stop at fixpoint |
+| Forward Chaining | `run_forward_chaining(kb) -> ForwardResult` | Implemented / TV2 | Closure, provenance and metrics; stop at fixpoint |
 | Backward Chaining | `solve(query, kb) -> QueryResult` | Phase 3 / TV3 | Query answers, proof tree, used facts/rules and status |
 | Inference facade | `run(query, strategy, kb) -> QueryResult` | Phase 4 / TV1 | Dispatch `forward`/`backward`, normalize the common schema |
 | Query service | `execute_query(input_payload) -> dict` | Phase 4 / TV1 | Validate input, call the facade, validate output |
@@ -61,4 +62,4 @@ result = BackwardChainingSolver(kb).solve(query, query_id="Q-VAR-02")
 
 ## 5. Ownership and review notes
 
-TV1 maintains a single vocabulary/KB loader and this contract. TV2 owns lexer/parser and the core model collaboration. TV3 owns the BC search and proof output. The first-order unification module is included as the shared dependency required to run BC now; TV2's Phase-4 work still includes the extended unification/substitution integration and test matrix defined in the workbook.
+TV1 maintains a single vocabulary/KB loader and this contract. TV2 owns lexer/parser, shared model collaboration, unification/substitution, and forward chaining. TV3 owns the BC search and proof output. Both inference strategies use the shared unification and standardize-apart helpers.

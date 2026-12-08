@@ -26,6 +26,27 @@
 | `query_service.py` | `services/` | TV1-11: cập nhật KB và execute query |
 
 ## Theo thành viên
+| File | Folder | Task | Nội dung |
+|---|---|---|---|
+| `parser/lexer.py` | `parser/` | TV2-04 | Tokenizer có position và lỗi từ vựng |
+| `parser/parser.py` | `parser/` | TV2-05/06 | Recursive-descent parse fact, query, multi-premise rule |
+| `parser/validator.py` | `parser/` | TV2-05/07 | Kiểm tra tên predicate, arity, fact ground và unsafe rule |
+| `docs/tv2_syntax_algorithm_notes.md` | `docs/` | TV2-01 | Ghi chú model, cú pháp, MGU/substitution, standardize-apart và FC |
+| `core/term.py` | `core/` | TV2-03 reuse | Variable/Constant model |
+| `core/predicate.py` | `core/` | TV1-09/TV2-03 reuse | Predicate structural equality/hash |
+| `core/rule.py` | `core/` | TV1-09/TV2-03 reuse | Definite Horn Rule model |
+| `core/substitution.py` | `core/` | TV2-09 | Apply and compose variable substitutions |
+| `core/unification.py` | `core/` | TV2-08 | Shared first-order term/predicate unification |
+| `inference/forward_chaining.py` | `inference/` | TV2-11/12/13 | Fixpoint closure, duplicate elimination, derivation provenance and metrics |
+| `docs/mini_horn_grammar.md` | `docs/` | TV2-02 | EBNF, quy ước, ví dụ hợp lệ/không hợp lệ |
+| `docs/term_predicate_rule_design.md` | `docs/` | TV2-03 | Shared model specification |
+| `docs/tv2_module_handoff.md` | `docs/` | TV2-17/18 | TV2 module notes and reproducible demo instructions |
+| `core/standardize.py` | `core/` | TV2-10 (shared) | Standardize rule variables apart |
+| `tests/test_tv2_components.py` | `tests/` | TV2-04 → TV2-16 | Parser, MGU/substitution and FC unit/integration checks |
+| `scripts/run_tv2_demo.py` | `scripts/` | TV2-18 | Reproducible parser, unify and FC console demo |
+| `scripts/compare_tv2_forward_queries.py` | `scripts/` | TV2-16 | Compare FC closure with standard-query SLD answers |
+| `outputs/tv2_fc_query_comparison.md`, `outputs/tv2_fc_query_comparison.json` | `outputs/` | TV2-16 | Expected/actual table and reproducible comparison data |
+| `docs/TV2-16_Doi_chieu_FC_voi_query_chuan.docx` | `docs/` | TV2-16 | Word report with method, metrics, six query comparisons and acceptance result |
 
 ### Trúc – TV1
 
@@ -55,6 +76,7 @@
 | `proof_tree.py` | `explanation/` | TV3-09: serialize proof tree |
 | `output.schema.json` | `schemas/` | Contract QueryResult, metrics và trace tùy chọn |
 | `phase4_loop_detection_trace.md` | `docs/thu/` | Loop key, bound, proof tree, trace event |
+TV2's parser, model integration, MGU/substitution, standardize-apart helper, FC closure/provenance, component tests, query comparison, module notes, and console demo are implemented. Full FC inference façade, enhanced loop detection/memoization, completed CLI, and benchmark remain later-phase integration/evaluation tasks.
 
 ## Kiểm thử và outputs
 
