@@ -1,20 +1,31 @@
-# FILE MAP — P06 Đợt 3 / Cả nhóm
+# P06 – File Map bàn giao Đợt 4
 
-Đường dẫn tính từ thư mục gốc `P06_Dot3_Nhom4/`.
+## Thư mục gốc
 
-## A. Trúc (TV1)
+| File | Vị trí | Mục đích |
+|---|---|---|
+| `README.md` | Gốc | Hướng dẫn cài đặt, test, CLI và giới hạn |
+| `main.py` | Gốc | CLI entry point (TV1-12) |
+| `requirements.txt` | Gốc | Thư viện pytest/jsonschema |
+| `pyproject.toml` | Gốc | Cấu hình project và pytest |
+| `MANIFEST.json` | Gốc | SHA-256, kích thước và đường dẫn file trong ZIP |
+| `validation_report_phase4.json` | Gốc | Kết quả kiểm tra bàn giao Đợt 4 |
 
-| File | Folder | Task | Nội dung |
-|---|---|---|---|
-| `docs/truc/interface_contract.md` | `docs/truc/` | TV1-08 | Contract chữ ký, kiểu dữ liệu, ownership và quy tắc tích hợp |
-| `core/vocabulary.py` | `core/` | TV1-08/09 | Nạp và tra arity từ vocabulary JSON |
-| `core/knowledge_base.py` | `core/` | TV1-09 | Lưu vocabulary, unique ground facts và rules; kiểm tra arity/safe rule |
-| `services/kb_loader.py` | `services/` | TV1-09 | Nạp facts/rules bằng parser và model dùng chung |
-| `docs/truc/core_model_review.md` | `docs/truc/` | TV1-09 | Kết quả review core model và các quyết định đã thống nhất |
-| `tests/test_core_models.py` | `tests/` | TV1-09 (phối hợp) | Equality/hash, substitution composition, standardize-apart |
+## Source dùng chung
 
-## B. Mạnh (TV2)
+| File | Folder | Task |
+|---|---|---|
+| `term.py`, `predicate.py`, `rule.py`, `vocabulary.py` | `core/` | Core model nền |
+| `knowledge_base.py` | `core/` | TV1-11: duplicate guard, KB revision |
+| `substitution.py` | `core/` | TV2-09: apply/compose/restrict |
+| `unification.py` | `core/` | TV2-08: MGU và unify_all |
+| `standardize.py` | `core/` | TV2-10: đổi tên biến rule fresh |
+| `lexer.py`, `parser.py`, `validator.py` | `parser/` | Parser mini-Horn Đợt 3 (kế thừa) |
+| `proof_tree.py` | `explanation/` | TV3-09: ProofNode/ProofTree |
+| `kb_loader.py` | `services/` | Nạp vocabulary/facts/rules/input JSON |
+| `query_service.py` | `services/` | TV1-11: cập nhật KB và execute query |
 
+## Theo thành viên
 | File | Folder | Task | Nội dung |
 |---|---|---|---|
 | `parser/lexer.py` | `parser/` | TV2-04 | Tokenizer có position và lỗi từ vựng |
@@ -37,46 +48,48 @@
 | `outputs/tv2_fc_query_comparison.md`, `outputs/tv2_fc_query_comparison.json` | `outputs/` | TV2-16 | Expected/actual table and reproducible comparison data |
 | `docs/TV2-16_Doi_chieu_FC_voi_query_chuan.docx` | `docs/` | TV2-16 | Word report with method, metrics, six query comparisons and acceptance result |
 
-## C. Thư (TV3)
+### Trúc – TV1
 
-| File | Folder | Task | Nội dung |
-|---|---|---|---|
-| `inference/backward_chaining.py` | `inference/` | TV3-03 → TV3-06 | Fresh rule variables, SLD, query substitution, deduplicate answers |
-| `explanation/proof_tree.py` | `explanation/` | TV3-04/05 | FACT/RULE proof nodes, serialization and used facts/rules |
-| `core/substitution.py` | `core/` | TV3-05 (shared) | Apply and compose substitution |
-| `core/unification.py` | `core/` | Dependency for TV3-04; TV2 shared | Unify term/predicate; returns substitution or failure |
-| `docs/thu/phase3_backward_chaining_implementation.md` | `docs/thu/` | TV3-03 → TV3-06 | Thuật toán, phase boundary, command test |
-| `tests/test_backward_chaining.py` | `tests/` | TV3-03 → TV3-06 | Ground/variable query, multiple answers, UNKNOWN/TIMEOUT |
+| File | Folder | Task |
+|---|---|---|
+| `inference_engine.py` | `inference/` | TV1-10: facade FC/BC, output chuẩn hóa |
+| `query_service.py` | `services/` | TV1-11: KB update và query service |
+| `knowledge_base.py` | `core/` | TV1-11: add_fact, duplicate và revision |
+| `main.py` | Gốc | TV1-12: CLI |
+| `phase4_inference_facade_cli.md` | `docs/truc/` | Tài liệu contract, KB update và CLI |
 
-## D. Shared / inherited files
+### Mạnh – TV2
 
-| File / folder | Nội dung |
-|---|---|
-| `data/knowledge_base/` | Phase-2 predicates, facts, rules authored by Trúc |
-| `data/scenarios/`, `data/queries/` | 12 ticket scenarios and query fixtures |
-| `schemas/` | Input, output and AST JSON schemas |
-| `examples/` | Phase-2 input/output and member examples |
-| `outputs/phase3/` | Runtime result JSON generated during verification |
-| `validation_report_phase3.json` | Test/validation summary |
-| `README.md` | Install, test, demo and phase boundary |
-| `pyproject.toml`, `requirements.txt` | Project/test dependencies |
-| `.gitignore` | Ignore Python cache, venv and secrets |
-| `MANIFEST.json` | SHA-256 manifest for packaged files |
+| File | Folder | Task |
+|---|---|---|
+| `unification.py` | `core/` | TV2-08: MGU |
+| `substitution.py` | `core/` | TV2-09: apply/compose |
+| `standardize.py` | `core/` | TV2-10: standardize-apart |
+| `forward_chaining.py` | `inference/` | TV2-11/12/13: fixpoint, duplicate và provenance |
+| `phase4_unification_forward_chaining.md` | `docs/manh/` | Pseudocode, contract, giới hạn và metrics |
 
-## E. Work not claimed complete
+### Thư – TV3
 
+| File | Folder | Task |
+|---|---|---|
+| `backward_chaining.py` | `inference/` | TV3-07/08/10: loop, bound, trace SLD |
+| `proof_tree.py` | `explanation/` | TV3-09: serialize proof tree |
+| `output.schema.json` | `schemas/` | Contract QueryResult, metrics và trace tùy chọn |
+| `phase4_loop_detection_trace.md` | `docs/thu/` | Loop key, bound, proof tree, trace event |
 TV2's parser, model integration, MGU/substitution, standardize-apart helper, FC closure/provenance, component tests, query comparison, module notes, and console demo are implemented. Full FC inference façade, enhanced loop detection/memoization, completed CLI, and benchmark remain later-phase integration/evaluation tasks.
 
-## F. Chạy lại và minh chứng kiểm thử
+## Kiểm thử và outputs
 
-| File | Folder | Nội dung |
+| File/folder | Vị trí | Nội dung |
 |---|---|---|
-| `scripts/run_phase3_examples.py` | `scripts/` | Chạy lại mọi query có `strategy=backward` và validate output schema |
-| `outputs/phase3/q_basic_01.json` | `outputs/phase3/` | Query ground SuspectGatewayIssue(PC01) |
-| `outputs/phase3/q_basic_02.json` | `outputs/phase3/` | Query ground Recommend(PC01, RestartRouter) |
-| `outputs/phase3/q_var_01.json` | `outputs/phase3/` | Query biến trả 5 thiết bị |
-| `outputs/phase3/q_var_02.json` | `outputs/phase3/` | Query biến trả 2 recommendation |
-| `outputs/phase3/q_var_03.json` | `outputs/phase3/` | Query biến trả 7 ticket |
-| `outputs/phase3/q_unknown_01.json` | `outputs/phase3/` | Query không chứng minh được → UNKNOWN |
-| `outputs/phase3/run_summary.json` | `outputs/phase3/` | Tổng hợp số lượng đáp án và trạng thái schema |
-| `validation_report_phase3.json` | Gốc | Kết quả pytest, KB load và JSON Schema validation |
+| `test_forward_chaining.py` | `tests/` | Fixpoint, ground facts, duplicate, multi-provenance, cycle, FC/BC parity |
+| `test_integration_phase4.py` | `tests/` | Standardize-apart, loop, bound, KB update, output schema |
+| `test_unification_phase4.py` | `tests/` | MGU, mismatches, composition, unify_all |
+| `run_phase4_examples.py` | `scripts/` | Tạo lại demo outputs và validate schema |
+| `cli_default_results.json` | `outputs/phase4/` | Chạy CLI mặc định trên basic_queries.json (3 QueryResult) |
+| `cli_custom_input_result.json` | `outputs/phase4/` | Chạy CLI bằng input JSON ghép theo input schema |
+| `outputs/phase4/*.json` | `outputs/phase4/` | Kết quả CLI, FC/BC, KB update, cycle, bound, closure/provenance |
+| `input.schema.json` | `schemas/` | Input JSON contract |
+| `horn_ast.schema.json` | `schemas/` | AST contract Đợt 2 |
+| `predicates.json`, `facts.json`, `rules.json` | `data/knowledge_base/` | Dữ liệu tri thức chung |
+| `basic_queries.json`, `variable_queries.json` | `data/queries/` | Query mẫu |
