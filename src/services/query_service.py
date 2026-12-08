@@ -6,9 +6,13 @@ from inference.inference_engine import InferenceEngine
 
 
 class QueryService:
-    def __init__(self, knowledge_base: KnowledgeBase, max_depth: int = 80, max_steps: int = 20000):
+    def __init__(self, knowledge_base: KnowledgeBase, max_depth: int = 80,
+                 max_steps: int = 20000, max_time_ms: float = 5000):
         self.kb = knowledge_base
-        self.engine = InferenceEngine(knowledge_base, max_depth=max_depth, max_steps=max_steps)
+        self.engine = InferenceEngine(
+            knowledge_base, max_depth=max_depth, max_steps=max_steps,
+            max_time_ms=max_time_ms,
+        )
 
     def add_fact(self, fact: Predicate) -> dict:
         before_revision = self.kb.revision

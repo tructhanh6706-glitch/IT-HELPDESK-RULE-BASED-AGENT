@@ -357,6 +357,13 @@ Additional requirements:
 - Standardize variables apart before rule application.
 - Distinguish UNKNOWN from execution resource failures.
 
+Input supplied with `--input` is validated against `schemas/input.schema.json`
+before facts, rules, and queries are parsed. Inference applies step and wall-time
+bounds to both strategies; the CLI defaults are 20,000 steps and 5,000 ms per
+query (`--max-steps` and `--max-time-ms` can override them). A completed search
+without a proof returns `UNKNOWN`; reaching a configured bound returns `TIMEOUT`.
+If Python raises `MemoryError`, the result is `OUT_OF_MEMORY`.
+
 ## 8. Technology Stack
 
 | Technology | Purpose |

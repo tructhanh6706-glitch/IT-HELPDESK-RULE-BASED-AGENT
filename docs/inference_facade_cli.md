@@ -30,7 +30,8 @@ python main.py --strategy forward --output outputs/inference/query_integration/a
 ```
 
 - Mặc định: đọc `data/knowledge_base/` và `data/queries/basic_queries.json`.
-- `--input`: nhận một JSON theo `schemas/input.schema.json` (facts/rules/queries).
+- `--input`: nhận một JSON theo `schemas/input.schema.json` (facts/rules/queries); schema được kiểm tra trước khi parse.
+- `--max-steps` và `--max-time-ms`: giới hạn bước và thời gian cho cả FC/BC; mặc định 20.000 bước và 5.000 ms mỗi query.
 - `--add-fact`: có thể lặp nhiều lần; chỉ nhận fact ground và phải thuộc vocabulary.
 - `--query`: chạy một biểu thức thay cho file query.
 - `--strategy`: override chiến lược trong query file.

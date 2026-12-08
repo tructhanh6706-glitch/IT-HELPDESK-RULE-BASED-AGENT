@@ -8,6 +8,10 @@ Quy định định dạng trao đổi dữ liệu chung giữa entry point, Par
 
 File chuẩn: `schemas/input.schema.json`.
 
+CLI input truyền qua `--input` được kiểm tra theo schema này trước khi parse.
+Lỗi schema trả về `INVALID_INPUT` kèm đường dẫn JSON và thông báo kiểm tra; lỗi
+cú pháp biểu thức và rule không an toàn tiếp tục được báo bởi parser/knowledge base.
+
 Cấu trúc tối thiểu:
 
 ```json

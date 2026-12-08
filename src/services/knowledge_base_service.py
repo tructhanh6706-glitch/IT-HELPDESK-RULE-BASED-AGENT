@@ -5,6 +5,7 @@ from pathlib import Path
 from core.knowledge_base import KnowledgeBase
 from core.vocabulary import Vocabulary
 from parser.parser import MiniHornParser
+from services.validation_service import validate_payload
 
 
 def load_knowledge_base(project_root: str | Path) -> KnowledgeBase:
@@ -25,12 +26,24 @@ def load_knowledge_base(project_root: str | Path) -> KnowledgeBase:
     return kb
 
 
-def load_input_payload(input_path: str | Path, vocabulary: Vocabulary) -> tuple[KnowledgeBase, list[dict]]:
-    """Load a single input.schema.json-compatible file (facts, rules, queries)."""
+def load_input_payload(
+    input_path: str | Path,
+    vocabulary: Vocabulary,
+    schema_path: str | Path | None = None,
+) -> tuple[KnowledgeBase, list[dict]]:
+    """Validate and load one input payload against the published JSON Schema."""
     path = Path(input_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("schema_version") != "1.0":
-        raise ValueError("INVALID_INPUT: schema_version must be '1.0'.")
+    contract = (
+        Path(schema_path)
+        if schema_path
+        else Path(__file__).resolve().parents[2] / "schemas" / "input.schema.json"
+    )
+    schema = json.loads(contract.read_text(encoding="utf-8"))
+    errors = validate_payload(payload, schema)
+    if errors:
+        details = "; ".join(errors)
+        raise ValueError(f"INVALID_INPUT: {details}")
     parser = MiniHornParser(vocabulary.as_dict())
     kb = KnowledgeBase(vocabulary)
     for expression in payload.get("facts", []):
