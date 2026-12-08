@@ -1,7 +1,7 @@
 [project]
 name = "p06-it-helpdesk-rule-agent"
-version = "0.3.0"
-description = "P06 mini-Horn parser and backward-chaining prototype"
+version = "0.4.0"
+description = "P06 mini-Horn rule engine with forward/backward chaining and CLI"
 requires-python = ">=3.10"
 
 [project.optional-dependencies]

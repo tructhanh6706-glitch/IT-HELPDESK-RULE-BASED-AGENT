@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-BOUND",
+  "query": "A(PC01)",
+  "strategy": "backward",
+  "status": "TIMEOUT",
+  "answers": [],
+  "execution": {
+    "time_ms": 0.0707,
+    "metrics": {
+      "steps": 4,
+      "loop_pruned": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "A(PC01)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "A(?__p06_1_0_x)",
+      "rule_id": "R-AB",
+      "substitution": {
+        "?__p06_1_0_x": "PC01"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "B(PC01)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "B(?__p06_2_0_x)",
+      "rule_id": "R-BC",
+      "substitution": {
+        "?__p06_2_0_x": "PC01"
+      }
+    }
+  ],
+  "error": {
+    "code": "SEARCH_BOUND_REACHED",
+    "message": "Maximum proof depth (1) reached."
+  }
+}

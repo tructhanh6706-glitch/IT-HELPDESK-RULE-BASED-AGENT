@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-CYCLE",
+  "query": "A(PC01)",
+  "strategy": "backward",
+  "status": "UNKNOWN",
+  "answers": [],
+  "execution": {
+    "time_ms": 0.0714,
+    "metrics": {
+      "steps": 5,
+      "loop_pruned": 1
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "A(PC01)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "A(?__p06_1_0_x)",
+      "rule_id": "R-A",
+      "substitution": {
+        "?__p06_1_0_x": "PC01"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "B(PC01)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "B(?__p06_2_0_x)",
+      "rule_id": "R-B",
+      "substitution": {
+        "?__p06_2_0_x": "PC01"
+      }
+    },
+    {
+      "event": "LOOP_DETECTED",
+      "goal": "A(PC01)",
+      "outcome": "PRUNED",
+      "depth": 2,
+      "message": "Goal already exists on the current proof path."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "B(PC01)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "A(?__p06_2_0_x)",
+      "rule_id": "R-B",
+      "substitution": {
+        "?__p06_1_0_x": "PC01",
+        "?__p06_2_0_x": "PC01"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "A(PC01)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "B(?__p06_1_0_x)",
+      "rule_id": "R-A",
+      "substitution": {
+        "?__p06_1_0_x": "PC01"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    }
+  ]
+}

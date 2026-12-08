@@ -1,0 +1,634 @@
+{
+  "facts": [
+    "NoInternet(PC01)",
+    "WifiAssociated(PC01)",
+    "GatewayUnreachable(PC01)",
+    "Ticket(T1, PC01)",
+    "HasValidIP(PC01)",
+    "IPAssigned(PC01, IP01)",
+    "UsesDNS(PC01, DNS01)",
+    "NoInternet(PC02)",
+    "DNSLookupFailed(PC02)",
+    "Ticket(T2, PC02)",
+    "HasValidIP(PC02)",
+    "IPAssigned(PC02, IP02)",
+    "UsesDNS(PC02, DNS01)",
+    "NoInternet(PC03)",
+    "WifiDisconnected(PC03)",
+    "Ticket(T3, PC03)",
+    "IPAssigned(PC03, IP03)",
+    "UsesDNS(PC03, DNS02)",
+    "NetworkTimeout(PC04, Server01)",
+    "GatewayUnreachable(PC04)",
+    "Ticket(T4, PC04)",
+    "HasValidIP(PC04)",
+    "IPAssigned(PC04, IP04)",
+    "UsesDNS(PC04, DNS01)",
+    "GatewayReachable(PC05)",
+    "GatewayUnreachable(PC05)",
+    "NoInternet(PC05)",
+    "Ticket(T5, PC05)",
+    "HasValidIP(PC05)",
+    "MissingGatewayData(PC06)",
+    "NoInternet(PC06)",
+    "Ticket(T6, PC06)",
+    "WifiAssociated(PC06)",
+    "NoInternet(PC07)",
+    "WifiAssociated(PC07)",
+    "GatewayUnreachable(PC07)",
+    "DNSLookupFailed(PC07)",
+    "Ticket(T7, PC07)",
+    "UsesDNS(PC07, DNS02)",
+    "HasValidIP(PC07)",
+    "NoInternet(PC08)",
+    "WifiAssociated(PC08)",
+    "GatewayUnreachable(PC08)",
+    "Ticket(T8, PC08)",
+    "IPAssigned(PC08, IP08)",
+    "HasValidIP(PC08)",
+    "NoInternet(PC09)",
+    "WifiAssociated(PC09)",
+    "GatewayUnreachable(PC09)",
+    "Ticket(T9, PC09)",
+    "NoInternet(PC10)",
+    "WifiAssociated(PC10)",
+    "GatewayUnreachable(PC10)",
+    "DNSLookupFailed(PC10)",
+    "Ticket(T10, PC10)",
+    "UsesDNS(PC10, DNS01)",
+    "Ticket(T11, PC11)",
+    "HasValidIP(PC12)",
+    "IPAssigned(PC12, IP12)",
+    "UsesDNS(PC12, DNS03)",
+    "WifiAssociated(PC12)",
+    "Ticket(T12, PC12)",
+    "SuspectGatewayIssue(PC01)",
+    "SuspectGatewayIssue(PC07)",
+    "SuspectGatewayIssue(PC08)",
+    "SuspectGatewayIssue(PC09)",
+    "SuspectGatewayIssue(PC10)",
+    "SuspectDNSIssue(PC02)",
+    "SuspectDNSIssue(PC07)",
+    "SuspectDNSIssue(PC10)",
+    "SuspectWiFiIssue(PC03)",
+    "SuspectNetworkTimeoutIssue(PC04)",
+    "SuspectNetworkConfigurationIssue(PC05)",
+    "NeedMoreGatewayData(PC06)",
+    "RequireGatewayInspection(PC01)",
+    "RequireGatewayInspection(PC07)",
+    "RequireGatewayInspection(PC08)",
+    "RequireGatewayInspection(PC09)",
+    "RequireGatewayInspection(PC10)",
+    "Flag(T1, NetworkTeam)",
+    "Flag(T7, NetworkTeam)",
+    "Flag(T8, NetworkTeam)",
+    "Flag(T9, NetworkTeam)",
+    "Flag(T10, NetworkTeam)",
+    "RequireDNSCheck(PC02)",
+    "RequireDNSCheck(PC07)",
+    "RequireDNSCheck(PC10)",
+    "Flag(T2, NetworkTeam)",
+    "RequireWiFiReconnect(PC03)",
+    "Flag(T3, WirelessTeam)",
+    "RequireNetworkStabilityCheck(PC04)",
+    "Recommend(PC05, CollectGatewayDiagnostics)",
+    "Recommend(PC06, CollectGatewayData)",
+    "Flag(T5, NetworkTeam)",
+    "Recommend(PC01, RestartRouter)",
+    "Recommend(PC07, RestartRouter)",
+    "Recommend(PC08, RestartRouter)",
+    "Recommend(PC09, RestartRouter)",
+    "Recommend(PC10, RestartRouter)",
+    "Recommend(PC02, CheckDNSSettings)",
+    "Recommend(PC07, CheckDNSSettings)",
+    "Recommend(PC10, CheckDNSSettings)",
+    "Recommend(PC03, ReconnectWiFi)",
+    "Recommend(PC04, CheckNetworkStability)"
+  ],
+  "provenance": {
+    "SuspectGatewayIssue(PC01)": [
+      {
+        "rule_id": "R01",
+        "premises": [
+          "NoInternet(PC01)",
+          "WifiAssociated(PC01)",
+          "GatewayUnreachable(PC01)"
+        ],
+        "substitution": {
+          "?d": "PC01"
+        }
+      }
+    ],
+    "SuspectGatewayIssue(PC07)": [
+      {
+        "rule_id": "R01",
+        "premises": [
+          "NoInternet(PC07)",
+          "WifiAssociated(PC07)",
+          "GatewayUnreachable(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "SuspectGatewayIssue(PC08)": [
+      {
+        "rule_id": "R01",
+        "premises": [
+          "NoInternet(PC08)",
+          "WifiAssociated(PC08)",
+          "GatewayUnreachable(PC08)"
+        ],
+        "substitution": {
+          "?d": "PC08"
+        }
+      }
+    ],
+    "SuspectGatewayIssue(PC09)": [
+      {
+        "rule_id": "R01",
+        "premises": [
+          "NoInternet(PC09)",
+          "WifiAssociated(PC09)",
+          "GatewayUnreachable(PC09)"
+        ],
+        "substitution": {
+          "?d": "PC09"
+        }
+      }
+    ],
+    "SuspectGatewayIssue(PC10)": [
+      {
+        "rule_id": "R01",
+        "premises": [
+          "NoInternet(PC10)",
+          "WifiAssociated(PC10)",
+          "GatewayUnreachable(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "SuspectDNSIssue(PC02)": [
+      {
+        "rule_id": "R05",
+        "premises": [
+          "NoInternet(PC02)",
+          "DNSLookupFailed(PC02)"
+        ],
+        "substitution": {
+          "?d": "PC02"
+        }
+      }
+    ],
+    "SuspectDNSIssue(PC07)": [
+      {
+        "rule_id": "R05",
+        "premises": [
+          "NoInternet(PC07)",
+          "DNSLookupFailed(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "SuspectDNSIssue(PC10)": [
+      {
+        "rule_id": "R05",
+        "premises": [
+          "NoInternet(PC10)",
+          "DNSLookupFailed(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "SuspectWiFiIssue(PC03)": [
+      {
+        "rule_id": "R09",
+        "premises": [
+          "NoInternet(PC03)",
+          "WifiDisconnected(PC03)"
+        ],
+        "substitution": {
+          "?d": "PC03"
+        }
+      }
+    ],
+    "SuspectNetworkTimeoutIssue(PC04)": [
+      {
+        "rule_id": "R13",
+        "premises": [
+          "NetworkTimeout(PC04, Server01)",
+          "GatewayUnreachable(PC04)"
+        ],
+        "substitution": {
+          "?d": "PC04",
+          "?h": "Server01"
+        }
+      }
+    ],
+    "SuspectNetworkConfigurationIssue(PC05)": [
+      {
+        "rule_id": "R16",
+        "premises": [
+          "GatewayReachable(PC05)",
+          "GatewayUnreachable(PC05)"
+        ],
+        "substitution": {
+          "?d": "PC05"
+        }
+      }
+    ],
+    "NeedMoreGatewayData(PC06)": [
+      {
+        "rule_id": "R18",
+        "premises": [
+          "MissingGatewayData(PC06)",
+          "NoInternet(PC06)"
+        ],
+        "substitution": {
+          "?d": "PC06"
+        }
+      }
+    ],
+    "RequireGatewayInspection(PC01)": [
+      {
+        "rule_id": "R02",
+        "premises": [
+          "SuspectGatewayIssue(PC01)"
+        ],
+        "substitution": {
+          "?d": "PC01"
+        }
+      }
+    ],
+    "RequireGatewayInspection(PC07)": [
+      {
+        "rule_id": "R02",
+        "premises": [
+          "SuspectGatewayIssue(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "RequireGatewayInspection(PC08)": [
+      {
+        "rule_id": "R02",
+        "premises": [
+          "SuspectGatewayIssue(PC08)"
+        ],
+        "substitution": {
+          "?d": "PC08"
+        }
+      }
+    ],
+    "RequireGatewayInspection(PC09)": [
+      {
+        "rule_id": "R02",
+        "premises": [
+          "SuspectGatewayIssue(PC09)"
+        ],
+        "substitution": {
+          "?d": "PC09"
+        }
+      }
+    ],
+    "RequireGatewayInspection(PC10)": [
+      {
+        "rule_id": "R02",
+        "premises": [
+          "SuspectGatewayIssue(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "Flag(T1, NetworkTeam)": [
+      {
+        "rule_id": "R04",
+        "premises": [
+          "SuspectGatewayIssue(PC01)",
+          "Ticket(T1, PC01)"
+        ],
+        "substitution": {
+          "?d": "PC01",
+          "?t": "T1"
+        }
+      }
+    ],
+    "Flag(T7, NetworkTeam)": [
+      {
+        "rule_id": "R04",
+        "premises": [
+          "SuspectGatewayIssue(PC07)",
+          "Ticket(T7, PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07",
+          "?t": "T7"
+        }
+      },
+      {
+        "rule_id": "R08",
+        "premises": [
+          "SuspectDNSIssue(PC07)",
+          "Ticket(T7, PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07",
+          "?t": "T7"
+        }
+      }
+    ],
+    "Flag(T8, NetworkTeam)": [
+      {
+        "rule_id": "R04",
+        "premises": [
+          "SuspectGatewayIssue(PC08)",
+          "Ticket(T8, PC08)"
+        ],
+        "substitution": {
+          "?d": "PC08",
+          "?t": "T8"
+        }
+      }
+    ],
+    "Flag(T9, NetworkTeam)": [
+      {
+        "rule_id": "R04",
+        "premises": [
+          "SuspectGatewayIssue(PC09)",
+          "Ticket(T9, PC09)"
+        ],
+        "substitution": {
+          "?d": "PC09",
+          "?t": "T9"
+        }
+      }
+    ],
+    "Flag(T10, NetworkTeam)": [
+      {
+        "rule_id": "R04",
+        "premises": [
+          "SuspectGatewayIssue(PC10)",
+          "Ticket(T10, PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10",
+          "?t": "T10"
+        }
+      },
+      {
+        "rule_id": "R08",
+        "premises": [
+          "SuspectDNSIssue(PC10)",
+          "Ticket(T10, PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10",
+          "?t": "T10"
+        }
+      }
+    ],
+    "RequireDNSCheck(PC02)": [
+      {
+        "rule_id": "R06",
+        "premises": [
+          "SuspectDNSIssue(PC02)"
+        ],
+        "substitution": {
+          "?d": "PC02"
+        }
+      }
+    ],
+    "RequireDNSCheck(PC07)": [
+      {
+        "rule_id": "R06",
+        "premises": [
+          "SuspectDNSIssue(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "RequireDNSCheck(PC10)": [
+      {
+        "rule_id": "R06",
+        "premises": [
+          "SuspectDNSIssue(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "Flag(T2, NetworkTeam)": [
+      {
+        "rule_id": "R08",
+        "premises": [
+          "SuspectDNSIssue(PC02)",
+          "Ticket(T2, PC02)"
+        ],
+        "substitution": {
+          "?d": "PC02",
+          "?t": "T2"
+        }
+      }
+    ],
+    "RequireWiFiReconnect(PC03)": [
+      {
+        "rule_id": "R10",
+        "premises": [
+          "SuspectWiFiIssue(PC03)"
+        ],
+        "substitution": {
+          "?d": "PC03"
+        }
+      }
+    ],
+    "Flag(T3, WirelessTeam)": [
+      {
+        "rule_id": "R12",
+        "premises": [
+          "SuspectWiFiIssue(PC03)",
+          "Ticket(T3, PC03)"
+        ],
+        "substitution": {
+          "?d": "PC03",
+          "?t": "T3"
+        }
+      }
+    ],
+    "RequireNetworkStabilityCheck(PC04)": [
+      {
+        "rule_id": "R14",
+        "premises": [
+          "SuspectNetworkTimeoutIssue(PC04)"
+        ],
+        "substitution": {
+          "?d": "PC04"
+        }
+      }
+    ],
+    "Recommend(PC05, CollectGatewayDiagnostics)": [
+      {
+        "rule_id": "R17",
+        "premises": [
+          "SuspectNetworkConfigurationIssue(PC05)"
+        ],
+        "substitution": {
+          "?d": "PC05"
+        }
+      }
+    ],
+    "Recommend(PC06, CollectGatewayData)": [
+      {
+        "rule_id": "R19",
+        "premises": [
+          "NeedMoreGatewayData(PC06)"
+        ],
+        "substitution": {
+          "?d": "PC06"
+        }
+      }
+    ],
+    "Flag(T5, NetworkTeam)": [
+      {
+        "rule_id": "R20",
+        "premises": [
+          "SuspectNetworkConfigurationIssue(PC05)",
+          "Ticket(T5, PC05)"
+        ],
+        "substitution": {
+          "?d": "PC05",
+          "?t": "T5"
+        }
+      }
+    ],
+    "Recommend(PC01, RestartRouter)": [
+      {
+        "rule_id": "R03",
+        "premises": [
+          "RequireGatewayInspection(PC01)"
+        ],
+        "substitution": {
+          "?d": "PC01"
+        }
+      }
+    ],
+    "Recommend(PC07, RestartRouter)": [
+      {
+        "rule_id": "R03",
+        "premises": [
+          "RequireGatewayInspection(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "Recommend(PC08, RestartRouter)": [
+      {
+        "rule_id": "R03",
+        "premises": [
+          "RequireGatewayInspection(PC08)"
+        ],
+        "substitution": {
+          "?d": "PC08"
+        }
+      }
+    ],
+    "Recommend(PC09, RestartRouter)": [
+      {
+        "rule_id": "R03",
+        "premises": [
+          "RequireGatewayInspection(PC09)"
+        ],
+        "substitution": {
+          "?d": "PC09"
+        }
+      }
+    ],
+    "Recommend(PC10, RestartRouter)": [
+      {
+        "rule_id": "R03",
+        "premises": [
+          "RequireGatewayInspection(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "Recommend(PC02, CheckDNSSettings)": [
+      {
+        "rule_id": "R07",
+        "premises": [
+          "RequireDNSCheck(PC02)"
+        ],
+        "substitution": {
+          "?d": "PC02"
+        }
+      }
+    ],
+    "Recommend(PC07, CheckDNSSettings)": [
+      {
+        "rule_id": "R07",
+        "premises": [
+          "RequireDNSCheck(PC07)"
+        ],
+        "substitution": {
+          "?d": "PC07"
+        }
+      }
+    ],
+    "Recommend(PC10, CheckDNSSettings)": [
+      {
+        "rule_id": "R07",
+        "premises": [
+          "RequireDNSCheck(PC10)"
+        ],
+        "substitution": {
+          "?d": "PC10"
+        }
+      }
+    ],
+    "Recommend(PC03, ReconnectWiFi)": [
+      {
+        "rule_id": "R11",
+        "premises": [
+          "RequireWiFiReconnect(PC03)"
+        ],
+        "substitution": {
+          "?d": "PC03"
+        }
+      }
+    ],
+    "Recommend(PC04, CheckNetworkStability)": [
+      {
+        "rule_id": "R15",
+        "premises": [
+          "RequireNetworkStabilityCheck(PC04)"
+        ],
+        "substitution": {
+          "?d": "PC04"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "iterations": 4,
+    "rule_activations": 134,
+    "attempted_unifications": 1222,
+    "derived_facts": 42
+  }
+}

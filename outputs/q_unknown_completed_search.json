@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-UNKNOWN-COMPLETED",
+  "query": "SuspectGatewayIssue(PC999)",
+  "strategy": "backward",
+  "status": "UNKNOWN",
+  "answers": [],
+  "execution": {
+    "time_ms": 0.0997,
+    "metrics": {
+      "steps": 12,
+      "loop_pruned": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectGatewayIssue(PC999)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "SuspectGatewayIssue(?__p06_1_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_1_0_d": "PC999"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC01)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC02)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC03)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC05)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC06)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC07)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC08)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC09)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC999)",
+      "outcome": "NO_MATCH",
+      "depth": 1,
+      "candidate": "NoInternet(PC10)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectGatewayIssue(PC999)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "NoInternet(?__p06_1_0_d) & WifiAssociated(?__p06_1_0_d) & GatewayUnreachable(?__p06_1_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_1_0_d": "PC999"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    }
+  ]
+}
