@@ -17,7 +17,6 @@ for path in sorted(ROOT.rglob("*")):
     files.append({"path": relative, "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
 manifest = {
     "project": "P06 – IT Helpdesk Rule-Based Agent",
-    "phase": "5",
     "manifest_version": "1.0",
     "file_count": len(files),
     "files": files,

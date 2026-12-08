@@ -372,21 +372,18 @@ The core logical reasoning algorithms are implemented by the project team. Pre-p
 
 ## 9. Project Structure
 
-The repository follows a modular structure to support maintainability, testing, and future development.
+The project uses a `src/` layout. Importable application modules live under `src/`; fixtures, schemas, generated results, and documentation remain at the repository root. Files marked *generated* are created by the report and presentation build command.
 
 ```text
 P06_IT_HELPDESK_RULE_BASED_AGENT/
-│
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.md
 │   │   └── task_template.md
 │   └── pull_request_template.md
-│
 ├── .vscode/
 │   ├── settings.json
 │   └── launch.json
-│
 ├── docs/
 │   ├── project_plan.md
 │   ├── requirements.md
@@ -402,7 +399,6 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   │   ├── backward_chaining_flow.png
 │   │   └── inference_flow.png
 │   └── references.md
-│
 ├── data/
 │   ├── knowledge_base/
 │   │   ├── predicates.json
@@ -420,84 +416,41 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │       ├── basic_queries.json
 │       ├── variable_queries.json
 │       └── benchmark_queries.json
-│
 ├── src/
-│   ├── core/
-│   │   ├── predicate.py
-│   │   ├── rule.py
-│   │   ├── term.py
-│   │   ├── substitution.py
-│   │   ├── knowledge_base.py
-│   │   ├── unification.py
-│   │   └── exceptions.py
-│   │
-│   ├── parser/
-│   │   ├── lexer.py
-│   │   ├── parser.py
-│   │   ├── parser_validator.py
-│   │   └── syntax_error.py
-│   │
-│   ├── inference/
-│   │   ├── forward_chaining.py
-│   │   ├── backward_chaining.py
-│   │   ├── sld_resolution.py
-│   │   ├── standardize_apart.py
-│   │   ├── loop_detection.py
-│   │   └── inference_engine.py
-│   │
-│   ├── explanation/
-│   │   ├── proof_node.py
-│   │   ├── proof_tree.py
-│   │   ├── provenance.py
-│   │   └── trace_formatter.py
-│   │
-│   ├── services/
-│   │   ├── query_service.py
-│   │   ├── knowledge_base_service.py
-│   │   ├── validation_service.py
-│   │   └── benchmark_service.py
-│   │
-│   ├── evaluation/
-│   │   ├── metrics.py
-│   │   ├── result_comparator.py
-│   │   └── performance_tracker.py
-│   │
-│   ├── utils/
-│   │   ├── json_handler.py
-│   │   ├── logger.py
-│   │   ├── timer.py
-│   │   └── config.py
-│   │
-│   └── interface/
-│       ├── cli.py
-│       └── display.py
-│
+│   ├── core/ (predicate.py, rule.py, term.py, substitution.py, knowledge_base.py, unification.py, exceptions.py, vocabulary.py)
+│   ├── parser/ (lexer.py, parser.py, parser_validator.py, syntax_error.py)
+│   ├── inference/ (forward_chaining.py, backward_chaining.py, sld_resolution.py, standardize_apart.py, loop_detection.py, inference_engine.py, metrics.py)
+│   ├── explanation/ (proof_node.py, proof_tree.py, provenance.py, trace_formatter.py)
+│   ├── services/ (query_service.py, knowledge_base_service.py, validation_service.py, benchmark_service.py)
+│   ├── evaluation/ (metrics.py, result_comparator.py, performance_tracker.py)
+│   ├── utils/ (json_handler.py, logger.py, timer.py, config.py)
+│   └── interface/ (cli.py, display.py)
 ├── tests/
 │   ├── unit/
 │   ├── integration/
 │   ├── scenarios/
 │   └── conftest.py
-│
 ├── benchmarks/
 │   ├── run_benchmark.py
 │   ├── benchmark_dataset.json
 │   └── benchmark_config.json
-│
 ├── outputs/
 │   ├── inference/
 │   ├── explanations/
 │   ├── test_results/
 │   └── benchmarks/
-│
 ├── reports/
 │   ├── figures/
 │   ├── tables/
-│   └── Report.pdf
-│
+│   └── Report.pdf (generated)
 ├── presentation/
-│   ├── slides.pdf
+│   ├── slides.pdf (generated)
 │   └── demo/
-│
+├── schemas/
+├── examples/
+├── scripts/
+├── pyproject.toml
+├── MANIFEST.json
 ├── main.py
 ├── requirements.txt
 ├── README.md
@@ -505,7 +458,14 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 └── LICENSE
 ```
 
-*Note: This is the proposed repository structure. Files and directories may be adjusted during implementation.*
+Scenario-specific JSON files are subsets for convenient inspection; `all_scenarios.json` remains the canonical input to the full scenario suite. Architecture and inference diagrams are provided as PNG files in docs/diagrams/.
+
+Generate the DOCX/Markdown report, presentation source, `reports/Report.pdf`, and `presentation/slides.pdf` after running validation:
+
+```bash
+python scripts/run_validation.py
+python scripts/build_project_documents.py
+```
 
 ## 10. Installation and Execution
 
@@ -519,7 +479,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 
 ```bash
 git clone <repository-url>
-cd P06_IT_HELPDESK_RULE_BASED_AGENT
+cd IT-HELPDESK-RULE-BASED-AGENT
 ```
 
 ### Step 2: Create a Virtual Environment
@@ -554,7 +514,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-*Execution commands and dependencies will be updated according to the final implementation.*
+Run `python scripts/run_demo.py` for a reproducible walkthrough, `python -m pytest -q` for tests, and `python scripts/run_validation.py` for the full validation workflow.
 
 ## 11. Testing and Evaluation
 

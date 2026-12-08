@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "query_id": "DEMO-UNKNOWN",
+  "query": "DNSLookupFailed(PC99)",
+  "strategy": "backward",
+  "status": "UNKNOWN",
+  "answers": [],
+  "execution": {
+    "time_ms": 0.0797,
+    "metrics": {
+      "steps": 4,
+      "loop_pruned": 0,
+      "rule_activations": 0,
+      "attempted_unifications": 3,
+      "derived_facts": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC99)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "DNSLookupFailed(PC02)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC99)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "DNSLookupFailed(PC07)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC99)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "DNSLookupFailed(PC10)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 1,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC01",
+      "title": "Gateway connectivity failure",
+      "purpose": "Chẩn đoán Gateway và đề xuất RestartRouter.",
+      "facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)",
+        "Ticket(T1, PC01)"
+      ],
+      "query": {
+        "id": "Q01",
+        "expression": "Recommend(PC01, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "RestartRouter"
+          }
+        ],
+        "proof_rules": [
+          "R01",
+          "R02",
+          "R03"
+        ]
+      }
+    }
+  ]
+}

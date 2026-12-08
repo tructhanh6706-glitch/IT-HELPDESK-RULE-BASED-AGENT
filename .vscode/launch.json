@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run helpdesk CLI",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "args": ["--pretty"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

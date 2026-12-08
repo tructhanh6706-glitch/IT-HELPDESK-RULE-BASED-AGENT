@@ -1,5 +1,0 @@
-$ /opt/pyvenv/bin/python -m compileall -q core parser inference explanation services tests scripts
-
-STDOUT
-
-STDERR

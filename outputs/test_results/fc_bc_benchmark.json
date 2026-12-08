@@ -1,0 +1,217 @@
+{
+  "suite": "forward_backward_inference_benchmark",
+  "generated_at_utc": "2026-12-08T17:39:25.048444+00:00",
+  "environment": {
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "dataset": "data/knowledge_base/facts.json + rules.json",
+    "base_fact_count": 62,
+    "rule_count": 20,
+    "vocabulary_count": 24,
+    "repetitions_per_strategy_query": 20,
+    "memory_method": "tracemalloc peak traced Python allocations around each full InferenceEngine.run; not whole-process RSS.",
+    "latency_method": "perf_counter wall-clock around the full query call; report median, mean and empirical p95.",
+    "metric_definition": {
+      "FC.rule_activations": "Number of complete rule-body matches during forward closure.",
+      "BC.rule_activations": "Number of rule heads successfully unified with a selected goal.",
+      "attempted_unifications": "Number of fact/rule unification attempts performed by the strategy.",
+      "derived_facts": "Unique new ground facts materialized; BC is query-directed and reports 0."
+    }
+  },
+  "comparison": [
+    {
+      "query_id": "BENCH-01",
+      "query": "Recommend(PC10, ?action)",
+      "fc_status": "PROVED",
+      "bc_status": "PROVED",
+      "fc_answers": 2,
+      "bc_answers": 2,
+      "same_status": true,
+      "same_answer_substitutions": true,
+      "parity": "PASS"
+    },
+    {
+      "query_id": "BENCH-02",
+      "query": "SuspectGatewayIssue(PC01)",
+      "fc_status": "PROVED",
+      "bc_status": "PROVED",
+      "fc_answers": 1,
+      "bc_answers": 1,
+      "same_status": true,
+      "same_answer_substitutions": true,
+      "parity": "PASS"
+    },
+    {
+      "query_id": "BENCH-03",
+      "query": "Flag(T7, NetworkTeam)",
+      "fc_status": "PROVED",
+      "bc_status": "PROVED",
+      "fc_answers": 1,
+      "bc_answers": 1,
+      "same_status": true,
+      "same_answer_substitutions": true,
+      "parity": "PASS"
+    }
+  ],
+  "benchmark_rows": [
+    {
+      "query_id": "BENCH-01",
+      "query": "Recommend(PC10, ?action)",
+      "strategy": "forward",
+      "status": "PROVED",
+      "answer_count": 2,
+      "answers": [
+        [
+          [
+            "?action",
+            "CheckDNSSettings"
+          ]
+        ],
+        [
+          [
+            "?action",
+            "RestartRouter"
+          ]
+        ]
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 20.7898,
+      "latency_ms_mean": 21.1988,
+      "latency_ms_p95": 24.2437,
+      "peak_tracemalloc_bytes_max": 102126,
+      "peak_tracemalloc_bytes_median": 101175,
+      "metrics_median": {
+        "attempted_unifications": 1222.0,
+        "derived_facts": 42.0,
+        "iterations": 4.0,
+        "rule_activations": 134.0
+      }
+    },
+    {
+      "query_id": "BENCH-01",
+      "query": "Recommend(PC10, ?action)",
+      "strategy": "backward",
+      "status": "PROVED",
+      "answer_count": 2,
+      "answers": [
+        [
+          [
+            "?action",
+            "CheckDNSSettings"
+          ]
+        ],
+        [
+          [
+            "?action",
+            "RestartRouter"
+          ]
+        ]
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 3.2518,
+      "latency_ms_mean": 3.3512,
+      "latency_ms_p95": 3.9903,
+      "peak_tracemalloc_bytes_max": 60996,
+      "peak_tracemalloc_bytes_median": 60865,
+      "metrics_median": {
+        "attempted_unifications": 64.0,
+        "derived_facts": 0.0,
+        "loop_pruned": 0.0,
+        "rule_activations": 16.0,
+        "steps": 85.0
+      }
+    },
+    {
+      "query_id": "BENCH-02",
+      "query": "SuspectGatewayIssue(PC01)",
+      "strategy": "forward",
+      "status": "PROVED",
+      "answer_count": 1,
+      "answers": [
+        []
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 21.2468,
+      "latency_ms_mean": 21.3713,
+      "latency_ms_p95": 23.5648,
+      "peak_tracemalloc_bytes_max": 100786,
+      "peak_tracemalloc_bytes_median": 100763,
+      "metrics_median": {
+        "attempted_unifications": 1222.0,
+        "derived_facts": 42.0,
+        "iterations": 4.0,
+        "rule_activations": 134.0
+      }
+    },
+    {
+      "query_id": "BENCH-02",
+      "query": "SuspectGatewayIssue(PC01)",
+      "strategy": "backward",
+      "status": "PROVED",
+      "answer_count": 1,
+      "answers": [
+        []
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 0.9627,
+      "latency_ms_mean": 1.0451,
+      "latency_ms_p95": 1.4657,
+      "peak_tracemalloc_bytes_max": 21712,
+      "peak_tracemalloc_bytes_median": 21712,
+      "metrics_median": {
+        "attempted_unifications": 24.0,
+        "derived_facts": 0.0,
+        "loop_pruned": 0.0,
+        "rule_activations": 1.0,
+        "steps": 28.0
+      }
+    },
+    {
+      "query_id": "BENCH-03",
+      "query": "Flag(T7, NetworkTeam)",
+      "strategy": "forward",
+      "status": "PROVED",
+      "answer_count": 1,
+      "answers": [
+        []
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 19.8977,
+      "latency_ms_mean": 19.9628,
+      "latency_ms_p95": 21.6163,
+      "peak_tracemalloc_bytes_max": 100763,
+      "peak_tracemalloc_bytes_median": 100763,
+      "metrics_median": {
+        "attempted_unifications": 1222.0,
+        "derived_facts": 42.0,
+        "iterations": 4.0,
+        "rule_activations": 134.0
+      }
+    },
+    {
+      "query_id": "BENCH-03",
+      "query": "Flag(T7, NetworkTeam)",
+      "strategy": "backward",
+      "status": "PROVED",
+      "answer_count": 1,
+      "answers": [
+        []
+      ],
+      "repetitions": 20,
+      "latency_ms_median": 6.8132,
+      "latency_ms_mean": 7.1968,
+      "latency_ms_p95": 8.1466,
+      "peak_tracemalloc_bytes_max": 124089,
+      "peak_tracemalloc_bytes_median": 124089,
+      "metrics_median": {
+        "attempted_unifications": 273.0,
+        "derived_facts": 0.0,
+        "loop_pruned": 0.0,
+        "rule_activations": 6.0,
+        "steps": 314.0
+      }
+    }
+  ],
+  "parity_passed": 3,
+  "parity_total": 3
+}

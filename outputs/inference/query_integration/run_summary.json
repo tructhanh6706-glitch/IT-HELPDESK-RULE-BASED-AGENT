@@ -1,0 +1,22 @@
+{
+  "phase": "Đợt 5 – Kiểm thử / Thực nghiệm",
+  "generated_at_utc": "2026-12-06T18:18:21.018309+00:00",
+  "ticket_scenarios": {
+    "passed": 12,
+    "total": 12,
+    "ground_facts": 62
+  },
+  "fc_bc_benchmark": {
+    "parity_passed": 3,
+    "parity_total": 3,
+    "repetitions_per_pair": 20
+  },
+  "outputs": [
+    "outputs/validation/ticket_scenario_results.json",
+    "outputs/validation/ticket_scenario_results.csv",
+    "outputs/validation/fc_bc_benchmark.json",
+    "outputs/validation/fc_bc_benchmark.csv",
+    "outputs/validation/scenarios/SC01.json ... SC12.json",
+    "outputs/validation/comparisons/bench-01_forward.json ... bench-03_backward.json"
+  ]
+}

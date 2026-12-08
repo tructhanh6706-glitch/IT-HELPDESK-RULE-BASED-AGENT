@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q08",
+  "query": "Recommend(PC08, RestartRouter)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {},
+      "proof_tree": {
+        "goal": "Recommend(PC08, RestartRouter)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireGatewayInspection(PC08)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectGatewayIssue(PC08)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC08)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "WifiAssociated(PC08)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "GatewayUnreachable(PC08)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R01",
+                "substitution": {
+                  "?d": "PC08"
+                }
+              }
+            ],
+            "rule_id": "R02",
+            "substitution": {
+              "?d": "PC08"
+            }
+          }
+        ],
+        "rule_id": "R03",
+        "substitution": {
+          "?d": "PC08"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC08)",
+        "WifiAssociated(PC08)",
+        "GatewayUnreachable(PC08)"
+      ],
+      "used_rules": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.2612,
+    "metrics": {
+      "steps": 17,
+      "loop_pruned": 0,
+      "rule_activations": 3,
+      "attempted_unifications": 11,
+      "derived_facts": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_1_0_d, RestartRouter)",
+      "rule_id": "R03",
+      "substitution": {
+        "?__p06_1_0_d": "PC08"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireGatewayInspection(PC08)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireGatewayInspection(?__p06_2_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_2_0_d": "PC08"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectGatewayIssue(PC08)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectGatewayIssue(?__p06_3_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_3_0_d": "PC08"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC08)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC08)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "WifiAssociated(PC08)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "WifiAssociated(PC08)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "GatewayUnreachable(PC08)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "GatewayUnreachable(PC08)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectGatewayIssue(PC08)",
+      "outcome": "PROVED",
+      "depth": 2,
+      "candidate": "NoInternet(?__p06_3_0_d) & WifiAssociated(?__p06_3_0_d) & GatewayUnreachable(?__p06_3_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_1_0_d": "PC08",
+        "?__p06_2_0_d": "PC08",
+        "?__p06_3_0_d": "PC08"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireGatewayInspection(PC08)",
+      "outcome": "PROVED",
+      "depth": 1,
+      "candidate": "SuspectGatewayIssue(?__p06_2_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_1_0_d": "PC08",
+        "?__p06_2_0_d": "PC08",
+        "?__p06_3_0_d": "PC08"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "PROVED",
+      "depth": 0,
+      "candidate": "RequireGatewayInspection(?__p06_1_0_d)",
+      "rule_id": "R03",
+      "substitution": {
+        "?__p06_1_0_d": "PC08",
+        "?__p06_2_0_d": "PC08",
+        "?__p06_3_0_d": "PC08"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_4_0_d, CheckDNSSettings)",
+      "rule_id": "R07"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_5_0_d, ReconnectWiFi)",
+      "rule_id": "R11"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_6_0_d, CheckNetworkStability)",
+      "rule_id": "R15"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_7_0_d, CollectGatewayDiagnostics)",
+      "rule_id": "R17"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_8_0_d, CollectGatewayData)",
+      "rule_id": "R19"
+    }
+  ]
+}

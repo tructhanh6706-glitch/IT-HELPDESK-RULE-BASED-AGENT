@@ -1,0 +1,111 @@
+{
+  "project": "P06 – IT Helpdesk Rule-Based Agent",
+  "phase": "Đợt 4 – Tích hợp / Mở rộng",
+  "generated_on": "2026-12-07",
+  "overall_status": "PASS_WITH_REVIEW_PENDING",
+  "tasks": {
+    "TRUC_TV1": [
+      "TV1-10",
+      "TV1-11",
+      "TV1-12"
+    ],
+    "MANH_TV2": [
+      "TV2-08",
+      "TV2-09",
+      "TV2-10",
+      "TV2-11",
+      "TV2-12",
+      "TV2-13"
+    ],
+    "THU_TV3": [
+      "TV3-07",
+      "TV3-08",
+      "TV3-09",
+      "TV3-10"
+    ]
+  },
+  "automated_checks": {
+    "pytest": {
+      "total": 38,
+      "passed": 38,
+      "failed": 0,
+      "breakdown": {
+        "test_backward_chaining.py": 6,
+        "test_core_models.py": 6,
+        "test_forward_chaining.py": 5,
+        "test_integration_phase4.py": 5,
+        "test_parser.py": 10,
+        "test_unification_phase4.py": 6
+      }
+    },
+    "python_compileall": "PASS",
+    "query_result_json_schema": {
+      "validated_records": 26,
+      "status": "PASS"
+    },
+    "cli_default_mode": {
+      "status": "PASS",
+      "query_results": 3
+    },
+    "cli_combined_input_mode": {
+      "status": "PASS",
+      "input": "examples/input_gateway.json"
+    }
+  },
+  "forward_chaining": {
+    "base_facts": 62,
+    "derived_facts": 42,
+    "closure_facts": 104,
+    "iterations": 4,
+    "rule_activations": 134,
+    "attempted_unifications": 1222,
+    "unique_facts": "PASS",
+    "ground_only": "PASS",
+    "multiple_provenance": "PASS"
+  },
+  "integration_checks": {
+    "same_query_fc_bc_parity": {
+      "query": "Recommend(PC10, ?action)",
+      "answers": 2,
+      "status": "PASS"
+    },
+    "kb_update": {
+      "added_fact": "DNSLookupFailed(PC06)",
+      "query": "Recommend(PC06, CheckDNSSettings)",
+      "forward_status": "PROVED",
+      "backward_status": "PROVED",
+      "duplicate_ignored": true,
+      "status": "PASS"
+    },
+    "bc_cycle": {
+      "pattern": "A -> B -> A",
+      "status": "UNKNOWN",
+      "loop_detected": true,
+      "status_check": "PASS",
+      "trace_events": [
+        "RULE_CANDIDATE",
+        "RULE_BRANCH",
+        "LOOP_DETECTED"
+      ],
+      "failed_rule_branch_recorded": true
+    },
+    "bc_depth_bound": {
+      "status": "TIMEOUT",
+      "status_check": "PASS"
+    }
+  },
+  "key_outputs": [
+    "outputs/demo/query_integration/q_basic_01.json",
+    "outputs/demo/query_integration/q_basic_02.json",
+    "outputs/demo/query_integration/q_basic_03.json",
+    "outputs/demo/query_integration/q_fc_variable.json",
+    "outputs/demo/query_integration/q_bc_variable.json",
+    "outputs/demo/query_integration/q_kb_update.json",
+    "outputs/demo/query_integration/q_kb_update_forward.json",
+    "outputs/demo/query_integration/q_unknown_completed_search.json",
+    "outputs/demo/query_integration/q_cycle_loop_detected.json",
+    "outputs/demo/query_integration/q_depth_bound_timeout.json",
+    "outputs/demo/query_integration/forward_closure_and_provenance.json"
+  ],
+  "review_note": "Các task được đề xuất trạng thái Chờ review cho đến khi thành viên review chéo và chạy trên repository chung."
+}

@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q10",
+  "query": "Recommend(PC10, ?action)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {
+        "?action": "RestartRouter"
+      },
+      "proof_tree": {
+        "goal": "Recommend(PC10, RestartRouter)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireGatewayInspection(PC10)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectGatewayIssue(PC10)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "WifiAssociated(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "GatewayUnreachable(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R01",
+                "substitution": {
+                  "?d": "PC10"
+                }
+              }
+            ],
+            "rule_id": "R02",
+            "substitution": {
+              "?d": "PC10"
+            }
+          }
+        ],
+        "rule_id": "R03",
+        "substitution": {
+          "?d": "PC10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "WifiAssociated(PC10)",
+        "GatewayUnreachable(PC10)"
+      ],
+      "used_rules": [
+        "R01",
+        "R02",
+        "R03"
+      ]
+    },
+    {
+      "substitution": {
+        "?action": "CheckDNSSettings"
+      },
+      "proof_tree": {
+        "goal": "Recommend(PC10, CheckDNSSettings)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireDNSCheck(PC10)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectDNSIssue(PC10)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "DNSLookupFailed(PC10)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R05",
+                "substitution": {
+                  "?d": "PC10"
+                }
+              }
+            ],
+            "rule_id": "R06",
+            "substitution": {
+              "?d": "PC10"
+            }
+          }
+        ],
+        "rule_id": "R07",
+        "substitution": {
+          "?d": "PC10"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC10)",
+        "DNSLookupFailed(PC10)"
+      ],
+      "used_rules": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.6156,
+    "metrics": {
+      "steps": 43,
+      "loop_pruned": 0,
+      "rule_activations": 16,
+      "attempted_unifications": 22,
+      "derived_facts": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_1_0_d, RestartRouter)",
+      "rule_id": "R03",
+      "substitution": {
+        "?__p06_1_0_d": "PC10",
+        "?action": "RestartRouter"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireGatewayInspection(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireGatewayInspection(?__p06_2_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_2_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectGatewayIssue(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectGatewayIssue(?__p06_3_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_3_0_d": "PC10"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC10)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "WifiAssociated(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "WifiAssociated(PC10)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "GatewayUnreachable(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "GatewayUnreachable(PC10)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectGatewayIssue(PC10)",
+      "outcome": "PROVED",
+      "depth": 2,
+      "candidate": "NoInternet(?__p06_3_0_d) & WifiAssociated(?__p06_3_0_d) & GatewayUnreachable(?__p06_3_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_1_0_d": "PC10",
+        "?__p06_2_0_d": "PC10",
+        "?__p06_3_0_d": "PC10",
+        "?action": "RestartRouter"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireGatewayInspection(PC10)",
+      "outcome": "PROVED",
+      "depth": 1,
+      "candidate": "SuspectGatewayIssue(?__p06_2_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_1_0_d": "PC10",
+        "?__p06_2_0_d": "PC10",
+        "?__p06_3_0_d": "PC10",
+        "?action": "RestartRouter"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "PROVED",
+      "depth": 0,
+      "candidate": "RequireGatewayInspection(?__p06_1_0_d)",
+      "rule_id": "R03",
+      "substitution": {
+        "?__p06_1_0_d": "PC10",
+        "?__p06_2_0_d": "PC10",
+        "?__p06_3_0_d": "PC10",
+        "?action": "RestartRouter"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_4_0_d, CheckDNSSettings)",
+      "rule_id": "R07",
+      "substitution": {
+        "?__p06_4_0_d": "PC10",
+        "?action": "CheckDNSSettings"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireDNSCheck(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireDNSCheck(?__p06_5_0_d)",
+      "rule_id": "R06",
+      "substitution": {
+        "?__p06_5_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectDNSIssue(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectDNSIssue(?__p06_6_0_d)",
+      "rule_id": "R05",
+      "substitution": {
+        "?__p06_6_0_d": "PC10"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC10)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "DNSLookupFailed(PC10)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectDNSIssue(PC10)",
+      "outcome": "PROVED",
+      "depth": 2,
+      "candidate": "NoInternet(?__p06_6_0_d) & DNSLookupFailed(?__p06_6_0_d)",
+      "rule_id": "R05",
+      "substitution": {
+        "?__p06_4_0_d": "PC10",
+        "?__p06_5_0_d": "PC10",
+        "?__p06_6_0_d": "PC10",
+        "?action": "CheckDNSSettings"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireDNSCheck(PC10)",
+      "outcome": "PROVED",
+      "depth": 1,
+      "candidate": "SuspectDNSIssue(?__p06_5_0_d)",
+      "rule_id": "R06",
+      "substitution": {
+        "?__p06_4_0_d": "PC10",
+        "?__p06_5_0_d": "PC10",
+        "?__p06_6_0_d": "PC10",
+        "?action": "CheckDNSSettings"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "PROVED",
+      "depth": 0,
+      "candidate": "RequireDNSCheck(?__p06_4_0_d)",
+      "rule_id": "R07",
+      "substitution": {
+        "?__p06_4_0_d": "PC10",
+        "?__p06_5_0_d": "PC10",
+        "?__p06_6_0_d": "PC10",
+        "?action": "CheckDNSSettings"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_7_0_d, ReconnectWiFi)",
+      "rule_id": "R11",
+      "substitution": {
+        "?__p06_7_0_d": "PC10",
+        "?action": "ReconnectWiFi"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireWiFiReconnect(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireWiFiReconnect(?__p06_8_0_d)",
+      "rule_id": "R10",
+      "substitution": {
+        "?__p06_8_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectWiFiIssue(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectWiFiIssue(?__p06_9_0_d)",
+      "rule_id": "R09",
+      "substitution": {
+        "?__p06_9_0_d": "PC10"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC10)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC10)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectWiFiIssue(PC10)",
+      "outcome": "FAILED",
+      "depth": 2,
+      "candidate": "NoInternet(?__p06_9_0_d) & WifiDisconnected(?__p06_9_0_d)",
+      "rule_id": "R09",
+      "substitution": {
+        "?__p06_7_0_d": "PC10",
+        "?__p06_8_0_d": "PC10",
+        "?__p06_9_0_d": "PC10",
+        "?action": "ReconnectWiFi"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireWiFiReconnect(PC10)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "SuspectWiFiIssue(?__p06_8_0_d)",
+      "rule_id": "R10",
+      "substitution": {
+        "?__p06_7_0_d": "PC10",
+        "?__p06_8_0_d": "PC10",
+        "?action": "ReconnectWiFi"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "RequireWiFiReconnect(?__p06_7_0_d)",
+      "rule_id": "R11",
+      "substitution": {
+        "?__p06_7_0_d": "PC10",
+        "?action": "ReconnectWiFi"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_10_0_d, CheckNetworkStability)",
+      "rule_id": "R15",
+      "substitution": {
+        "?__p06_10_0_d": "PC10",
+        "?action": "CheckNetworkStability"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireNetworkStabilityCheck(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireNetworkStabilityCheck(?__p06_11_0_d)",
+      "rule_id": "R14",
+      "substitution": {
+        "?__p06_11_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectNetworkTimeoutIssue(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectNetworkTimeoutIssue(?__p06_12_0_d)",
+      "rule_id": "R13",
+      "substitution": {
+        "?__p06_12_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectNetworkTimeoutIssue(PC10)",
+      "outcome": "FAILED",
+      "depth": 2,
+      "candidate": "NetworkTimeout(?__p06_12_0_d, ?__p06_12_1_h) & GatewayUnreachable(?__p06_12_0_d)",
+      "rule_id": "R13",
+      "substitution": {
+        "?__p06_10_0_d": "PC10",
+        "?__p06_11_0_d": "PC10",
+        "?__p06_12_0_d": "PC10",
+        "?action": "CheckNetworkStability"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireNetworkStabilityCheck(PC10)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "SuspectNetworkTimeoutIssue(?__p06_11_0_d)",
+      "rule_id": "R14",
+      "substitution": {
+        "?__p06_10_0_d": "PC10",
+        "?__p06_11_0_d": "PC10",
+        "?action": "CheckNetworkStability"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "RequireNetworkStabilityCheck(?__p06_10_0_d)",
+      "rule_id": "R15",
+      "substitution": {
+        "?__p06_10_0_d": "PC10",
+        "?action": "CheckNetworkStability"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_13_0_d, CollectGatewayDiagnostics)",
+      "rule_id": "R17",
+      "substitution": {
+        "?__p06_13_0_d": "PC10",
+        "?action": "CollectGatewayDiagnostics"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectNetworkConfigurationIssue(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "SuspectNetworkConfigurationIssue(?__p06_14_0_d)",
+      "rule_id": "R16",
+      "substitution": {
+        "?__p06_14_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectNetworkConfigurationIssue(PC10)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "GatewayReachable(?__p06_14_0_d) & GatewayUnreachable(?__p06_14_0_d)",
+      "rule_id": "R16",
+      "substitution": {
+        "?__p06_13_0_d": "PC10",
+        "?__p06_14_0_d": "PC10",
+        "?action": "CollectGatewayDiagnostics"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "SuspectNetworkConfigurationIssue(?__p06_13_0_d)",
+      "rule_id": "R17",
+      "substitution": {
+        "?__p06_13_0_d": "PC10",
+        "?action": "CollectGatewayDiagnostics"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_15_0_d, CollectGatewayData)",
+      "rule_id": "R19",
+      "substitution": {
+        "?__p06_15_0_d": "PC10",
+        "?action": "CollectGatewayData"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "NeedMoreGatewayData(PC10)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "NeedMoreGatewayData(?__p06_16_0_d)",
+      "rule_id": "R18",
+      "substitution": {
+        "?__p06_16_0_d": "PC10"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "NeedMoreGatewayData(PC10)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "MissingGatewayData(?__p06_16_0_d) & NoInternet(?__p06_16_0_d)",
+      "rule_id": "R18",
+      "substitution": {
+        "?__p06_15_0_d": "PC10",
+        "?__p06_16_0_d": "PC10",
+        "?action": "CollectGatewayData"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC10, ?action)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "NeedMoreGatewayData(?__p06_15_0_d)",
+      "rule_id": "R19",
+      "substitution": {
+        "?__p06_15_0_d": "PC10",
+        "?action": "CollectGatewayData"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    }
+  ]
+}

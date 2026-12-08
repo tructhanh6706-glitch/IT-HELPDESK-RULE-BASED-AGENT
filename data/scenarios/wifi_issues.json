@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 1,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC03",
+      "title": "Wi-Fi disconnected",
+      "purpose": "Chẩn đoán mất kết nối Wi-Fi và đề xuất kết nối lại.",
+      "facts": [
+        "NoInternet(PC03)",
+        "WifiDisconnected(PC03)",
+        "Ticket(T3, PC03)"
+      ],
+      "query": {
+        "id": "Q03",
+        "expression": "Recommend(PC03, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "ReconnectWiFi"
+          }
+        ],
+        "proof_rules": [
+          "R09",
+          "R10",
+          "R11"
+        ]
+      }
+    }
+  ]
+}

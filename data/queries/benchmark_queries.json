@@ -1,0 +1,16 @@
+{
+  "queries": [
+    {
+      "id": "BENCH-01",
+      "expression": "Recommend(PC10, ?action)"
+    },
+    {
+      "id": "BENCH-02",
+      "expression": "SuspectGatewayIssue(PC01)"
+    },
+    {
+      "id": "BENCH-03",
+      "expression": "Flag(T7, NetworkTeam)"
+    }
+  ]
+}

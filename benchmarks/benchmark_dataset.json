@@ -1,0 +1,5 @@
+{
+  "name": "helpdesk-inference-query-set",
+  "description": "Benchmark query fixture stored in data/queries/benchmark_queries.json",
+  "query_file": "data/queries/benchmark_queries.json"
+}

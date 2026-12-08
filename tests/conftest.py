@@ -1,10 +1,11 @@
 from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SOURCE_ROOT = ROOT / "src"
+if str(SOURCE_ROOT) not in sys.path:
+    sys.path.insert(0, str(SOURCE_ROOT))
 import pytest
-from services.kb_loader import load_knowledge_base
+from services.knowledge_base_service import load_knowledge_base
 
 @pytest.fixture(scope="session")
 def project_root():

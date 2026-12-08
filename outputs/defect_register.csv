@@ -1,2 +1,0 @@
-﻿defect_id,classification,description,owner,fix_commit,retest_evidence,status
-NO-DEFECT,Parser / Unify / FC / BC / Trace / Data / CLI / Benchmark,Không ghi nhận defect mở trong lượt kiểm thử tự động này; không tạo lỗi giả để điền issue log.,Trúc điều phối; Mạnh/Thư theo module nếu có lỗi phát sinh,N/A – không có defect cần sửa,75 automated tests; 12/12 scenarios; 3/3 FC/BC parity checks,No open defect

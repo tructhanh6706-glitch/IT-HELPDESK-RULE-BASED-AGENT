@@ -1,0 +1,9 @@
+{
+  "left": "?device",
+  "right": "PC01",
+  "mgu": {
+    "?device": "PC01"
+  },
+  "unification_succeeded": true,
+  "status": "PASS"
+}

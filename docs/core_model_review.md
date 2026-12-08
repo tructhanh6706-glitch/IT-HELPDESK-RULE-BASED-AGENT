@@ -28,7 +28,9 @@
 
 ## Evidence
 
-- `tests/test_tv2_components.py` (models, parser, scenarios, substitutions)
-- `validation_report_phase3.json`
+- `tests/unit/test_core_models.py`
+- `tests/unit/test_parser.py`
+- `tests/unit/test_backward_chaining.py`
+- `outputs/test_results/backward_chaining_validation.json`
 
-TV2 peer review completed on 2026-12-07: the shared model and parser boundaries match the documented contract and the current TV2 component checks pass. The external workbook status was not changed by this repository update.
+This is a technical review artifact produced with the Phase-3 code. Peer review by TV2 is still pending before the workbook status is changed from `Chờ review` to `Hoàn thành`.

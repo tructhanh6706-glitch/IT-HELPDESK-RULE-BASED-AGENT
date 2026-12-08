@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 1,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC04",
+      "title": "Network timeout",
+      "purpose": "Kiểm tra chuỗi suy luận cho timeout mạng.",
+      "facts": [
+        "NetworkTimeout(PC04, Server01)",
+        "GatewayUnreachable(PC04)",
+        "Ticket(T4, PC04)"
+      ],
+      "query": {
+        "id": "Q04",
+        "expression": "Recommend(PC04, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CheckNetworkStability"
+          }
+        ],
+        "proof_rules": [
+          "R13",
+          "R14",
+          "R15"
+        ]
+      }
+    }
+  ]
+}

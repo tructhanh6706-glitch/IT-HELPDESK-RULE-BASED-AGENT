@@ -1,0 +1,27 @@
+$ C:\Users\DELL\AppData\Local\Python\pythoncore-3.14-64\python.exe benchmarks/run_benchmark.py
+
+STDOUT
+{
+  "suite": "scenario_and_inference_validation",
+  "generated_at_utc": "2026-12-08T17:39:25.205840+00:00",
+  "ticket_scenarios": {
+    "passed": 12,
+    "total": 12,
+    "ground_facts": 62
+  },
+  "fc_bc_benchmark": {
+    "parity_passed": 3,
+    "parity_total": 3,
+    "repetitions_per_pair": 20
+  },
+  "outputs": [
+    "outputs/test_results/ticket_scenario_results.json",
+    "outputs/test_results/ticket_scenario_results.csv",
+    "outputs/test_results/fc_bc_benchmark.json",
+    "outputs/test_results/fc_bc_benchmark.csv",
+    "outputs/test_results/scenarios/SC01.json ... SC12.json",
+    "outputs/test_results/comparisons/bench-01_forward.json ... bench-03_backward.json"
+  ]
+}
+
+STDERR

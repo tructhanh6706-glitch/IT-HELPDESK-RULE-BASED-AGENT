@@ -1,0 +1,16 @@
+{
+  "input": "NoInternet(?d) & WifiAssociated(?d) & GatewayUnreachable(?d) => SuspectGatewayIssue(?d)",
+  "body_predicates": [
+    "NoInternet",
+    "WifiAssociated",
+    "GatewayUnreachable"
+  ],
+  "head_predicate": "SuspectGatewayIssue",
+  "body_arity": [
+    1,
+    1,
+    1
+  ],
+  "head_arity": 1,
+  "status": "PASS"
+}

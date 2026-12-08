@@ -1,0 +1,81 @@
+{
+  "project": "P06 - IT Helpdesk Rule-Based Agent",
+  "reproducible_demo": true,
+  "checks": {
+    "parser": true,
+    "mgu": true,
+    "forward_chaining_fixpoint": true,
+    "three_layer_backward_proof": true,
+    "variable_query_two_answers": true,
+    "unknown_without_cwa": true,
+    "cycle_pruned": true
+  },
+  "sc08": {
+    "query": "Recommend(PC08, RestartRouter)",
+    "status": "PROVED",
+    "proof_rules": [
+      "R01",
+      "R02",
+      "R03"
+    ],
+    "used_facts": [
+      "NoInternet(PC08)",
+      "WifiAssociated(PC08)",
+      "GatewayUnreachable(PC08)"
+    ]
+  },
+  "variable_query": {
+    "query": "Recommend(PC10, ?action)",
+    "status": "PROVED",
+    "answers": [
+      {
+        "?action": "RestartRouter"
+      },
+      {
+        "?action": "CheckDNSSettings"
+      }
+    ]
+  },
+  "unknown": {
+    "query": "DNSLookupFailed(PC99)",
+    "status": "UNKNOWN"
+  },
+  "cycle": {
+    "query": "RequireGatewayInspection(PC11)",
+    "status": "UNKNOWN",
+    "loop_pruned": 1,
+    "loop_events": [
+      {
+        "event": "LOOP_DETECTED",
+        "goal": "RequireGatewayInspection(PC11)",
+        "outcome": "PRUNED",
+        "depth": 2,
+        "message": "Goal already exists on the current proof path."
+      }
+    ]
+  },
+  "forward_chaining": {
+    "base_facts": 62,
+    "rules": 20,
+    "predicates": 24,
+    "closure_facts": 104,
+    "derived_facts": 42,
+    "metrics": {
+      "iterations": 4,
+      "rule_activations": 134,
+      "attempted_unifications": 1222,
+      "derived_facts": 42
+    },
+    "status": "PASS"
+  },
+  "outputs": [
+    "demo_parser.json",
+    "demo_unification.json",
+    "demo_forward_chaining.json",
+    "demo_sc08_three_layer_proof.json",
+    "demo_variable_query.json",
+    "demo_unknown.json",
+    "demo_cycle_detection.json"
+  ],
+  "overall_status": "PASS"
+}

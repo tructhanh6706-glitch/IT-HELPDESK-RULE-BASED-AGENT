@@ -1,0 +1,4 @@
+{
+  "repetitions_per_strategy_query": 20,
+  "dataset_file": "benchmarks/benchmark_dataset.json"
+}

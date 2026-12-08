@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 1,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC05",
+      "title": "Conflicting Gateway observations",
+      "purpose": "Kiểm tra hai quan sát Gateway trái ngược; không dùng phủ định logic.",
+      "facts": [
+        "GatewayReachable(PC05)",
+        "GatewayUnreachable(PC05)",
+        "NoInternet(PC05)",
+        "Ticket(T5, PC05)"
+      ],
+      "query": {
+        "id": "Q05",
+        "expression": "Recommend(PC05, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CollectGatewayDiagnostics"
+          }
+        ],
+        "proof_rules": [
+          "R16",
+          "R17"
+        ]
+      }
+    }
+  ]
+}

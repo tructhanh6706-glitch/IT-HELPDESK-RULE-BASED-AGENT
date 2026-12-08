@@ -1,0 +1,15 @@
+$ C:\Users\DELL\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pytest --collect-only -q
+
+STDOUT
+tests/integration/test_query_integration.py: 11
+tests/scenarios/test_scenarios.py: 28
+tests/unit/test_backward_chaining.py: 6
+tests/unit/test_backward_cycles.py: 7
+tests/unit/test_backward_search_limits.py: 6
+tests/unit/test_component_contracts.py: 14
+tests/unit/test_core_models.py: 12
+tests/unit/test_forward_chaining.py: 11
+tests/unit/test_parser.py: 19
+
+
+STDERR

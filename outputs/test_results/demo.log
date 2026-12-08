@@ -1,0 +1,11 @@
+========================================================================
+P06 - IT HELPDESK RULE-BASED AGENT | FINAL DEMO
+========================================================================
+Vocabulary: 24 predicates | 20 Horn rules | 62 base facts
+Parser: PASS | MGU: {'?device': 'PC01'}
+Forward Chaining: 104 facts in closure (42 new), 4 iterations
+SC08 3-layer query: PROVED | rules: R01 -> R02 -> R03
+Variable query: PROVED | answers: [{'?action': 'RestartRouter'}, {'?action': 'CheckDNSSettings'}]
+UNKNOWN case: UNKNOWN | cycle case: UNKNOWN | loop pruned: 1
+Overall demo: PASS
+Evidence: outputs\inference

@@ -1,0 +1,245 @@
+{
+  "suite": "scenario_and_inference_validation",
+  "generated_at_utc": "2026-12-08T17:39:22.639009+00:00",
+  "scenario_count": 12,
+  "scenario_catalog_ground_facts": 62,
+  "passed": 12,
+  "failed": 0,
+  "semantics": {
+    "PROVED": "The positive Horn query is derivable from the provided facts/rules; not proof of physical root cause.",
+    "UNKNOWN": "No proof was found from the current KB; absence is not inferred as FALSE/UNSAT.",
+    "TIMEOUT": "The configured search depth/step bound was reached."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SC01",
+      "title": "Gateway connectivity failure",
+      "query": "Recommend(PC01, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "RestartRouter"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC01.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC02",
+      "title": "DNS resolution failure",
+      "query": "Recommend(PC02, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "CheckDNSSettings"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC02.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC03",
+      "title": "Wi-Fi disconnected",
+      "query": "Recommend(PC03, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "ReconnectWiFi"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC03.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC04",
+      "title": "Network timeout",
+      "query": "Recommend(PC04, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "CheckNetworkStability"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC04.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC05",
+      "title": "Conflicting Gateway observations",
+      "query": "Recommend(PC05, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "CollectGatewayDiagnostics"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC05.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC06",
+      "title": "Missing Gateway information",
+      "query": "Recommend(PC06, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?action": "CollectGatewayData"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC06.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC07",
+      "title": "Duplicate conclusion from multiple rules",
+      "query": "Flag(T7, NetworkTeam)",
+      "strategy": "forward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {}
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {
+        "unique_fact_count": 1,
+        "provenance_rules": [
+          "R04",
+          "R08"
+        ]
+      },
+      "output": "outputs/test_results/scenarios/SC07.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC08",
+      "title": "Three inference layers",
+      "query": "Recommend(PC08, RestartRouter)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {}
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {
+        "rule_chain": [
+          "R01",
+          "R02",
+          "R03"
+        ],
+        "rule_depth_at_least": 3
+      },
+      "output": "outputs/test_results/scenarios/SC08.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC09",
+      "title": "Variable query",
+      "query": "SuspectGatewayIssue(?device)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 1,
+      "substitutions": [
+        {
+          "?device": "PC09"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC09.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC10",
+      "title": "Multiple distinct answers",
+      "query": "Recommend(PC10, ?action)",
+      "strategy": "backward",
+      "expected_status": "PROVED",
+      "actual_status": "PROVED",
+      "answer_count": 2,
+      "substitutions": [
+        {
+          "?action": "RestartRouter"
+        },
+        {
+          "?action": "CheckDNSSettings"
+        }
+      ],
+      "schema_validation": "PASS",
+      "scenario_assertions": {},
+      "output": "outputs/test_results/scenarios/SC10.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC11",
+      "title": "Cycle / loop prevention",
+      "query": "RequireGatewayInspection(PC11)",
+      "strategy": "backward",
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "answer_count": 0,
+      "substitutions": [],
+      "schema_validation": "PASS",
+      "scenario_assertions": {
+        "loop_detected": true,
+        "trace_events": [
+          "LOOP_DETECTED",
+          "RULE_BRANCH",
+          "RULE_CANDIDATE"
+        ]
+      },
+      "output": "outputs/test_results/scenarios/SC11.json",
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SC12",
+      "title": "Unknown query / insufficient evidence",
+      "query": "DNSLookupFailed(PC99)",
+      "strategy": "backward",
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "answer_count": 0,
+      "substitutions": [],
+      "schema_validation": "PASS",
+      "scenario_assertions": {
+        "open_world_semantics": true,
+        "false_not_inferred": true
+      },
+      "output": "outputs/test_results/scenarios/SC12.json",
+      "status": "PASS"
+    }
+  ]
+}

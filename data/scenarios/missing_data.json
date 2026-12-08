@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 2,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC06",
+      "title": "Missing Gateway information",
+      "purpose": "Kiểm tra biểu diễn thiếu thông tin bằng một observation fact dương.",
+      "facts": [
+        "MissingGatewayData(PC06)",
+        "NoInternet(PC06)",
+        "Ticket(T6, PC06)"
+      ],
+      "query": {
+        "id": "Q06",
+        "expression": "Recommend(PC06, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CollectGatewayData"
+          }
+        ],
+        "proof_rules": [
+          "R18",
+          "R19"
+        ]
+      }
+    },
+    {
+      "id": "SC12",
+      "title": "Unknown query / insufficient evidence",
+      "purpose": "Không có fact hoặc rule có head DNSLookupFailed cho PC99; không áp dụng Closed World Assumption.",
+      "facts": [
+        "HasValidIP(PC12)",
+        "WifiAssociated(PC12)"
+      ],
+      "query": {
+        "id": "Q12",
+        "expression": "DNSLookupFailed(PC99)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "UNKNOWN",
+        "substitutions": []
+      }
+    }
+  ]
+}

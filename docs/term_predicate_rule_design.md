@@ -111,7 +111,7 @@ AST rút gọn:
 
 ## 5. Interface Python đề xuất
 
-Đây là hợp đồng thiết kế. Các model tương ứng hiện được triển khai trong `core/term.py`, `core/predicate.py` và `core/rule.py`:
+Đây là hợp đồng thiết kế để TV2 hiện thực ở Đợt 3, chưa phải module đã cài đặt:
 
 ```python
 @dataclass(frozen=True)
@@ -165,4 +165,4 @@ Tên file `core/term.py` là đề xuất bổ sung để tách Term; nếu nhó
 - TV1 cung cấp rules tại `data/knowledge_base/rules.json`; parser đọc trường `expression`.
 - TV3 sử dụng cùng `Predicate` và `Substitution` khi thiết kế BC/SLD.
 - Schema AST: `schemas/horn_ast.schema.json`.
-- Ví dụ và kiểm thử hợp lệ/sai: `tests/test_tv2_components.py`.
+- Ví dụ hợp lệ/sai: `examples/manh/grammar_and_model_examples.json`.

@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q11",
+  "query": "RequireGatewayInspection(PC11)",
+  "strategy": "backward",
+  "status": "UNKNOWN",
+  "answers": [],
+  "execution": {
+    "time_ms": 0.2271,
+    "metrics": {
+      "steps": 7,
+      "loop_pruned": 1,
+      "rule_activations": 3,
+      "attempted_unifications": 3,
+      "derived_facts": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireGatewayInspection(PC11)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "RequireGatewayInspection(?__p06_1_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_1_0_d": "PC11"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectGatewayIssue(PC11)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "SuspectGatewayIssue(?__p06_2_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_2_0_d": "PC11"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectGatewayIssue(PC11)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "NoInternet(?__p06_2_0_d) & WifiAssociated(?__p06_2_0_d) & GatewayUnreachable(?__p06_2_0_d)",
+      "rule_id": "R01",
+      "substitution": {
+        "?__p06_1_0_d": "PC11",
+        "?__p06_2_0_d": "PC11"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectGatewayIssue(PC11)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "SuspectGatewayIssue(?__p06_3_0_d)",
+      "rule_id": "RCYCLE01",
+      "substitution": {
+        "?__p06_3_0_d": "PC11"
+      }
+    },
+    {
+      "event": "LOOP_DETECTED",
+      "goal": "RequireGatewayInspection(PC11)",
+      "outcome": "PRUNED",
+      "depth": 2,
+      "message": "Goal already exists on the current proof path."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectGatewayIssue(PC11)",
+      "outcome": "FAILED",
+      "depth": 1,
+      "candidate": "RequireGatewayInspection(?__p06_3_0_d)",
+      "rule_id": "RCYCLE01",
+      "substitution": {
+        "?__p06_1_0_d": "PC11",
+        "?__p06_3_0_d": "PC11"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireGatewayInspection(PC11)",
+      "outcome": "FAILED",
+      "depth": 0,
+      "candidate": "SuspectGatewayIssue(?__p06_1_0_d)",
+      "rule_id": "R02",
+      "substitution": {
+        "?__p06_1_0_d": "PC11"
+      },
+      "message": "The rule head unified, but its body had no complete proof."
+    }
+  ]
+}

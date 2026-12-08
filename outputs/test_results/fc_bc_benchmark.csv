@@ -1,0 +1,7 @@
+﻿query_id,query,strategy,status,answer_count,repetitions,latency_ms_median,latency_ms_mean,latency_ms_p95,peak_tracemalloc_bytes_max,rule_activations,attempted_unifications,derived_facts,steps,loop_pruned
+BENCH-01,"Recommend(PC10, ?action)",forward,PROVED,2,20,20.7898,21.1988,24.2437,102126,134.0,1222.0,42.0,,
+BENCH-01,"Recommend(PC10, ?action)",backward,PROVED,2,20,3.2518,3.3512,3.9903,60996,16.0,64.0,0.0,85.0,0.0
+BENCH-02,SuspectGatewayIssue(PC01),forward,PROVED,1,20,21.2468,21.3713,23.5648,100786,134.0,1222.0,42.0,,
+BENCH-02,SuspectGatewayIssue(PC01),backward,PROVED,1,20,0.9627,1.0451,1.4657,21712,1.0,24.0,0.0,28.0,0.0
+BENCH-03,"Flag(T7, NetworkTeam)",forward,PROVED,1,20,19.8977,19.9628,21.6163,100763,134.0,1222.0,42.0,,
+BENCH-03,"Flag(T7, NetworkTeam)",backward,PROVED,1,20,6.8132,7.1968,8.1466,124089,6.0,273.0,0.0,314.0,0.0

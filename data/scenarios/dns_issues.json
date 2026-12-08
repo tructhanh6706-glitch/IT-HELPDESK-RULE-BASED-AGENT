@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "ruleset": "../knowledge_base/rules.json",
+  "scenario_count": 1,
+  "note": "Category subset from all_scenarios.json; the aggregate catalog remains the validation source.",
+  "scenarios": [
+    {
+      "id": "SC02",
+      "title": "DNS resolution failure",
+      "purpose": "Chẩn đoán DNS và đề xuất kiểm tra DNS.",
+      "facts": [
+        "NoInternet(PC02)",
+        "DNSLookupFailed(PC02)",
+        "Ticket(T2, PC02)"
+      ],
+      "query": {
+        "id": "Q02",
+        "expression": "Recommend(PC02, ?action)",
+        "strategy": "backward"
+      },
+      "expected": {
+        "status": "PROVED",
+        "substitutions": [
+          {
+            "?action": "CheckDNSSettings"
+          }
+        ],
+        "proof_rules": [
+          "R05",
+          "R06",
+          "R07"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿test_id,area,expected,actual,owner,result,evidence
+INT-DATA-01,DATA / KB,"24 predicates, 20 Horn rules, at least 50 ground facts","24 predicates, 20 rules, 62 unique base facts",Trúc + Mạnh + Thư,PASS,data/knowledge_base/; tests/unit/test_backward_chaining.py
+INT-PARSER-01,Parser / Validator,"Valid/invalid syntax, arity, vocabulary, ground fact and unsafe rule handling",All phase-5 parser/validator tests passed,Mạnh,PASS,tests/unit/test_parser.py; outputs/test_results/pytest.log
+INT-UNIFY-01,Unification / Substitution,"MGU, mismatch, variable composition and model substitution",All phase-5 MGU/substitution tests passed,Mạnh,PASS,tests/unit/test_parser.py; tests/unit/test_core_models.py
+INT-FC-01,Forward Chaining,"One-step, multi-layer, fixpoint, duplicate, provenance and finite cycle",All phase-5 FC tests passed; closure and cycle terminate,Mạnh,PASS,tests/unit/test_forward_chaining.py; outputs/inference/query_integration/forward_closure_and_provenance.json
+INT-FC-QUERY-01,FC standard query comparison,All basic ground queries exist in FC closure,3/3 standard queries found in closure,Mạnh + Trúc,PASS,outputs/test_results/fc_standard_query_check.csv
+INT-SCENARIO-01,Ticket scenarios,At least 12 scenarios with expected outputs,12/12 scenarios passed; 62 base facts,Thư + Trúc + Mạnh,PASS,outputs/test_results/ticket_scenario_results.csv; outputs/test_results/scenarios/
+INT-UNKNOWN-BOUND-01,UNKNOWN / Loop / Bound,"Distinguish UNKNOWN, cycle-pruned and TIMEOUT",SC12 UNKNOWN; SC11 loop detected; step/depth bound return TIMEOUT,Thư,PASS,tests/unit/test_backward_search_limits.py; outputs/test_results/scenarios/SC11.json; SC12.json
+INT-SEMANTICS-01,Conclusion semantics,Suspect is hypothesis; UNKNOWN is not FALSE/UNSAT; recommendation not execution,All semantic review cases consistent with open-world positive Horn semantics,Trúc,PASS,docs/inference_semantics_review.md; outputs/test_results/semantic_review_cases.json
+INT-SCHEMA-CLI-01,QueryResult / CLI,QueryResult follows schema; CLI returns parseable output,CLI integration tests passed; every scenario output validated by Draft 2020-12 schema,Trúc,PASS,tests/integration/test_query_integration.py; schemas/output.schema.json
+INT-FCBC-01,FC vs BC parity,Same KB/query yields same status and answer substitutions,3/3 benchmark queries matched,Thư + Mạnh,PASS,outputs/test_results/fc_bc_benchmark.csv
+INT-BENCH-01,Performance measurement,Record latency and peak memory with reproducible config,"20 runs per strategy/query; median, mean, p95 and tracemalloc peaks recorded",Thư,PASS,outputs/test_results/fc_bc_benchmark.json
+INT-TESTS-01,Automated test suite,All existing and new regression tests pass,114/114 tests passed,Trúc + Mạnh + Thư,PASS,outputs/test_results/pytest.log

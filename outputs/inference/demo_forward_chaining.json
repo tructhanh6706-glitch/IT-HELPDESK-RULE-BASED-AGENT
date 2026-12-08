@@ -1,0 +1,14 @@
+{
+  "base_facts": 62,
+  "rules": 20,
+  "predicates": 24,
+  "closure_facts": 104,
+  "derived_facts": 42,
+  "metrics": {
+    "iterations": 4,
+    "rule_activations": 134,
+    "attempted_unifications": 1222,
+    "derived_facts": 42
+  },
+  "status": "PASS"
+}

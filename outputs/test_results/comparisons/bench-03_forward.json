@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0",
+  "query_id": "BENCH-03-FORWARD-20",
+  "query": "Flag(T7, NetworkTeam)",
+  "strategy": "forward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {},
+      "proof_tree": {
+        "goal": "Flag(T7, NetworkTeam)",
+        "source": "RULE",
+        "rule_id": "R04",
+        "substitution": {
+          "?d": "PC07",
+          "?t": "T7"
+        },
+        "children": [
+          {
+            "goal": "SuspectGatewayIssue(PC07)",
+            "source": "RULE",
+            "rule_id": "R01",
+            "substitution": {
+              "?d": "PC07"
+            },
+            "children": [
+              {
+                "goal": "NoInternet(PC07)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "WifiAssociated(PC07)",
+                "source": "FACT",
+                "children": []
+              },
+              {
+                "goal": "GatewayUnreachable(PC07)",
+                "source": "FACT",
+                "children": []
+              }
+            ]
+          },
+          {
+            "goal": "Ticket(T7, PC07)",
+            "source": "FACT",
+            "children": []
+          }
+        ]
+      },
+      "used_facts": [
+        "NoInternet(PC07)",
+        "WifiAssociated(PC07)",
+        "GatewayUnreachable(PC07)",
+        "Ticket(T7, PC07)"
+      ],
+      "used_rules": [
+        "R01",
+        "R04"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 20.2274,
+    "metrics": {
+      "iterations": 4,
+      "rule_activations": 134,
+      "attempted_unifications": 1222,
+      "derived_facts": 42
+    }
+  },
+  "trace": [
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectGatewayIssue(PC01)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC01) & WifiAssociated(PC01) & GatewayUnreachable(PC01)",
+      "rule_id": "R01",
+      "substitution": {
+        "?d": "PC01"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectGatewayIssue(PC07)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC07) & WifiAssociated(PC07) & GatewayUnreachable(PC07)",
+      "rule_id": "R01",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectGatewayIssue(PC08)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC08) & WifiAssociated(PC08) & GatewayUnreachable(PC08)",
+      "rule_id": "R01",
+      "substitution": {
+        "?d": "PC08"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectGatewayIssue(PC09)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC09) & WifiAssociated(PC09) & GatewayUnreachable(PC09)",
+      "rule_id": "R01",
+      "substitution": {
+        "?d": "PC09"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectGatewayIssue(PC10)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC10) & WifiAssociated(PC10) & GatewayUnreachable(PC10)",
+      "rule_id": "R01",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectDNSIssue(PC02)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC02) & DNSLookupFailed(PC02)",
+      "rule_id": "R05",
+      "substitution": {
+        "?d": "PC02"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectDNSIssue(PC07)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC07) & DNSLookupFailed(PC07)",
+      "rule_id": "R05",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectDNSIssue(PC10)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC10) & DNSLookupFailed(PC10)",
+      "rule_id": "R05",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectWiFiIssue(PC03)",
+      "outcome": "DERIVED",
+      "candidate": "NoInternet(PC03) & WifiDisconnected(PC03)",
+      "rule_id": "R09",
+      "substitution": {
+        "?d": "PC03"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectNetworkTimeoutIssue(PC04)",
+      "outcome": "DERIVED",
+      "candidate": "NetworkTimeout(PC04, Server01) & GatewayUnreachable(PC04)",
+      "rule_id": "R13",
+      "substitution": {
+        "?d": "PC04",
+        "?h": "Server01"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "SuspectNetworkConfigurationIssue(PC05)",
+      "outcome": "DERIVED",
+      "candidate": "GatewayReachable(PC05) & GatewayUnreachable(PC05)",
+      "rule_id": "R16",
+      "substitution": {
+        "?d": "PC05"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "NeedMoreGatewayData(PC06)",
+      "outcome": "DERIVED",
+      "candidate": "MissingGatewayData(PC06) & NoInternet(PC06)",
+      "rule_id": "R18",
+      "substitution": {
+        "?d": "PC06"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireGatewayInspection(PC01)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC01)",
+      "rule_id": "R02",
+      "substitution": {
+        "?d": "PC01"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireGatewayInspection(PC07)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC07)",
+      "rule_id": "R02",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireGatewayInspection(PC08)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC08)",
+      "rule_id": "R02",
+      "substitution": {
+        "?d": "PC08"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireGatewayInspection(PC09)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC09)",
+      "rule_id": "R02",
+      "substitution": {
+        "?d": "PC09"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireGatewayInspection(PC10)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC10)",
+      "rule_id": "R02",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T1, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC01) & Ticket(T1, PC01)",
+      "rule_id": "R04",
+      "substitution": {
+        "?d": "PC01",
+        "?t": "T1"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T7, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC07) & Ticket(T7, PC07)",
+      "rule_id": "R04",
+      "substitution": {
+        "?d": "PC07",
+        "?t": "T7"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T7, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC07) & Ticket(T7, PC07)",
+      "rule_id": "R08",
+      "substitution": {
+        "?d": "PC07",
+        "?t": "T7"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T8, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC08) & Ticket(T8, PC08)",
+      "rule_id": "R04",
+      "substitution": {
+        "?d": "PC08",
+        "?t": "T8"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T9, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC09) & Ticket(T9, PC09)",
+      "rule_id": "R04",
+      "substitution": {
+        "?d": "PC09",
+        "?t": "T9"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T10, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectGatewayIssue(PC10) & Ticket(T10, PC10)",
+      "rule_id": "R04",
+      "substitution": {
+        "?d": "PC10",
+        "?t": "T10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T10, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC10) & Ticket(T10, PC10)",
+      "rule_id": "R08",
+      "substitution": {
+        "?d": "PC10",
+        "?t": "T10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireDNSCheck(PC02)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC02)",
+      "rule_id": "R06",
+      "substitution": {
+        "?d": "PC02"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireDNSCheck(PC07)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC07)",
+      "rule_id": "R06",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireDNSCheck(PC10)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC10)",
+      "rule_id": "R06",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T2, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectDNSIssue(PC02) & Ticket(T2, PC02)",
+      "rule_id": "R08",
+      "substitution": {
+        "?d": "PC02",
+        "?t": "T2"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireWiFiReconnect(PC03)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectWiFiIssue(PC03)",
+      "rule_id": "R10",
+      "substitution": {
+        "?d": "PC03"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T3, WirelessTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectWiFiIssue(PC03) & Ticket(T3, PC03)",
+      "rule_id": "R12",
+      "substitution": {
+        "?d": "PC03",
+        "?t": "T3"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "RequireNetworkStabilityCheck(PC04)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectNetworkTimeoutIssue(PC04)",
+      "rule_id": "R14",
+      "substitution": {
+        "?d": "PC04"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC05, CollectGatewayDiagnostics)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectNetworkConfigurationIssue(PC05)",
+      "rule_id": "R17",
+      "substitution": {
+        "?d": "PC05"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC06, CollectGatewayData)",
+      "outcome": "DERIVED",
+      "candidate": "NeedMoreGatewayData(PC06)",
+      "rule_id": "R19",
+      "substitution": {
+        "?d": "PC06"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Flag(T5, NetworkTeam)",
+      "outcome": "DERIVED",
+      "candidate": "SuspectNetworkConfigurationIssue(PC05) & Ticket(T5, PC05)",
+      "rule_id": "R20",
+      "substitution": {
+        "?d": "PC05",
+        "?t": "T5"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC01, RestartRouter)",
+      "outcome": "DERIVED",
+      "candidate": "RequireGatewayInspection(PC01)",
+      "rule_id": "R03",
+      "substitution": {
+        "?d": "PC01"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC07, RestartRouter)",
+      "outcome": "DERIVED",
+      "candidate": "RequireGatewayInspection(PC07)",
+      "rule_id": "R03",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC08, RestartRouter)",
+      "outcome": "DERIVED",
+      "candidate": "RequireGatewayInspection(PC08)",
+      "rule_id": "R03",
+      "substitution": {
+        "?d": "PC08"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC09, RestartRouter)",
+      "outcome": "DERIVED",
+      "candidate": "RequireGatewayInspection(PC09)",
+      "rule_id": "R03",
+      "substitution": {
+        "?d": "PC09"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC10, RestartRouter)",
+      "outcome": "DERIVED",
+      "candidate": "RequireGatewayInspection(PC10)",
+      "rule_id": "R03",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC02, CheckDNSSettings)",
+      "outcome": "DERIVED",
+      "candidate": "RequireDNSCheck(PC02)",
+      "rule_id": "R07",
+      "substitution": {
+        "?d": "PC02"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC07, CheckDNSSettings)",
+      "outcome": "DERIVED",
+      "candidate": "RequireDNSCheck(PC07)",
+      "rule_id": "R07",
+      "substitution": {
+        "?d": "PC07"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC10, CheckDNSSettings)",
+      "outcome": "DERIVED",
+      "candidate": "RequireDNSCheck(PC10)",
+      "rule_id": "R07",
+      "substitution": {
+        "?d": "PC10"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC03, ReconnectWiFi)",
+      "outcome": "DERIVED",
+      "candidate": "RequireWiFiReconnect(PC03)",
+      "rule_id": "R11",
+      "substitution": {
+        "?d": "PC03"
+      },
+      "depth": 0
+    },
+    {
+      "event": "FACT_DERIVED",
+      "goal": "Recommend(PC04, CheckNetworkStability)",
+      "outcome": "DERIVED",
+      "candidate": "RequireNetworkStabilityCheck(PC04)",
+      "rule_id": "R15",
+      "substitution": {
+        "?d": "PC04"
+      },
+      "depth": 0
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+[
+  {
+    "query_id": "Q-BASIC-01",
+    "query": "SuspectGatewayIssue(PC01)",
+    "status": "PROVED",
+    "answer_count": 1,
+    "substitutions": [
+      {}
+    ],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_basic_01.json"
+  },
+  {
+    "query_id": "Q-BASIC-02",
+    "query": "Recommend(PC01, RestartRouter)",
+    "status": "PROVED",
+    "answer_count": 1,
+    "substitutions": [
+      {}
+    ],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_basic_02.json"
+  },
+  {
+    "query_id": "Q-VAR-01",
+    "query": "SuspectGatewayIssue(?device)",
+    "status": "PROVED",
+    "answer_count": 5,
+    "substitutions": [
+      {
+        "?device": "PC01"
+      },
+      {
+        "?device": "PC07"
+      },
+      {
+        "?device": "PC08"
+      },
+      {
+        "?device": "PC09"
+      },
+      {
+        "?device": "PC10"
+      }
+    ],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_var_01.json"
+  },
+  {
+    "query_id": "Q-VAR-02",
+    "query": "Recommend(PC10, ?action)",
+    "status": "PROVED",
+    "answer_count": 2,
+    "substitutions": [
+      {
+        "?action": "RestartRouter"
+      },
+      {
+        "?action": "CheckDNSSettings"
+      }
+    ],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_var_02.json"
+  },
+  {
+    "query_id": "Q-VAR-03",
+    "query": "Flag(?ticket, NetworkTeam)",
+    "status": "PROVED",
+    "answer_count": 7,
+    "substitutions": [
+      {
+        "?ticket": "T1"
+      },
+      {
+        "?ticket": "T7"
+      },
+      {
+        "?ticket": "T8"
+      },
+      {
+        "?ticket": "T9"
+      },
+      {
+        "?ticket": "T10"
+      },
+      {
+        "?ticket": "T2"
+      },
+      {
+        "?ticket": "T5"
+      }
+    ],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_var_03.json"
+  },
+  {
+    "query_id": "Q-UNKNOWN-01",
+    "query": "SuspectGatewayIssue(PC999)",
+    "status": "UNKNOWN",
+    "answer_count": 0,
+    "substitutions": [],
+    "schema_valid": true,
+    "output_file": "outputs/demo/backward_queries/q_unknown_01.json"
+  }
+]

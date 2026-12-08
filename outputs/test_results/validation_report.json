@@ -1,0 +1,62 @@
+{
+  "project": "P06 - IT Helpdesk Rule-Based Agent",
+  "suite": "project_validation",
+  "overall_status": "PASS",
+  "steps": {
+    "scenario_validation": {
+      "return_code": 0,
+      "status": "PASS",
+      "report": "outputs\\test_results\\validation_suite_report.json",
+      "scenarios": {
+        "passed": 12,
+        "total": 12,
+        "base_ground_facts": 62
+      },
+      "fc_bc_benchmark": {
+        "parity_passed": 3,
+        "parity_total": 3,
+        "repetitions_per_strategy_query": 20,
+        "benchmark_csv": "outputs/test_results/fc_bc_benchmark.csv"
+      }
+    },
+    "compileall": {
+      "status": "PASS"
+    },
+    "pytest": {
+      "total": 114,
+      "status": "PASS",
+      "command": "python -m pytest -q"
+    },
+    "demo": {
+      "return_code": 0,
+      "status": "PASS",
+      "checks": {
+        "parser": true,
+        "mgu": true,
+        "forward_chaining_fixpoint": true,
+        "three_layer_backward_proof": true,
+        "variable_query_two_answers": true,
+        "unknown_without_cwa": true,
+        "cycle_pruned": true
+      }
+    },
+    "output_schema": {
+      "checked": 16,
+      "valid": 16,
+      "invalid": [],
+      "status": "PASS"
+    },
+    "cli_smoke_test": {
+      "return_code": 0,
+      "output_file": "outputs\\test_results\\cli_smoke_test.json",
+      "status": "PASS",
+      "query_status": "PROVED"
+    }
+  },
+  "known_scope_limitations": [
+    "The engine implements definite positive Horn clauses only; no default negation or function symbols.",
+    "UNKNOWN is not FALSE/UNSAT; TIMEOUT indicates search bounds were reached.",
+    "tracemalloc peak measures traced Python allocations, not process RSS.",
+    "Benchmark latency and traced memory depend on runtime environment and workload."
+  ]
+}
