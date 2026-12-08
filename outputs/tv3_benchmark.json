@@ -1,0 +1,179 @@
+{
+  "configuration": {
+    "repetitions": 5,
+    "backward_max_depth": 80,
+    "backward_max_steps": 20000,
+    "facts": 62,
+    "rules": 20,
+    "timing": "FC rebuilds closure and matches the query per run. BC searches and builds proofs per query.",
+    "memory": "Peak Python allocations during a separate run with tracemalloc, excluding KB loading.",
+    "counts": "FC counters cover closure construction. BC counts goal unifications and rule head matches. Rule head matches differ from FC full-body activations. BC does not materialize a closure."
+  },
+  "queries": [
+    {
+      "query_id": "Q-BASIC-01",
+      "query": "SuspectGatewayIssue(PC01)",
+      "status": "PROVED",
+      "answers": [
+        {}
+      ],
+      "forward": {
+        "median_ms": 4.7895,
+        "peak_python_bytes": 46762,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 0.1797,
+        "peak_python_bytes": 10796,
+        "attempted_unifications": 24,
+        "rule_head_matches": 1
+      }
+    },
+    {
+      "query_id": "Q-BASIC-02",
+      "query": "Recommend(PC01, RestartRouter)",
+      "status": "PROVED",
+      "answers": [
+        {}
+      ],
+      "forward": {
+        "median_ms": 4.2516,
+        "peak_python_bytes": 46698,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 0.2818,
+        "peak_python_bytes": 16156,
+        "attempted_unifications": 31,
+        "rule_head_matches": 3
+      }
+    },
+    {
+      "query_id": "Q-BASIC-03",
+      "query": "Flag(T1, NetworkTeam)",
+      "status": "PROVED",
+      "answers": [
+        {}
+      ],
+      "forward": {
+        "median_ms": 5.1773,
+        "peak_python_bytes": 45354,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 0.8236,
+        "peak_python_bytes": 19262,
+        "attempted_unifications": 273,
+        "rule_head_matches": 6
+      }
+    },
+    {
+      "query_id": "Q-VAR-01",
+      "query": "SuspectGatewayIssue(?device)",
+      "status": "PROVED",
+      "answers": [
+        {
+          "?device": "PC01"
+        },
+        {
+          "?device": "PC07"
+        },
+        {
+          "?device": "PC08"
+        },
+        {
+          "?device": "PC09"
+        },
+        {
+          "?device": "PC10"
+        }
+      ],
+      "forward": {
+        "median_ms": 4.9942,
+        "peak_python_bytes": 45354,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 0.5746,
+        "peak_python_bytes": 19628,
+        "attempted_unifications": 115,
+        "rule_head_matches": 1
+      }
+    },
+    {
+      "query_id": "Q-VAR-02",
+      "query": "Recommend(PC10, ?action)",
+      "status": "PROVED",
+      "answers": [
+        {
+          "?action": "RestartRouter"
+        },
+        {
+          "?action": "CheckDNSSettings"
+        }
+      ],
+      "forward": {
+        "median_ms": 4.281,
+        "peak_python_bytes": 45354,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 0.5866,
+        "peak_python_bytes": 18975,
+        "attempted_unifications": 64,
+        "rule_head_matches": 16
+      }
+    },
+    {
+      "query_id": "Q-VAR-03",
+      "query": "Flag(?ticket, NetworkTeam)",
+      "status": "PROVED",
+      "answers": [
+        {
+          "?ticket": "T1"
+        },
+        {
+          "?ticket": "T7"
+        },
+        {
+          "?ticket": "T8"
+        },
+        {
+          "?ticket": "T9"
+        },
+        {
+          "?ticket": "T10"
+        },
+        {
+          "?ticket": "T2"
+        },
+        {
+          "?ticket": "T5"
+        }
+      ],
+      "forward": {
+        "median_ms": 4.1883,
+        "peak_python_bytes": 45354,
+        "rule_activations": 134,
+        "attempted_unifications": 1222,
+        "derived_facts": 42
+      },
+      "backward": {
+        "median_ms": 1.5177,
+        "peak_python_bytes": 34516,
+        "attempted_unifications": 273,
+        "rule_head_matches": 6
+      }
+    }
+  ]
+}
