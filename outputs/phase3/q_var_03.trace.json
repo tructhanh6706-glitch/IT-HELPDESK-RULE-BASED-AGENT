@@ -1,0 +1,2076 @@
+[
+  {
+    "event": "rule_attempt",
+    "goal": "Flag(?ticket, NetworkTeam)",
+    "rule_id": "R04",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "SuspectGatewayIssue(?__p06_1_0_d)",
+      "Ticket(?__p06_1_1_t, ?__p06_1_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_1_0_d",
+      "?t": "?__p06_1_1_t"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectGatewayIssue(?__p06_1_0_d)",
+    "rule_id": "R01",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "NoInternet(?__p06_2_0_d)",
+      "WifiAssociated(?__p06_2_0_d)",
+      "GatewayUnreachable(?__p06_2_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_2_0_d"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC01)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T1"
+    },
+    "used_facts": [
+      "NoInternet(PC01)",
+      "WifiAssociated(PC01)",
+      "GatewayUnreachable(PC01)",
+      "Ticket(T1, PC01)"
+    ],
+    "used_rules": [
+      "R01",
+      "R04"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC01)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC01)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC01)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC02)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC02)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC03)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC03)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC05)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC05)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC06)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC06)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC06)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC07)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T7"
+    },
+    "used_facts": [
+      "NoInternet(PC07)",
+      "WifiAssociated(PC07)",
+      "GatewayUnreachable(PC07)",
+      "Ticket(T7, PC07)"
+    ],
+    "used_rules": [
+      "R01",
+      "R04"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC07)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC07)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC07)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC08)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T8"
+    },
+    "used_facts": [
+      "NoInternet(PC08)",
+      "WifiAssociated(PC08)",
+      "GatewayUnreachable(PC08)",
+      "Ticket(T8, PC08)"
+    ],
+    "used_rules": [
+      "R01",
+      "R04"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC08)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC08)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC08)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC09)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T9"
+    },
+    "used_facts": [
+      "NoInternet(PC09)",
+      "WifiAssociated(PC09)",
+      "GatewayUnreachable(PC09)",
+      "Ticket(T9, PC09)"
+    ],
+    "used_rules": [
+      "R01",
+      "R04"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC09)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC09)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC09)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_2_0_d)",
+    "fact": "NoInternet(PC10)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC06)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC10)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC10)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T10"
+    },
+    "used_facts": [
+      "NoInternet(PC10)",
+      "WifiAssociated(PC10)",
+      "GatewayUnreachable(PC10)",
+      "Ticket(T10, PC10)"
+    ],
+    "used_rules": [
+      "R01",
+      "R04"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_1_1_t, PC10)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "WifiAssociated(PC10)",
+    "fact": "WifiAssociated(PC12)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Flag(?ticket, NetworkTeam)",
+    "rule_id": "R08",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "SuspectDNSIssue(?__p06_3_0_d)",
+      "Ticket(?__p06_3_1_t, ?__p06_3_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_3_0_d",
+      "?t": "?__p06_3_1_t"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectDNSIssue(?__p06_3_0_d)",
+    "rule_id": "R05",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "NoInternet(?__p06_4_0_d)",
+      "DNSLookupFailed(?__p06_4_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_4_0_d"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC01)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC01)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC01)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC01)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC02)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC02)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T2"
+    },
+    "used_facts": [
+      "NoInternet(PC02)",
+      "DNSLookupFailed(PC02)",
+      "Ticket(T2, PC02)"
+    ],
+    "used_rules": [
+      "R05",
+      "R08"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC02)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC02)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC02)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC03)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC03)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC03)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC03)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC05)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC05)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC05)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC05)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC06)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC06)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC06)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC06)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC07)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC07)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC07)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC07)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC07)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC08)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC08)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC08)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC08)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC09)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC09)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC09)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC09)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(?__p06_4_0_d)",
+    "fact": "NoInternet(PC10)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC02)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "DNSLookupFailed(PC10)",
+    "fact": "DNSLookupFailed(PC10)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_3_1_t, PC10)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Flag(?ticket, NetworkTeam)",
+    "rule_id": "R12",
+    "depth": 0,
+    "matched": false,
+    "premises": [],
+    "substitution": {}
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "Flag(?ticket, NetworkTeam)",
+    "rule_id": "R20",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "SuspectNetworkConfigurationIssue(?__p06_6_0_d)",
+      "Ticket(?__p06_6_1_t, ?__p06_6_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_6_0_d",
+      "?t": "?__p06_6_1_t"
+    }
+  },
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectNetworkConfigurationIssue(?__p06_6_0_d)",
+    "rule_id": "R16",
+    "depth": 1,
+    "matched": true,
+    "premises": [
+      "GatewayReachable(?__p06_7_0_d)",
+      "GatewayUnreachable(?__p06_7_0_d)"
+    ],
+    "substitution": {
+      "?d": "?__p06_7_0_d"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayReachable(?__p06_7_0_d)",
+    "fact": "GatewayReachable(PC05)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC01)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC04)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC05)",
+    "depth": 2,
+    "matched": true
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T1, PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T2, PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T3, PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T4, PC04)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T5, PC05)",
+    "depth": 1,
+    "matched": true
+  },
+  {
+    "event": "answer",
+    "substitution": {
+      "?ticket": "T5"
+    },
+    "used_facts": [
+      "GatewayReachable(PC05)",
+      "GatewayUnreachable(PC05)",
+      "Ticket(T5, PC05)"
+    ],
+    "used_rules": [
+      "R16",
+      "R20"
+    ]
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T6, PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T7, PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T8, PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T9, PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T10, PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T11, PC11)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "Ticket(?__p06_6_1_t, PC05)",
+    "fact": "Ticket(T12, PC12)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC07)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC08)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC09)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "GatewayUnreachable(PC05)",
+    "fact": "GatewayUnreachable(PC10)",
+    "depth": 2,
+    "matched": false
+  },
+  {
+    "event": "finished",
+    "status": "PROVED",
+    "answer_count": 7
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-BASIC-01",
+  "query": "SuspectGatewayIssue(PC01)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {},
+      "proof_tree": {
+        "goal": "SuspectGatewayIssue(PC01)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "NoInternet(PC01)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "WifiAssociated(PC01)",
+            "source": "FACT",
+            "children": []
+          },
+          {
+            "goal": "GatewayUnreachable(PC01)",
+            "source": "FACT",
+            "children": []
+          }
+        ],
+        "rule_id": "R01",
+        "substitution": {
+          "?d": "PC01"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)"
+      ],
+      "used_rules": [
+        "R01"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 1.2458
+  }
+}

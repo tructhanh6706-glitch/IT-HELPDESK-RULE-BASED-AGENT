@@ -1,0 +1,92 @@
+[
+  {
+    "event": "rule_attempt",
+    "goal": "SuspectGatewayIssue(PC999)",
+    "rule_id": "R01",
+    "depth": 0,
+    "matched": true,
+    "premises": [
+      "NoInternet(PC999)",
+      "WifiAssociated(PC999)",
+      "GatewayUnreachable(PC999)"
+    ],
+    "substitution": {
+      "?d": "PC999"
+    }
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC01)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC02)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC03)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC05)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC06)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC07)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC08)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC09)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "fact_attempt",
+    "goal": "NoInternet(PC999)",
+    "fact": "NoInternet(PC10)",
+    "depth": 1,
+    "matched": false
+  },
+  {
+    "event": "backtrack",
+    "reason": "unproved_premises",
+    "goal": "SuspectGatewayIssue(PC999)",
+    "depth": 0,
+    "rule_id": "R01"
+  },
+  {
+    "event": "finished",
+    "status": "UNKNOWN",
+    "answer_count": 0
+  }
+]
