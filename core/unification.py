@@ -1,25 +1,23 @@
-"""First-order unification helper used by SLD in Phase 3.
-
-The dedicated TV2 Phase-4 work can extend this shared implementation with a full
-unit-test matrix and standardize-apart integration for all inference strategies.
-"""
+"""First-order unification for the function-free mini-Horn term language."""
 from __future__ import annotations
+from collections.abc import Iterable
 from .term import Term, Variable, Constant
 from .predicate import Predicate
 from .substitution import Substitution
 
 
 def _walk(term: Term, mapping: dict[str, Term]) -> Term:
-    seen: set[str] = set()
-    while isinstance(term, Variable) and term.name in mapping and term.name not in seen:
-        seen.add(term.name)
+    visited: set[str] = set()
+    while isinstance(term, Variable) and term.name in mapping and term.name not in visited:
+        visited.add(term.name)
         term = mapping[term.name]
     return term
 
 
 def _occurs(variable_name: str, term: Term, mapping: dict[str, Term]) -> bool:
-    term = _walk(term, mapping)
-    return isinstance(term, Variable) and term.name == variable_name
+    """Occurs check; for the current no-function-symbol language a term is atomic."""
+    resolved = _walk(term, mapping)
+    return isinstance(resolved, Variable) and resolved.name == variable_name
 
 
 def _unify_terms(left: Term, right: Term, mapping: dict[str, Term]) -> bool:
@@ -41,19 +39,37 @@ def _unify_terms(left: Term, right: Term, mapping: dict[str, Term]) -> bool:
 
 
 def unify(left: Term | Predicate, right: Term | Predicate) -> Substitution | None:
-    """Return an MGU-like substitution, or None when terms cannot be unified."""
-    mapping: dict[str, Term] = {}
+    """Return a most-general unifier (MGU), or ``None`` if unification fails.
+
+    Supported values are individual Term objects and Predicate objects. A
+    predicate pair must have the same name and arity.
+    """
     if isinstance(left, Predicate) and isinstance(right, Predicate):
         if left.name != right.name or left.arity != right.arity:
             return None
-        pairs = zip(left.args, right.args)
+        pairs = list(zip(left.args, right.args))
     elif isinstance(left, (Variable, Constant)) and isinstance(right, (Variable, Constant)):
         pairs = [(left, right)]
     else:
         return None
-    for a, b in pairs:
-        if not _unify_terms(a, b, mapping):
+
+    mapping: dict[str, Term] = {}
+    for first, second in pairs:
+        if not _unify_terms(first, second, mapping):
             return None
-    substitution = Substitution(mapping)
-    substitution.mapping = {name: substitution.apply(term) for name, term in substitution.mapping.items()}
-    return substitution
+
+    result = Substitution(mapping)
+    # Normalize chains such as ?x -> ?y -> PC01.
+    result.mapping = {name: result.apply(term) for name, term in result.mapping.items()}
+    return result
+
+
+def unify_all(pairs: Iterable[tuple[Term | Predicate, Term | Predicate]]) -> Substitution | None:
+    """Unify a sequence of pairs, composing each newly found MGU."""
+    accumulated = Substitution()
+    for left, right in pairs:
+        theta = unify(accumulated.apply(left), accumulated.apply(right))
+        if theta is None:
+            return None
+        accumulated = accumulated.compose(theta)
+    return accumulated

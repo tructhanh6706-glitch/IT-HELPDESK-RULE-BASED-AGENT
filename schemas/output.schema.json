@@ -54,6 +54,36 @@
         "time_ms": {
           "type": "number",
           "minimum": 0
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "iterations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rule_activations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attempted_unifications": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "derived_facts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "loop_pruned": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -70,6 +100,50 @@
         },
         "message": {
           "type": "string"
+        }
+      }
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event",
+          "goal",
+          "outcome",
+          "depth"
+        ],
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "candidate": {
+            "type": "string"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "substitution": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": "string"
+          }
         }
       }
     }
