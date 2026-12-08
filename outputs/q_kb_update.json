@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "query_id": "Q-KB-UPDATE",
+  "query": "Recommend(PC06, CheckDNSSettings)",
+  "strategy": "backward",
+  "status": "PROVED",
+  "answers": [
+    {
+      "substitution": {},
+      "proof_tree": {
+        "goal": "Recommend(PC06, CheckDNSSettings)",
+        "source": "RULE",
+        "children": [
+          {
+            "goal": "RequireDNSCheck(PC06)",
+            "source": "RULE",
+            "children": [
+              {
+                "goal": "SuspectDNSIssue(PC06)",
+                "source": "RULE",
+                "children": [
+                  {
+                    "goal": "NoInternet(PC06)",
+                    "source": "FACT",
+                    "children": []
+                  },
+                  {
+                    "goal": "DNSLookupFailed(PC06)",
+                    "source": "FACT",
+                    "children": []
+                  }
+                ],
+                "rule_id": "R05",
+                "substitution": {
+                  "?d": "PC06"
+                }
+              }
+            ],
+            "rule_id": "R06",
+            "substitution": {
+              "?d": "PC06"
+            }
+          }
+        ],
+        "rule_id": "R07",
+        "substitution": {
+          "?d": "PC06"
+        }
+      },
+      "used_facts": [
+        "NoInternet(PC06)",
+        "DNSLookupFailed(PC06)"
+      ],
+      "used_rules": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    }
+  ],
+  "execution": {
+    "time_ms": 0.2787,
+    "metrics": {
+      "steps": 26,
+      "loop_pruned": 0
+    }
+  },
+  "trace": [
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_1_0_d, RestartRouter)",
+      "rule_id": "R03"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "HEAD_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_2_0_d, CheckDNSSettings)",
+      "rule_id": "R07",
+      "substitution": {
+        "?__p06_2_0_d": "PC06"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "RequireDNSCheck(PC06)",
+      "outcome": "HEAD_MATCH",
+      "depth": 1,
+      "candidate": "RequireDNSCheck(?__p06_3_0_d)",
+      "rule_id": "R06",
+      "substitution": {
+        "?__p06_3_0_d": "PC06"
+      }
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "SuspectDNSIssue(PC06)",
+      "outcome": "HEAD_MATCH",
+      "depth": 2,
+      "candidate": "SuspectDNSIssue(?__p06_4_0_d)",
+      "rule_id": "R05",
+      "substitution": {
+        "?__p06_4_0_d": "PC06"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC01)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC02)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC03)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC05)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC06)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "DNSLookupFailed(PC02)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "DNSLookupFailed(PC07)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "DNSLookupFailed(PC10)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "DNSLookupFailed(PC06)",
+      "outcome": "MATCH",
+      "depth": 3,
+      "candidate": "DNSLookupFailed(PC06)"
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "SuspectDNSIssue(PC06)",
+      "outcome": "PROVED",
+      "depth": 2,
+      "candidate": "NoInternet(?__p06_4_0_d) & DNSLookupFailed(?__p06_4_0_d)",
+      "rule_id": "R05",
+      "substitution": {
+        "?__p06_2_0_d": "PC06",
+        "?__p06_3_0_d": "PC06",
+        "?__p06_4_0_d": "PC06"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "RequireDNSCheck(PC06)",
+      "outcome": "PROVED",
+      "depth": 1,
+      "candidate": "SuspectDNSIssue(?__p06_3_0_d)",
+      "rule_id": "R06",
+      "substitution": {
+        "?__p06_2_0_d": "PC06",
+        "?__p06_3_0_d": "PC06",
+        "?__p06_4_0_d": "PC06"
+      }
+    },
+    {
+      "event": "RULE_BRANCH",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "PROVED",
+      "depth": 0,
+      "candidate": "RequireDNSCheck(?__p06_2_0_d)",
+      "rule_id": "R07",
+      "substitution": {
+        "?__p06_2_0_d": "PC06",
+        "?__p06_3_0_d": "PC06",
+        "?__p06_4_0_d": "PC06"
+      }
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC07)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC08)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC09)"
+    },
+    {
+      "event": "FACT_CANDIDATE",
+      "goal": "NoInternet(PC06)",
+      "outcome": "NO_MATCH",
+      "depth": 3,
+      "candidate": "NoInternet(PC10)"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_5_0_d, ReconnectWiFi)",
+      "rule_id": "R11"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_6_0_d, CheckNetworkStability)",
+      "rule_id": "R15"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_7_0_d, CollectGatewayDiagnostics)",
+      "rule_id": "R17"
+    },
+    {
+      "event": "RULE_CANDIDATE",
+      "goal": "Recommend(PC06, CheckDNSSettings)",
+      "outcome": "NO_MATCH",
+      "depth": 0,
+      "candidate": "Recommend(?__p06_8_0_d, CollectGatewayData)",
+      "rule_id": "R19"
+    }
+  ]
+}

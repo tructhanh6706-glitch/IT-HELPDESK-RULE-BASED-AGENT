@@ -1,4 +1,4 @@
-"""Proof tree nodes produced by Backward Chaining and serialized to output schema."""
+"""Proof tree nodes produced by Forward/Backward Chaining and serialized to schema."""
 from __future__ import annotations
 from dataclasses import dataclass, field
 from core.predicate import Predicate
@@ -46,8 +46,6 @@ class ProofNode:
         return payload
 
     def collect_used(self, facts: list[str], rules: list[str], substitution: Substitution) -> None:
-        # Walk premises before the rule that concludes the parent goal. This keeps
-        # used_rules in a natural dependency-to-conclusion order (R01, R02, R03).
         if self.source == "FACT" and self.matched_fact is not None:
             text = format_predicate(substitution.apply(self.matched_fact))
             if text not in facts:
