@@ -1,11 +1,14 @@
 """Inference strategies and shared dispatch facade."""
-from .backward_chaining import BackwardChainingSolver, solve
-from .forward_chaining import run_forward_chaining, ForwardChainingResult
-from .inference_engine import InferenceEngine
 
-__all__ = ["BackwardChainingSolver", "solve", "run_forward_chaining", "ForwardChainingResult", "InferenceEngine"]
 from .backward_chaining import BackwardChainingSolver, standardize_apart, solve
-from .forward_chaining import Derivation, ForwardMetrics, ForwardResult, run_forward_chaining
+from .forward_chaining import (
+    Derivation,
+    ForwardChainingResult,
+    ForwardMetrics,
+    ForwardResult,
+    run_forward_chaining,
+)
+from .inference_engine import InferenceEngine
 
 __all__ = [
     "BackwardChainingSolver",
@@ -14,5 +17,7 @@ __all__ = [
     "Derivation",
     "ForwardMetrics",
     "ForwardResult",
+    "ForwardChainingResult",
     "run_forward_chaining",
+    "InferenceEngine",
 ]

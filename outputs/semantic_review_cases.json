@@ -1,0 +1,68 @@
+{
+  "phase": "TV1-13 – Semantic review evidence",
+  "cases": [
+    {
+      "id": "SEM-01",
+      "query": "SuspectGatewayIssue(PC01)",
+      "status": "PROVED",
+      "used_rules": [
+        "R01"
+      ],
+      "used_facts": [
+        "NoInternet(PC01)",
+        "WifiAssociated(PC01)",
+        "GatewayUnreachable(PC01)"
+      ],
+      "interpretation": "Derivable hypothesis only; not physical root-cause confirmation."
+    },
+    {
+      "id": "SEM-02",
+      "query": "Recommend(PC10, ?action)",
+      "status": "PROVED",
+      "answers": [
+        {
+          "?action": "RestartRouter"
+        },
+        {
+          "?action": "CheckDNSSettings"
+        }
+      ],
+      "interpretation": "Recommendations only; not automatically executed."
+    },
+    {
+      "id": "SEM-03",
+      "query": "DNSLookupFailed(PC999)",
+      "status": "UNKNOWN",
+      "answers": [],
+      "interpretation": "No proof in current KB; not FALSE/UNSAT."
+    },
+    {
+      "id": "SEM-04",
+      "query": "SuspectGatewayIssue(PC01)",
+      "status": "TIMEOUT",
+      "error": {
+        "code": "SEARCH_BOUND_REACHED",
+        "message": "Maximum inference steps (1) reached."
+      },
+      "interpretation": "Search bound reached; not UNKNOWN."
+    },
+    {
+      "id": "SEM-05",
+      "observations": [
+        "GatewayReachable(PC05)",
+        "GatewayUnreachable(PC05)"
+      ],
+      "recommendation": "CollectGatewayDiagnostics",
+      "interpretation": "The engine retains both positive observations and derives a diagnostic recommendation; it does not choose a true observation by negation."
+    }
+  ],
+  "allowed_statuses": [
+    "PROVED",
+    "UNKNOWN",
+    "TIMEOUT",
+    "OUT_OF_MEMORY"
+  ],
+  "closed_world_assumption": false,
+  "negation_supported": false,
+  "review_status": "PASS"
+}

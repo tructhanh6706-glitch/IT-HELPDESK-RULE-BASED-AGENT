@@ -1,8 +1,8 @@
 {
   "project": "P06 – IT Helpdesk Rule-Based Agent",
-  "phase": "4",
+  "phase": "5",
   "manifest_version": "1.0",
-  "file_count": 94,
+  "file_count": 144,
   "files": [
     {
       "path": ".gitignore",
@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 4954,
-      "sha256": "a6a57548af3cc1c8d8029cbe5ab8880947e8126eb28562ef2ad934ecec37f0ca"
+      "size_bytes": 5903,
+      "sha256": "9a81300ed8b5d7ff8da0ecfe47a7b8c51b0930d0a519236bc6ac26edb5fc287a"
     },
     {
       "path": "core/__init__.py",
@@ -91,8 +91,8 @@
     },
     {
       "path": "docs/FILE_MAP.md",
-      "size_bytes": 3681,
-      "sha256": "83bd1f3aa2e2544fef30dcd2f0752cec92a81b3f98623611309ac180357e5690"
+      "size_bytes": 4513,
+      "sha256": "7b418f28a9c9ae81400f608b543e9963e47ba153551893e3a3ad02805ad5c840"
     },
     {
       "path": "docs/TV1_Dot2_Handoff.md",
@@ -130,6 +130,11 @@
       "sha256": "4a029d78bb441a9e178c5efc423b6b4d106df7cba1f196de913576df3913c462"
     },
     {
+      "path": "docs/manh/phase5_parser_unify_fc_tests.md",
+      "size_bytes": 1431,
+      "sha256": "b820c5412d1cf45634c6ae2c685380e17ae81540a2e79acf68502e995f914db8"
+    },
+    {
       "path": "docs/manh/term_predicate_rule_design.md",
       "size_bytes": 6449,
       "sha256": "3101dc86f460aba17711344c0f4e65170acbce4dde05900cb6758788ff31ed7e"
@@ -140,6 +145,11 @@
       "sha256": "afb86bb7a9f3a2232a5833a6a1bb87d97df05af9312ad7f7417cc8ed5d8ea7cb"
     },
     {
+      "path": "docs/phase5_test_protocol.md",
+      "size_bytes": 1155,
+      "sha256": "cc6a64f4ecdc5dc796984ea9d366cfdaec58cd49b680584428eb72385bdf55b8"
+    },
+    {
       "path": "docs/thu/phase3_backward_chaining_implementation.md",
       "size_bytes": 1768,
       "sha256": "3529a3acb9de10e5b6ad8455e0d4411e3a1f373bc6563d2ba80f7abc430ca168"
@@ -148,6 +158,11 @@
       "path": "docs/thu/phase4_loop_detection_trace.md",
       "size_bytes": 2584,
       "sha256": "e24011aef372db4da47b6b1ec8e7eb849284688f658b6087e604da9b724be1c3"
+    },
+    {
+      "path": "docs/thu/phase5_scenarios_unknown_benchmark.md",
+      "size_bytes": 2516,
+      "sha256": "03525e7ba34280b5d1959a70fc4afb6d1cd3768f7d6adc937a365394e74de088"
     },
     {
       "path": "docs/thu/query_result_schema_design.md",
@@ -168,6 +183,21 @@
       "path": "docs/truc/phase4_inference_facade_cli.md",
       "size_bytes": 2748,
       "sha256": "b14c526e8998ed40f3498ab0733b24d596f2968bf4cf5ae9bc06b1ff4fd52fcc"
+    },
+    {
+      "path": "docs/truc/phase5_benchmark_analysis.md",
+      "size_bytes": 2581,
+      "sha256": "5a79671c03f31f21466da35e8800318afbd5e5ca2d9aed7239a624bef1cb73d2"
+    },
+    {
+      "path": "docs/truc/phase5_integration_test_log.md",
+      "size_bytes": 1916,
+      "sha256": "fdbdc500d86533436f33cef7d431b7104e0db25b7041a690dc7fbe0732ebd4a7"
+    },
+    {
+      "path": "docs/truc/phase5_semantic_review.md",
+      "size_bytes": 3698,
+      "sha256": "955a124c5ae442464db18b21d6a74635315c00381a5629edbcd298b62877e9b9"
     },
     {
       "path": "examples/input_gateway.json",
@@ -226,8 +256,8 @@
     },
     {
       "path": "inference/backward_chaining.py",
-      "size_bytes": 10657,
-      "sha256": "ceabec69774817207bc0a3595e97e12032a0a807bd144635ff9c063d5b443dd7"
+      "size_bytes": 11180,
+      "sha256": "4ae1ab41a29191e86d8b7b285761bf2dc0151c2ed7bd58f9971c806caf73e849"
     },
     {
       "path": "inference/forward_chaining.py",
@@ -350,6 +380,181 @@
       "sha256": "f81d06d1ae55f4937cd9d5e47fda55dd6a10e2902c331419b54d74be0c85406e"
     },
     {
+      "path": "outputs/phase5/comparisons/bench-01_backward.json",
+      "size_bytes": 23013,
+      "sha256": "786f713f5e1beb43c6fba7e44c7eac98485c2c962750237bd3c64c0d0cbeafac"
+    },
+    {
+      "path": "outputs/phase5/comparisons/bench-01_forward.json",
+      "size_bytes": 15464,
+      "sha256": "6097d0f10b77ae6f158f426bfc398409f280d23d2e0dfa7cc77695b45a46cfdd"
+    },
+    {
+      "path": "outputs/phase5/comparisons/bench-02_backward.json",
+      "size_bytes": 5764,
+      "sha256": "71401c47ed2059ac3048b83247c9e195a69889530a6c94d1619dfd54a4ca0667"
+    },
+    {
+      "path": "outputs/phase5/comparisons/bench-02_forward.json",
+      "size_bytes": 13406,
+      "sha256": "5d4e0b517266d29391899c6850256c6de61d5589f39b0e31971e7c35d718f1bc"
+    },
+    {
+      "path": "outputs/phase5/comparisons/bench-03_backward.json",
+      "size_bytes": 54768,
+      "sha256": "9cbfc6de08b3c29fda453703250d6a4524c8ec54eaf239b20fcb9e1b01cc70a6"
+    },
+    {
+      "path": "outputs/phase5/comparisons/bench-03_forward.json",
+      "size_bytes": 13890,
+      "sha256": "22f560c26b3f17348d3239015184dc15e2eed243dc5d73aa9511f099db252cc6"
+    },
+    {
+      "path": "outputs/phase5/compileall.log",
+      "size_bytes": 115,
+      "sha256": "1cc5dc37dc4948547714848c75eb9313357a56be72b23a4882990c4c4fc2a97f"
+    },
+    {
+      "path": "outputs/phase5/defect_register.csv",
+      "size_bytes": 463,
+      "sha256": "368b6f01729914c23d2a71aebc1651e543d0977b00c3c76e5fb23b28efe53ca2"
+    },
+    {
+      "path": "outputs/phase5/defect_register.json",
+      "size_bytes": 599,
+      "sha256": "c52a38e9589e25a3b616401f52bdca6a19a5691e01c94cbd020e66fc21303e0d"
+    },
+    {
+      "path": "outputs/phase5/fc_bc_benchmark.csv",
+      "size_bytes": 847,
+      "sha256": "a830bbb251358c7dc9284f81c4dbc5615bb2696a4512e8028b4b86f0a57d14c1"
+    },
+    {
+      "path": "outputs/phase5/fc_bc_benchmark.json",
+      "size_bytes": 5996,
+      "sha256": "229a814364d1b882a5b41d36e5391d2c060a0a3e20edce7ae3067147561566b1"
+    },
+    {
+      "path": "outputs/phase5/fc_standard_query_check.csv",
+      "size_bytes": 228,
+      "sha256": "72d56171fdeced78e53ef710f37c0cd23bf26b4a7241d688a19dbd4b72c91541"
+    },
+    {
+      "path": "outputs/phase5/fc_standard_query_check.json",
+      "size_bytes": 717,
+      "sha256": "c6b4a7e155ae92d2e5e218a837901b935947bacc5d4dd48551c226faaf1eb33e"
+    },
+    {
+      "path": "outputs/phase5/integration_test_matrix.csv",
+      "size_bytes": 2743,
+      "sha256": "10feacecd84024c37bfceafed471154a8cc792721b19116d60499a0d1cc51c92"
+    },
+    {
+      "path": "outputs/phase5/integration_test_matrix.json",
+      "size_bytes": 4605,
+      "sha256": "e7f1f7838cb26fc602e61e326618f9a80ed0cd69d643c545f22cdf5c6b5a5997"
+    },
+    {
+      "path": "outputs/phase5/phase5_suite.log",
+      "size_bytes": 725,
+      "sha256": "72189f698db9ae644a8518da5ec7adb59151601adcfe6cb1f0feca98a3d7e402"
+    },
+    {
+      "path": "outputs/phase5/pytest.log",
+      "size_bytes": 214,
+      "sha256": "eea4287d6fb79909581df1ff8f95570d96699ef6bee792b3167c8f1318ac3577"
+    },
+    {
+      "path": "outputs/phase5/pytest_collect.log",
+      "size_bytes": 483,
+      "sha256": "8c353e795cd1da36aa8401f96f024cb2d5189f2ff1435fe389142c246b0b83e6"
+    },
+    {
+      "path": "outputs/phase5/run_summary.json",
+      "size_bytes": 656,
+      "sha256": "c403934c41438a2957b6edf02d2b70e1eba4b14824f1f1b69d060210459400fe"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC01.json",
+      "size_bytes": 14471,
+      "sha256": "67b7960c58c06260375152dc11370854df7f007da42574dca1baa9783795244d"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC02.json",
+      "size_bytes": 14084,
+      "sha256": "304aec34a59d2e64b5632bb82f0cf86c721e5fdcb760066ee6eb35e32190ae7f"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC03.json",
+      "size_bytes": 14088,
+      "sha256": "f37a559f26fc80c246a216752b4b5b4bce5eab3c90cd5592c79592c5936892a4"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC04.json",
+      "size_bytes": 14086,
+      "sha256": "25145ba59f2320c769c37d9df517060a0b37317daf88323b8b8f715a8b8a3e64"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC05.json",
+      "size_bytes": 13997,
+      "sha256": "26f01865e3ecb129f3ad1dcde17f0e2930dbde85be9fa4c7c0f2f8a91f07174c"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC06.json",
+      "size_bytes": 13946,
+      "sha256": "a4d8db52dbb4950fb071e7c8dad11ed249ec895339e7febcfb8a803e12a912ae"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC07.json",
+      "size_bytes": 3839,
+      "sha256": "0c36c689b611e97c42ef5dbd4a26615bdfd4c605f066b365b1cc534a277ce93e"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC08.json",
+      "size_bytes": 5489,
+      "sha256": "84b814d1aafd984c90686111f258b2569a6738a2fd1727346967adc59162dc30"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC09.json",
+      "size_bytes": 2379,
+      "sha256": "e4dd5370bf4a7f6adb63ee0b748a69c96dcec13cc49202d7ced339b25b1d3edc"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC10.json",
+      "size_bytes": 15829,
+      "sha256": "4103c6b291af32094181b8c690cb5f108769757cdd895b255a798e91a3c61145"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC11.json",
+      "size_bytes": 2635,
+      "sha256": "4fcaabcb45fa839d4ed5a45c2f7b1970a62129d73de556ec2b1caa723ad481a1"
+    },
+    {
+      "path": "outputs/phase5/scenarios/SC12.json",
+      "size_bytes": 367,
+      "sha256": "305b286f182cbefd98e118394993a2d5b41726a13c61afc63b913b94186d65b8"
+    },
+    {
+      "path": "outputs/phase5/semantic_review_cases.json",
+      "size_bytes": 1786,
+      "sha256": "0416fd0bd4e177d7927cf5ce552eecbef8e124eed969b8314ff0a6632c6ad45d"
+    },
+    {
+      "path": "outputs/phase5/ticket_scenario_results.csv",
+      "size_bytes": 1670,
+      "sha256": "efc0b591b88fc5a5ea71a40cc96c0199b97d17219f31cea5dd22cef6378fc915"
+    },
+    {
+      "path": "outputs/phase5/ticket_scenario_results.json",
+      "size_bytes": 6744,
+      "sha256": "ac066b0ca9f190004a13b19d3fd8cf455c887fdf29837cda029ce7242ae4655d"
+    },
+    {
+      "path": "outputs/phase5/validation_report_phase5.json",
+      "size_bytes": 1969,
+      "sha256": "b218a92f0a4e419f926c988182d52749890c70c412bcb6f95ff4d1007421ec13"
+    },
+    {
       "path": "parser/__init__.py",
       "size_bytes": 227,
       "sha256": "592d441ef9cb1587208b26a280c0d05ceaa03d981b7f2f61310761355e64da6a"
@@ -371,8 +576,8 @@
     },
     {
       "path": "pyproject.toml",
-      "size_bytes": 311,
-      "sha256": "4fd17b4a61156eff9949bc2135895925cefa11cbda0ac291e6706f616cd8734c"
+      "size_bytes": 313,
+      "sha256": "6e2ffa05fcb0f7f2af58ecf42cb9f52c11ca6a10dc49214a54ffdd6e66c77ff4"
     },
     {
       "path": "requirements.txt",
@@ -395,6 +600,11 @@
       "sha256": "ab8b060d9247b01f5f84d33252ced0a40f1f685a4491ed1824256df02cbbf9d0"
     },
     {
+      "path": "scripts/build_manifest.py",
+      "size_bytes": 987,
+      "sha256": "63582148829353f6f00201654900a981030e4a59477a0fc8955f926e63d38363"
+    },
+    {
       "path": "scripts/run_phase3_examples.py",
       "size_bytes": 2963,
       "sha256": "8e1c0fdf73ec90ad6898e2c4ecf7fdf7709cfd77ff1ef906dabf0696f6711107"
@@ -403,6 +613,16 @@
       "path": "scripts/run_phase4_examples.py",
       "size_bytes": 6936,
       "sha256": "8e4d2be4856f22c1bccb528a5bc31b8dd9499b1e1ed6492325ab3524e29f37e5"
+    },
+    {
+      "path": "scripts/run_phase5_suite.py",
+      "size_bytes": 14632,
+      "sha256": "05a5bdb6dcc20e7fc8f5a66c7141e35689b4f7682b73be8f5cf69fb0d69be625"
+    },
+    {
+      "path": "scripts/run_phase5_validation.py",
+      "size_bytes": 14700,
+      "sha256": "b9b93db3666a99551cbf4b90039446565cc19399c2b619d366fef2c7c84c4748"
     },
     {
       "path": "services/__init__.py",
@@ -450,6 +670,31 @@
       "sha256": "03ba75baef69e0d7fa542b70f739f6ac5ae270166e5fb86ec378c4235395e263"
     },
     {
+      "path": "tests/test_phase5_truc_integration_semantics.py",
+      "size_bytes": 2503,
+      "sha256": "c1eee2f3ca82f1161d222b18325dc0d7ce2a86e9694bc4dd4b65139001a55319"
+    },
+    {
+      "path": "tests/test_phase5_tv2_forward_chaining.py",
+      "size_bytes": 3651,
+      "sha256": "94e7a285721e95485e76076d61d39101d76c84d78f7ff19efb0983cc5a697f34"
+    },
+    {
+      "path": "tests/test_phase5_tv2_parser_unify.py",
+      "size_bytes": 3235,
+      "sha256": "c255414ba4015788099c5a526cf0cbe3ab3e01c4b4cf670372895ec21b57296d"
+    },
+    {
+      "path": "tests/test_phase5_tv3_scenarios.py",
+      "size_bytes": 4153,
+      "sha256": "9c855a094943e3d079391c648478f677644cec481acfd55d15731d99740896ab"
+    },
+    {
+      "path": "tests/test_phase5_tv3_unknown_bound.py",
+      "size_bytes": 1392,
+      "sha256": "dfa82a1d61c9a4e6e98c6f68e99ef069b7214e2f5aa23bf907f0f3f39ed83529"
+    },
+    {
       "path": "tests/test_unification_phase4.py",
       "size_bytes": 1914,
       "sha256": "bdf921e77bff7c99a79412bf5236bee693cc69d5a951952dcb353d4b4fc8b979"
@@ -473,6 +718,11 @@
       "path": "validation_report_phase4.json",
       "size_bytes": 2895,
       "sha256": "fdfc94091a1d6e5f70cb3a0f4623e4f021f6e2dc53ffb8fafc67dc349581ba1c"
+    },
+    {
+      "path": "validation_report_phase5.json",
+      "size_bytes": 1969,
+      "sha256": "b218a92f0a4e419f926c988182d52749890c70c412bcb6f95ff4d1007421ec13"
     }
   ]
 }

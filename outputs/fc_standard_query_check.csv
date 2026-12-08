@@ -1,0 +1,4 @@
+﻿query_id,query,expected_in_closure,actual_in_closure,status
+Q-BASIC-01,SuspectGatewayIssue(PC01),True,True,PASS
+Q-BASIC-02,"Recommend(PC01, RestartRouter)",True,True,PASS
+Q-BASIC-03,"Flag(T1, NetworkTeam)",True,True,PASS
