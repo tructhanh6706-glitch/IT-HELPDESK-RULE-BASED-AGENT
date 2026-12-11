@@ -1,6 +1,7 @@
 {
   "project": "P06 – IT Helpdesk Rule-Based Agent",
   "phase": "Đợt 4 – Tích hợp / Mở rộng",
+  "report_scope": "historical_phase_snapshot",
   "generated_on": "2026-12-07",
   "overall_status": "PASS_WITH_REVIEW_PENDING",
   "tasks": {
@@ -107,5 +108,6 @@
     "outputs/demo/query_integration/q_depth_bound_timeout.json",
     "outputs/demo/query_integration/forward_closure_and_provenance.json"
   ],
-  "review_note": "Các task được đề xuất trạng thái Chờ review cho đến khi thành viên review chéo và chạy trên repository chung."
+  "review_note": "Các task được đề xuất trạng thái Chờ review cho đến khi thành viên review chéo và chạy trên repository chung.",
+  "superseded_by": "outputs/test_results/validation_report.json"
 }

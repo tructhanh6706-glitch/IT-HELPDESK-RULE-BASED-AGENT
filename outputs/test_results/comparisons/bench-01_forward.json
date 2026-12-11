@@ -121,12 +121,13 @@
     }
   ],
   "execution": {
-    "time_ms": 20.1612,
+    "time_ms": 25.3892,
     "metrics": {
       "iterations": 4,
       "rule_activations": 134,
       "attempted_unifications": 1222,
-      "derived_facts": 42
+      "derived_facts": 42,
+      "steps": 1302
     }
   },
   "trace": [

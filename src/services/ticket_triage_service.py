@@ -22,10 +22,13 @@ class TicketTriageService:
         )
 
     def triage(self, ticket_id: str, device_id: str,
-               observations: list[Predicate]) -> dict:
+               observations: list[Predicate], strategy: str = "backward") -> dict:
         """Add ticket context and observations, then infer teams/actions/hypotheses."""
         if not ticket_id or not device_id:
             raise ValueError("INVALID_TICKET: ticket_id and device_id must be non-empty.")
+        normalized_strategy = strategy.strip().lower()
+        if normalized_strategy not in {"forward", "backward", "fc", "bc", "forward_chaining", "backward_chaining"}:
+            raise ValueError("INVALID_STRATEGY: choose 'forward' or 'backward'.")
         accepted_observations: list[Predicate] = []
         for observation in observations:
             if observation.name not in self.observation_predicates:
@@ -58,7 +61,7 @@ class TicketTriageService:
         results: dict[str, list[dict]] = {}
         all_query_results: list[dict] = []
         for result_key, query in questions:
-            result = self.query_service.execute_query(query, "backward", f"TRIAGE-{result_key.upper()}")
+            result = self.query_service.execute_query(query, normalized_strategy, f"TRIAGE-{result_key.upper()}")
             all_query_results.append(result)
             results[result_key] = [
                 {
@@ -75,7 +78,7 @@ class TicketTriageService:
         diagnosis_results: list[dict] = []
         for name in diagnoses:
             query = Predicate(name, (Constant(device_id),))
-            result = self.query_service.execute_query(query, "backward", f"TRIAGE-{name.upper()}")
+            result = self.query_service.execute_query(query, normalized_strategy, f"TRIAGE-{name.upper()}")
             all_query_results.append(result)
             for answer in result.get("answers", []):
                 diagnosis_results.append({
@@ -103,6 +106,7 @@ class TicketTriageService:
             "device_id": device_id,
             "status": status,
             "observations": [format_predicate(item) for item in accepted_observations],
+            "strategy": normalized_strategy,
             "diagnoses": diagnosis_results,
             "assignments": results["assignments"],
             "recommendations": results["recommendations"],
@@ -111,4 +115,5 @@ class TicketTriageService:
                  "execution": item["execution"]}
                 for item in all_query_results
             ],
+            "query_results": all_query_results,
         }

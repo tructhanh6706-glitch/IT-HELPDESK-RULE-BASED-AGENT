@@ -1,29 +1,29 @@
 # TV3-13 / TV3-14 – Nhận xét số liệu benchmark FC và BC
 
-## Cấu hình
+## Cấu hình và nguồn số liệu
 
-- Knowledge Base: 62 facts gốc, 20 rules, 24 predicates.
-- Queries: `Recommend(PC10, ?action)`, `SuspectGatewayIssue(PC01)`, `Flag(T7, NetworkTeam)`.
-- Mỗi tổ hợp query/strategy lặp 20 lần.
-- Latency: `perf_counter`, báo median/mean/p95.
-- Memory: max `tracemalloc` peak bytes trong các lần chạy; đây là Python allocations được trace, không phải RSS tiến trình.
+- Nguồn số liệu duy nhất của bảng này: `outputs/test_results/fc_bc_benchmark.csv`.
+- Knowledge Base: 62 ground facts, 20 rules, 24 predicates.
+- Mỗi cặp query/strategy được chạy 20 lần; có 6 dòng kết quả.
+- Latency lấy trực tiếp median, mean và empirical p95 từ CSV.
+- Peak memory lấy trường `peak_tracemalloc_bytes_max`; đây là Python allocations được tracemalloc theo dõi, không phải RSS của toàn tiến trình.
+- Các file trong `outputs/benchmarks/` là thực nghiệm thăm dò riêng với 5 repetitions và không được trộn vào bảng này.
 
-## So sánh median latency và peak traced memory
+## Kết quả theo CSV
 
-| Query | FC median (ms) | BC median (ms) | FC peak (bytes) | BC peak (bytes) | Status / answers |
-|---|---:|---:|---:|---:|---|
-| Recommend(PC10, ?action) | 20.5927 | 3.5334 | 119,050 | 61,376 | PROVED / 2 = 2 |
-| SuspectGatewayIssue(PC01) | 20.6782 | 1.0661 | 117,654 | 20,660 | PROVED / 1 = 1 |
-| Flag(T7, NetworkTeam) | 20.6578 | 7.1080 | 117,631 | 125,013 | PROVED / 1 = 1 |
+| Query ID | Query | Strategy | Runs | Status | Answers | Median (ms) | Mean (ms) | P95 (ms) | Peak traced bytes | Rule activations | Attempted unifications | Derived facts |
+|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BENCH-01 | `Recommend(PC10, ?action)` | forward | 20 | PROVED | 2 | 22.7953 | 23.782 | 28.7782 | 102290 | 134.0 | 1222.0 | 42.0 |
+| BENCH-01 | `Recommend(PC10, ?action)` | backward | 20 | PROVED | 2 | 4.4094 | 4.5506 | 5.3623 | 61125 | 16.0 | 64.0 | 0.0 |
+| BENCH-02 | `SuspectGatewayIssue(PC01)` | forward | 20 | PROVED | 1 | 25.8679 | 27.5197 | 37.0054 | 101106 | 134.0 | 1222.0 | 42.0 |
+| BENCH-02 | `SuspectGatewayIssue(PC01)` | backward | 20 | PROVED | 1 | 1.3201 | 1.4309 | 2.1483 | 21865 | 1.0 | 24.0 | 0.0 |
+| BENCH-03 | `Flag(T7, NetworkTeam)` | forward | 20 | PROVED | 1 | 59.5909 | 55.3638 | 77.2218 | 101067 | 134.0 | 1222.0 | 42.0 |
+| BENCH-03 | `Flag(T7, NetworkTeam)` | backward | 20 | PROVED | 1 | 22.2452 | 23.0918 | 31.1001 | 124242 | 6.0 | 273.0 | 0.0 |
 
-Tất cả ba cặp có status và query substitutions khớp nhau (3/3 parity).
+Kết quả parity: 3/3 query có cùng status và tập substitutions giữa FC và BC.
 
 ## Diễn giải
 
-- FC tính closure toàn KB cho mỗi lần gọi, vì vậy trên dataset này mỗi query đều cần khoảng 1,222 attempted unifications, 134 rule activations, 42 derived facts và 4 iterations.
-- BC chỉ mở rộng goal liên quan đến query. Trong ba ví dụ đo, attempted unifications lần lượt là 64, 24 và 273; số rule head match thành công lần lượt là 16, 1 và 6.
-- BC có median latency thấp hơn cả ba query trên cấu hình hiện tại. Đây là quan sát trên ba query/dataset đang thử nghiệm, không phải kết luận phổ quát rằng BC luôn nhanh hơn.
-- Ở `Flag(T7, NetworkTeam)`, peak `tracemalloc` của BC (125,013 bytes) lớn hơn FC (117,631 bytes). Điều này nhắc rằng trace/search path có thể làm tăng allocations; không được tuyên bố BC luôn dùng ít bộ nhớ.
-- Metrics `rule_activations` giữa hai thuật toán có định nghĩa vận hành khác nhau: FC đếm lần body khớp hoàn chỉnh; BC đếm lần rule head unify thành công với goal. Nên đọc chúng cùng định nghĩa trong benchmark JSON, không so sánh như cùng một bộ đếm nội bộ.
-
-Mean latency lần lượt FC/BC là 20.9916/3.5730 ms cho BENCH-01, 20.8488/1.1787 ms cho BENCH-02, và 22.1777/8.0033 ms cho BENCH-03. P95 latency FC/BC lần lượt là 22.4224/3.8295 ms, 22.6023/1.3252 ms và 23.2657/7.6401 ms. Peak max/median, toàn bộ metrics và cấu hình nằm trong `outputs/test_results/fc_bc_benchmark.json`; CSV được lưu tại `outputs/test_results/fc_bc_benchmark.csv`.
+- FC dựng closure cho toàn bộ Knowledge Base trong mỗi lần chạy; vì vậy metrics closure của FC lặp lại giữa các query trên cùng KB.
+- BC tìm proof theo query. `rule_activations` của FC đếm lần khớp hoàn chỉnh body; ở BC, chỉ số này đếm lần unify thành công giữa rule head và goal. Không so hai bộ đếm như cùng một đại lượng.
+- Kết quả latency và bộ nhớ chỉ mô tả workload, dataset và môi trường của lần chạy này; không khẳng định thuật toán nào luôn nhanh hoặc tiết kiệm bộ nhớ hơn.

@@ -62,7 +62,7 @@
     }
   ],
   "execution": {
-    "time_ms": 0.5262,
+    "time_ms": 0.556,
     "metrics": {
       "steps": 36,
       "loop_pruned": 0,

@@ -1,7 +1,7 @@
 ﻿query_id,query,strategy,status,answer_count,repetitions,latency_ms_median,latency_ms_mean,latency_ms_p95,peak_tracemalloc_bytes_max,rule_activations,attempted_unifications,derived_facts,steps,loop_pruned
-BENCH-01,"Recommend(PC10, ?action)",forward,PROVED,2,20,20.7898,21.1988,24.2437,102126,134.0,1222.0,42.0,,
-BENCH-01,"Recommend(PC10, ?action)",backward,PROVED,2,20,3.2518,3.3512,3.9903,60996,16.0,64.0,0.0,85.0,0.0
-BENCH-02,SuspectGatewayIssue(PC01),forward,PROVED,1,20,21.2468,21.3713,23.5648,100786,134.0,1222.0,42.0,,
-BENCH-02,SuspectGatewayIssue(PC01),backward,PROVED,1,20,0.9627,1.0451,1.4657,21712,1.0,24.0,0.0,28.0,0.0
-BENCH-03,"Flag(T7, NetworkTeam)",forward,PROVED,1,20,19.8977,19.9628,21.6163,100763,134.0,1222.0,42.0,,
-BENCH-03,"Flag(T7, NetworkTeam)",backward,PROVED,1,20,6.8132,7.1968,8.1466,124089,6.0,273.0,0.0,314.0,0.0
+BENCH-01,"Recommend(PC10, ?action)",forward,PROVED,2,20,22.7953,23.782,28.7782,102290,134.0,1222.0,42.0,1302.0,
+BENCH-01,"Recommend(PC10, ?action)",backward,PROVED,2,20,4.4094,4.5506,5.3623,61125,16.0,64.0,0.0,85.0,0.0
+BENCH-02,SuspectGatewayIssue(PC01),forward,PROVED,1,20,25.8679,27.5197,37.0054,101106,134.0,1222.0,42.0,1302.0,
+BENCH-02,SuspectGatewayIssue(PC01),backward,PROVED,1,20,1.3201,1.4309,2.1483,21865,1.0,24.0,0.0,28.0,0.0
+BENCH-03,"Flag(T7, NetworkTeam)",forward,PROVED,1,20,59.5909,55.3638,77.2218,101067,134.0,1222.0,42.0,1302.0,
+BENCH-03,"Flag(T7, NetworkTeam)",backward,PROVED,1,20,22.2452,23.0918,31.1001,124242,6.0,273.0,0.0,314.0,0.0

@@ -1,10 +1,10 @@
 {
   "project": "P06 – IT Helpdesk Rule-Based Agent",
-  "phase": "Đợt 5 – Kiểm thử / Thực nghiệm",
-  "generated_at_utc": "2026-12-06T18:18:21.426629+00:00",
-  "overall_status": "PASS_WITH_REVIEW_PENDING",
+  "suite": "scenario_and_inference_validation",
+  "generated_at_utc": "2026-12-11T15:01:31.710889+00:00",
+  "overall_status": "PASS",
   "automated_tests": {
-    "total": 75,
+    "total": 114,
     "status": "PASS",
     "command": "python -m pytest -q"
   },
@@ -49,12 +49,12 @@
     "parity_passed": 3,
     "parity_total": 3,
     "repetitions_per_strategy_query": 20,
-    "benchmark_csv": "outputs/validation/fc_bc_benchmark.csv"
+    "benchmark_csv": "outputs/test_results/fc_bc_benchmark.csv"
   },
   "integration_matrix": {
     "passed": 12,
     "failed": 0,
-    "file": "outputs/validation/integration_test_matrix.csv"
+    "file": "outputs/test_results/integration_test_matrix.csv"
   },
   "semantic_review": "PASS",
   "open_defects": 0,
