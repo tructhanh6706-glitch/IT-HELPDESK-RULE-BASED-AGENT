@@ -27,6 +27,7 @@ python main.py --pretty
 python main.py --query "Recommend(PC10, ?action)" --strategy forward --pretty
 python main.py --add-fact "DNSLookupFailed(PC06)" --query "Recommend(PC06, CheckDNSSettings)" --query-id Q-KB-UPDATE --pretty
 python main.py --strategy forward --output outputs/inference/query_integration/all_forward.json
+python main.py --query "Recommend(PC10, ?action)" --strategy backward --replay
 ```
 
 - Mặc định: đọc `data/knowledge_base/` và `data/queries/basic_queries.json`.
@@ -36,6 +37,7 @@ python main.py --strategy forward --output outputs/inference/query_integration/a
 - `--query`: chạy một biểu thức thay cho file query.
 - `--strategy`: override chiến lược trong query file.
 - `--output`: lưu JSON; khi chạy nhiều query, kết quả được bọc trong `{ "results": [...] }`.
+- `--replay`: phát trace tương tác trong terminal; `n`/`b` để tiến/lùi, `Space` để phát/tạm dừng, `q` để thoát. `--replay-delay` đặt khoảng cách giữa các bước.
 
 ## Giới hạn
 

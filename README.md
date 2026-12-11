@@ -521,6 +521,16 @@ pip install -r requirements.txt
 python main.py
 ```
 
+To inspect inference steps interactively, run:
+
+```bash
+python main.py --query "Recommend(PC10, ?action)" --strategy backward --replay
+```
+
+Replay controls: `n` next step, `b` previous step, `Space` play/pause, `q` exit.
+Use `--replay-delay 1.0` to set the playback interval in seconds. Replay also
+works with `--strategy forward` to inspect derived-fact events.
+
 Run `python scripts/run_demo.py` for a reproducible walkthrough, `python -m pytest -q` for tests, and `python scripts/run_validation.py` for the full validation workflow.
 
 ## 11. Testing and Evaluation
