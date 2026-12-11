@@ -28,6 +28,7 @@ python main.py --query "Recommend(PC10, ?action)" --strategy forward --pretty
 python main.py --add-fact "DNSLookupFailed(PC06)" --query "Recommend(PC06, CheckDNSSettings)" --query-id Q-KB-UPDATE --pretty
 python main.py --strategy forward --output outputs/inference/query_integration/all_forward.json
 python main.py --query "Recommend(PC10, ?action)" --strategy backward --replay
+python main.py --triage T100 PC01 --symptom "NoInternet(PC01)" --symptom "WifiAssociated(PC01)" --symptom "GatewayUnreachable(PC01)" --pretty
 ```
 
 - Mặc định: đọc `data/knowledge_base/` và `data/queries/basic_queries.json`.
@@ -38,6 +39,9 @@ python main.py --query "Recommend(PC10, ?action)" --strategy backward --replay
 - `--strategy`: override chiến lược trong query file.
 - `--output`: lưu JSON; khi chạy nhiều query, kết quả được bọc trong `{ "results": [...] }`.
 - `--replay`: phát trace tương tác trong terminal; `n`/`b` để tiến/lùi, `Space` để phát/tạm dừng, `q` để thoát. `--replay-delay` đặt khoảng cách giữa các bước.
+- `--triage TICKET_ID DEVICE_ID`: chạy Smart Ticket Triage bằng Backward Chaining; tự thêm fact `Ticket(...)` và nhận observation qua cờ `--symptom` lặp được. Mỗi symptom phải là ground fact thuộc nhóm `Observation` và có nhắc đến device ID. Kết quả kèm giả thuyết, nhóm/action cùng proof tree, facts hỗ trợ và rule IDs.
+
+Triage chỉ trả về team, giả thuyết và hành động mà Knowledge Base hiện tại chứng minh được. Chưa có xếp hạng mức độ ưu tiên vì bộ predicate/rules hiện tại chưa định nghĩa priority.
 
 ## Giới hạn
 
