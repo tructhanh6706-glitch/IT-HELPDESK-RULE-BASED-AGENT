@@ -18,6 +18,8 @@
 
 `KnowledgeBase.add_fact(fact)` trả `True` khi thêm mới, `False` khi duplicate. `revision` chỉ tăng khi KB thay đổi thật. `QueryService.add_fact` trả log revision và số facts. Engine tiếp tục closure từ facts mới và tái sử dụng facts/provenance đã vật chất hóa. Cache được dựng lại nếu rules thay đổi hoặc KB bị giảm facts.
 
+Regression test `tests/integration/test_incremental_forward_chaining.py` kiểm tra delta fact được join với facts cũ, so sánh closure với phép tính full độc lập, xác nhận provenance và cache hit sau lần mở rộng.
+
 ## CLI
 
 Từ thư mục gốc dự án:

@@ -18,6 +18,7 @@
 | `schemas/` | JSON contracts for input, output, and parsed logic. |
 | `tests/unit/` | Core model, parser, and inference behavior. |
 | `tests/integration/` | CLI, service, schema, and cross-module behavior. |
+| `tests/integration/test_incremental_forward_chaining.py` | Incremental FC delta joins, closure parity, provenance, and cache reuse regression. |
 | `tests/scenarios/` | Scenario-based semantic coverage. |
 | `scripts/run_demo.py` | End-to-end demonstration of parsing, unification, FC, and BC. |
 | `scripts/run_validation.py` | Compile, test, schema, demo, and CLI validation. |
