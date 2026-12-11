@@ -405,6 +405,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   ├── data_dictionary.md
 │   ├── input_output_schema.md
 │   ├── api_design.md
+│   ├── streamlit_gui.md
 │   ├── meeting_minutes/
 │   ├── diagrams/
 │   │   ├── system_architecture.png
@@ -465,6 +466,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 ├── pyproject.toml
 ├── MANIFEST.json
 ├── main.py
+├── app.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
@@ -526,6 +528,18 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
+Launch the Streamlit GUI:
+
+```bash
+streamlit run app.py
+```
+
+The GUI is organized into four areas: **Dashboard** (Knowledge Base totals and system status),
+**Smart Ticket Triage** (ticket observations and FC/BC strategy selection),
+**Inference Playground** (interactive Horn queries), and **Inference Replay & Explanation**
+(step controls backed by the real inference trace, proof tree, substitutions, facts, and rules).
+Replay becomes available after running a triage or playground query.
 
 Triage a ticket and include its observations as ground facts:
 
