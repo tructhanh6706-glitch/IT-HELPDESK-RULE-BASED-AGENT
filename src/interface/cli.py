@@ -14,6 +14,7 @@ from core.vocabulary import Vocabulary
 from parser.parser import MiniHornParser
 from services.knowledge_base_service import load_knowledge_base, load_input_payload
 from services.query_service import QueryService
+from interface.display import play_inference_replay
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -35,6 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
                      help="Maximum inference wall time per query, in milliseconds.")
     cli.add_argument("--output", type=Path, help="Write JSON result(s) to this path.")
     cli.add_argument("--pretty", action="store_true", help="Indent JSON output.")
+    cli.add_argument("--replay", action="store_true",
+                     help="Interactively replay inference trace after query execution.")
+    cli.add_argument("--replay-delay", type=float, default=0.7,
+                     help="Seconds between replay steps (default: 0.7).")
     return cli
 
 
@@ -78,6 +83,11 @@ def run_cli(argv: list[str] | None = None) -> int:
         for item in queries:
             strategy = args.strategy or item.get("strategy", "backward")
             results.append(service.execute_query(item["predicate"], strategy, item["id"]))
+        if args.replay:
+            if args.replay_delay <= 0:
+                raise ValueError("--replay-delay must be positive.")
+            for result in results:
+                play_inference_replay(result, args.replay_delay)
         payload = results[0] if len(results) == 1 else {"results": results}
         rendered = json.dumps(payload, ensure_ascii=False, indent=2 if args.pretty else None)
         if args.output:
