@@ -14,6 +14,7 @@ from core.vocabulary import Vocabulary
 from parser.parser import MiniHornParser
 from services.knowledge_base_service import load_knowledge_base, load_input_payload
 from services.query_service import QueryService
+from services.ticket_triage_service import TicketTriageService
 from interface.display import play_inference_replay
 
 
@@ -26,6 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
                      help="Queries JSON file; defaults to data/queries/basic_queries.json.")
     cli.add_argument("--query", help="Run one expression, for example Recommend(PC10, ?action).")
     cli.add_argument("--query-id", default="Q-CLI", help="ID for --query.")
+    cli.add_argument("--triage", nargs=2, metavar=("TICKET_ID", "DEVICE_ID"),
+                     help="Triage a ticket using the given ticket and device IDs.")
+    cli.add_argument("--symptom", action="append", default=[], metavar="FACT",
+                     help="Ground Observation fact, repeatable; e.g. NoInternet(PC01).")
     cli.add_argument("--strategy", choices=["forward", "backward"],
                      help="Override each query's strategy.")
     cli.add_argument("--add-fact", action="append", default=[],
@@ -57,13 +62,16 @@ def run_cli(argv: list[str] | None = None) -> int:
             )
         else:
             kb = load_knowledge_base(root)
-            queries_path = args.queries_file or (root / "data" / "queries" / "basic_queries.json")
-            query_payload = json.loads(queries_path.read_text(encoding="utf-8"))
-            queries = [{
-                "id": item["id"],
-                "predicate": parser.parse_query(item["expression"]),
-                "strategy": item.get("strategy", "backward"),
-            } for item in query_payload.get("queries", [])]
+            if args.triage:
+                queries = []
+            else:
+                queries_path = args.queries_file or (root / "data" / "queries" / "basic_queries.json")
+                query_payload = json.loads(queries_path.read_text(encoding="utf-8"))
+                queries = [{
+                    "id": item["id"],
+                    "predicate": parser.parse_query(item["expression"]),
+                    "strategy": item.get("strategy", "backward"),
+                } for item in query_payload.get("queries", [])]
 
         update_log = []
         service = QueryService(
@@ -73,6 +81,33 @@ def run_cli(argv: list[str] | None = None) -> int:
         for expression in args.add_fact:
             update_log.append({"expression": expression, **service.add_fact(parser.parse_fact(expression))})
 
+        if args.triage:
+            if args.query or args.strategy or args.replay:
+                raise ValueError("--triage cannot be combined with --query, --strategy or --replay.")
+            ticket_id, device_id = args.triage
+            predicate_payload = json.loads(vocab_path.read_text(encoding="utf-8"))
+            observation_predicates = {
+                item["name"] for item in predicate_payload.get("predicates", [])
+                if item.get("category") == "Observation"
+            }
+            triage = TicketTriageService(
+                kb, observation_predicates, max_depth=args.max_depth,
+                max_steps=args.max_steps, max_time_ms=args.max_time_ms,
+            )
+            symptom_facts = [parser.parse_fact(value) for value in args.symptom]
+            payload = triage.triage(ticket_id, device_id, symptom_facts)
+            rendered = json.dumps(payload, ensure_ascii=False, indent=2 if args.pretty else None)
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(rendered + "\n", encoding="utf-8")
+            else:
+                print(rendered)
+            if update_log:
+                print(json.dumps({"kb_updates": update_log}, ensure_ascii=False), file=sys.stderr)
+            return 0
+
+        if args.symptom:
+            raise ValueError("--symptom can only be used with --triage.")
         if args.query:
             queries = [{"id": args.query_id, "predicate": parser.parse_query(args.query),
                         "strategy": args.strategy or "backward"}]

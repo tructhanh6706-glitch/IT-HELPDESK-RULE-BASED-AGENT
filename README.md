@@ -114,7 +114,13 @@ The system provides reasoning traces to explain why a conclusion was generated.
 - Return inference results in JSON format.
 - Distinguish PROVED, UNKNOWN, TIMEOUT, and OUT_OF_MEMORY states.
 
-### 3.8. Testing and Performance Evaluation
+### 3.8. Explainable Smart Ticket Triage
+
+- Accept a ticket ID, device ID, and observed symptom facts.
+- Infer the responsible support team, diagnostic hypotheses, and recommended actions from the Knowledge Base.
+- Include proof trees, supporting facts, and rule IDs for each result; recommendations are hypotheses, not confirmed root causes.
+
+### 3.9. Testing and Performance Evaluation
 
 Evaluate the correctness and efficiency of both inference strategies using:
 
@@ -428,7 +434,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   ├── parser/ (lexer.py, parser.py, parser_validator.py, syntax_error.py)
 │   ├── inference/ (forward_chaining.py, backward_chaining.py, sld_resolution.py, standardize_apart.py, loop_detection.py, inference_engine.py, metrics.py)
 │   ├── explanation/ (proof_node.py, proof_tree.py, provenance.py, trace_formatter.py)
-│   ├── services/ (query_service.py, knowledge_base_service.py, validation_service.py, benchmark_service.py)
+│   ├── services/ (query_service.py, knowledge_base_service.py, validation_service.py, benchmark_service.py, ticket_triage_service.py)
 │   ├── evaluation/ (metrics.py, result_comparator.py, performance_tracker.py)
 │   ├── utils/ (json_handler.py, logger.py, timer.py, config.py)
 │   └── interface/ (cli.py, display.py)
@@ -520,6 +526,16 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
+Triage a ticket and include its observations as ground facts:
+
+```powershell
+python main.py --triage T100 PC01 --symptom "NoInternet(PC01)" --symptom "WifiAssociated(PC01)" --symptom "GatewayUnreachable(PC01)" --pretty
+```
+
+The result contains diagnosis hypotheses, team assignments, recommended actions,
+and proof evidence (`proof_tree`, `used_facts`, and `used_rules`). Only predicates
+categorized as `Observation` in the vocabulary are accepted with `--symptom`.
 
 To inspect inference steps interactively, run:
 
