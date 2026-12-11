@@ -23,6 +23,54 @@ def write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def write_benchmark_analysis(benchmark: dict) -> None:
+    """Render the report table from the canonical 20-run benchmark CSV."""
+    csv_path = OUTPUT / "fc_bc_benchmark.csv"
+    with csv_path.open(newline="", encoding="utf-8-sig") as file:
+        rows = list(csv.DictReader(file))
+    if not rows:
+        raise RuntimeError(f"Benchmark CSV contains no rows: {csv_path}")
+
+    lines = [
+        "# TV3-13 / TV3-14 – Nhận xét số liệu benchmark FC và BC",
+        "",
+        "## Cấu hình và nguồn số liệu",
+        "",
+        "- Nguồn số liệu duy nhất của bảng này: `outputs/test_results/fc_bc_benchmark.csv`.",
+        f"- Knowledge Base: {benchmark['environment']['base_fact_count']} ground facts, "
+        f"{benchmark['environment']['rule_count']} rules, {benchmark['environment']['vocabulary_count']} predicates.",
+        f"- Mỗi cặp query/strategy được chạy {rows[0]['repetitions']} lần; có {len(rows)} dòng kết quả.",
+        "- Latency lấy trực tiếp median, mean và empirical p95 từ CSV.",
+        "- Peak memory lấy trường `peak_tracemalloc_bytes_max`; đây là Python allocations được tracemalloc theo dõi, không phải RSS của toàn tiến trình.",
+        "- Các file trong `outputs/benchmarks/` là thực nghiệm thăm dò riêng với 5 repetitions và không được trộn vào bảng này.",
+        "",
+        "## Kết quả theo CSV",
+        "",
+        "| Query ID | Query | Strategy | Runs | Status | Answers | Median (ms) | Mean (ms) | P95 (ms) | Peak traced bytes | Rule activations | Attempted unifications | Derived facts |",
+        "|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        lines.append(
+            "| {query_id} | `{query}` | {strategy} | {repetitions} | {status} | {answer_count} | "
+            "{latency_ms_median} | {latency_ms_mean} | {latency_ms_p95} | "
+            "{peak_tracemalloc_bytes_max} | {rule_activations} | {attempted_unifications} | {derived_facts} |".format(
+                **{key: (value if value not in (None, "") else "—") for key, value in row.items()}
+            )
+        )
+    lines.extend([
+        "",
+        f"Kết quả parity: {benchmark['parity_passed']}/{benchmark['parity_total']} query có cùng status và tập substitutions giữa FC và BC.",
+        "",
+        "## Diễn giải",
+        "",
+        "- FC dựng closure cho toàn bộ Knowledge Base trong mỗi lần chạy; vì vậy metrics closure của FC lặp lại giữa các query trên cùng KB.",
+        "- BC tìm proof theo query. `rule_activations` của FC đếm lần khớp hoàn chỉnh body; ở BC, chỉ số này đếm lần unify thành công giữa rule head và goal. Không so hai bộ đếm như cùng một đại lượng.",
+        "- Kết quả latency và bộ nhớ chỉ mô tả workload, dataset và môi trường của lần chạy này; không khẳng định thuật toán nào luôn nhanh hoặc tiết kiệm bộ nhớ hơn.",
+        "",
+    ])
+    (ROOT / "docs" / "benchmark_analysis.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def run_command(command: list[str], log_path: Path) -> subprocess.CompletedProcess:
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
                              encoding="utf-8", errors="replace", check=False)
@@ -177,14 +225,26 @@ def main() -> int:
     suite = run_command([sys.executable, "benchmarks/run_benchmark.py"], OUTPUT / "scenario_benchmark.log")
     scenarios = json.loads((OUTPUT / "ticket_scenario_results.json").read_text(encoding="utf-8"))
     benchmark = json.loads((OUTPUT / "fc_bc_benchmark.json").read_text(encoding="utf-8"))
+    write_benchmark_analysis(benchmark)
     standard = standard_query_check()
     semantic = semantic_review_cases()
     matrix, _ = write_integration_matrix(count, standard, scenarios, benchmark)
+    open_defects = 0
+    checks_passed = (
+        matrix["failed"] == 0
+        and pytest_run.returncode == 0
+        and count > 0
+        and standard["passed"] == standard["total"]
+        and semantic["review_status"] == "PASS"
+        and scenarios["failed"] == 0
+        and benchmark["parity_passed"] == benchmark["parity_total"]
+        and open_defects == 0
+    )
     summary = {
         "project": "P06 – IT Helpdesk Rule-Based Agent",
         "suite": "scenario_and_inference_validation",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "overall_status": "PASS_WITH_REVIEW_PENDING" if matrix["failed"] == 0 else "FAIL_REQUIRES_FIX",
+        "overall_status": "PASS" if checks_passed else "REVIEW_REQUIRED",
         "automated_tests": {"total": count, "status": "PASS", "command": "python -m pytest -q"},
         "python_compileall": "PASS",
         "ticket_scenarios": {"passed": scenarios["passed"], "total": scenarios["scenario_count"], "base_ground_facts": scenarios["scenario_catalog_ground_facts"]},
@@ -192,7 +252,7 @@ def main() -> int:
         "fc_bc_benchmark": {"parity_passed": benchmark["parity_passed"], "parity_total": benchmark["parity_total"], "repetitions_per_strategy_query": benchmark["environment"]["repetitions_per_strategy_query"], "benchmark_csv": "outputs/test_results/fc_bc_benchmark.csv"},
         "integration_matrix": {"passed": matrix["passed"], "failed": matrix["failed"], "file": "outputs/test_results/integration_test_matrix.csv"},
         "semantic_review": semantic["review_status"],
-        "open_defects": 0,
+        "open_defects": open_defects,
         "limitations": [
             "Peak memory uses tracemalloc and therefore measures traced Python allocations, not whole-process RSS.",
             "UNKNOWN means not provable from current positive Horn KB; FALSE/UNSAT is not inferred because CWA/negation are not supported.",
@@ -200,8 +260,9 @@ def main() -> int:
         ],
     }
     write_json(OUTPUT / "validation_suite_report.json", summary)
+    write_json(OUTPUT / "scenario_validation.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 0 if matrix["failed"] == 0 else 1
+    return 0 if checks_passed else 1
 
 
 if __name__ == "__main__":

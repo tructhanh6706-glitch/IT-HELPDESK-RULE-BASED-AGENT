@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/AI-Rule--Based%20Reasoning-purple" alt="Rule-Based AI"/>
   <img src="https://img.shields.io/badge/Logic-Horn%20FOL-orange" alt="Horn FOL"/>
   <img src="https://img.shields.io/badge/Project-P06-green" alt="Project P06"/>
-  <img src="https://img.shields.io/badge/Status-In%20Development-yellow" alt="Status"/>
+  <img src="https://img.shields.io/badge/Status-Core%20Complete-brightgreen" alt="Status"/>
 </p>
 
 ---
@@ -195,12 +195,12 @@ GatewayUnreachable(PC01).
 Ticket(T1, PC01).
 ```
 
-Example Rule:
+Example Rule (variables start with `?`):
 
 ```prolog
-NoInternet(x) AND WifiAssociated(x)
-AND GatewayUnreachable(x)
--> SuspectGatewayIssue(x).
+NoInternet(?x) AND WifiAssociated(?x)
+AND GatewayUnreachable(?x)
+-> SuspectGatewayIssue(?x).
 ```
 
 ### 5.2. Unification
@@ -210,7 +210,7 @@ Unification determines whether two logical expressions can be made identical thr
 Example:
 
 ```text
-WifiAssociated(x)
+WifiAssociated(?x)
 WifiAssociated(PC01)
 ```
 
@@ -218,7 +218,7 @@ Result:
 
 ```python
 {
-    "x": "PC01"
+    "?x": "PC01"
 }
 ```
 
@@ -227,13 +227,13 @@ Result:
 Substitution applies variable bindings consistently to logical expressions.
 
 ```python
-theta = {"x": "PC01"}
+theta = {"?x": "PC01"}
 ```
 
 Input:
 
 ```text
-NoInternet(x)
+NoInternet(?x)
 ```
 
 Output:
@@ -256,15 +256,15 @@ Ticket(T1, PC01).
 And Rules:
 
 ```prolog
-NoInternet(x) AND WifiAssociated(x)
-AND GatewayUnreachable(x)
--> SuspectGatewayIssue(x).
+NoInternet(?x) AND WifiAssociated(?x)
+AND GatewayUnreachable(?x)
+-> SuspectGatewayIssue(?x).
 
-SuspectGatewayIssue(x)
--> Recommend(x, RestartRouter).
+SuspectGatewayIssue(?x)
+-> Recommend(?x, RestartRouter).
 
-Ticket(t, x) AND SuspectGatewayIssue(x)
--> Flag(t, NetworkTeam).
+Ticket(?t, ?x) AND SuspectGatewayIssue(?x)
+-> Flag(?t, NetworkTeam).
 ```
 
 Expected Derived Facts:
@@ -281,9 +281,9 @@ The system identifies a potential gateway issue, recommends restarting the route
 
 ## 6. Advanced Features and Planned Enhancements
 
-The following features are proposed to improve usability, transparency, and demonstration capabilities. Their implementation status will be updated as development progresses.
+The following features improve usability and transparency. The CLI replay, FC/BC benchmark, and rule-based triage are implemented. A browser dashboard and a full Knowledge Base management interface remain future work.
 
-### 6.1. Interactive IT Helpdesk Dashboard
+### 6.1. Planned: Interactive IT Helpdesk Dashboard
 
 - Enter device identifiers, symptoms, and ticket information.
 - Select Forward Chaining or Backward Chaining.
@@ -291,7 +291,7 @@ The following features are proposed to improve usability, transparency, and demo
 - Show inference execution states.
 - Provide an interactive interface for IT troubleshooting.
 
-### 6.2. Inference Replay
+### 6.2. Implemented in CLI: Inference Replay
 
 An interactive feature that allows users to inspect the reasoning process step by step.
 
@@ -302,7 +302,7 @@ An interactive feature that allows users to inspect the reasoning process step b
 - Highlight newly derived Facts.
 - Provide Next, Previous, Play, and Pause controls.
 
-### 6.3. Forward vs. Backward Chaining Comparison
+### 6.3. Implemented: Forward vs. Backward Chaining Benchmark
 
 Compare both inference algorithms using the same Knowledge Base and query scenarios.
 
@@ -310,9 +310,9 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 - Measure Rule Activations.
 - Compare Attempted Unifications.
 - Measure execution time and memory consumption.
-- Visualize differences in reasoning processes.
+- Save parity and performance comparisons as JSON, CSV, and Markdown reports; interactive visualization remains planned with the dashboard.
 
-### 6.4. Knowledge Base Management Interface
+### 6.4. Partial: Knowledge Base Management
 
 - View existing Facts and Rules.
 - Add new Facts.
@@ -321,7 +321,7 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 - Update inference results after Knowledge Base changes.
 - Track the provenance of derived conclusions.
 
-### 6.5. Smart Ticket Triage
+### 6.5. Implemented in CLI: Smart Ticket Triage
 
 An extension that improves the practical applicability of the IT Helpdesk Agent.
 

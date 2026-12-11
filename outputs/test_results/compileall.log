@@ -1,4 +1,4 @@
-$ C:\Users\DELL\AppData\Local\Python\pythoncore-3.14-64\python.exe -m compileall -q src benchmarks tests scripts main.py
+$ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe -m compileall -q src benchmarks tests scripts main.py
 
 STDOUT
 

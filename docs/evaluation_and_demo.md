@@ -1,30 +1,32 @@
-# TV3 — Kiểm thử, thực nghiệm và demo
+# Kiểm thử, thực nghiệm và demo
 
-## Chạy lại
+## Chạy kiểm định đầy đủ
+
+Từ thư mục gốc project:
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m pytest -q --junitxml=outputs/test_results.xml
-python scripts/run_backward_query_examples.py --trace
-python benchmarks/run_benchmark.py
+python -m pytest -v
+python scripts/run_validation.py
 ```
 
-Lần chạy bàn giao có 37 test và 19 subtest đạt, gồm 12 kịch bản ticket. Sáu truy vấn benchmark cho cùng trạng thái và tập phép thế với FC và BC. Xem [báo cáo JUnit](../outputs/test_results.xml), [bảng so sánh](../outputs/inference_benchmark.md) và [JSON benchmark](../outputs/inference_benchmark.json). Trong thư mục `outputs/inference/backward_queries/`, mỗi JSON kết quả chứa cây chứng minh, còn tệp `.trace.json` tương ứng chứa các sự kiện tìm kiếm.
+`run_validation.py` chạy test suite, compileall, scenario validation, benchmark FC/BC, demo, kiểm tra output schema và smoke test CLI. Kết quả tổng hợp hiện tại nằm tại `outputs/test_results/validation_report.json`; chi tiết scenario và benchmark ở `outputs/test_results/validation_suite_report.json` và `outputs/test_results/fc_bc_benchmark.csv`.
 
-## Luồng trình bày
+Lần kiểm tra gần nhất ghi nhận **114 tests passed**, 12/12 ticket scenarios, 3/3 FC/BC benchmark parity checks, 16/16 output records hợp lệ theo schema và demo CLI đạt. Các số liệu này được ghi trong báo cáo validation được tạo lại bởi lệnh trên; không dùng các báo cáo giai đoạn cũ làm số tổng hiện tại.
 
-1. Dùng SC08 để chỉ ba tầng luật trong cây chứng minh của khuyến nghị khởi động lại router.
-2. Dùng SC10 để trình bày hai phép thế cho truy vấn có biến và cây chứng minh riêng cho mỗi nghiệm.
-3. Dùng SC11 để chỉ sự kiện `cycle_pruned`, sau đó đối chiếu SC12 về thiếu dữ kiện. Cả hai kết thúc với `UNKNOWN`.
-4. Mở bài kiểm thử giới hạn để minh họa `TIMEOUT` do độ sâu hoặc số bước và `OUT_OF_MEMORY` khi mô phỏng Python báo lỗi cấp phát sau khi tìm được nghiệm. Schema hiện hành trả danh sách nghiệm rỗng trong cả hai trường hợp.
-5. Mở JSON benchmark để giải thích khi nào chi phí dựng closure của FC được tính và vì sao không so số lần khớp head của BC với số lần thỏa toàn bộ body của FC.
+## Nguồn benchmark hiện hành
 
-## Nhận xét thực nghiệm
+Bảng benchmark trong [phân tích FC/BC](benchmark_analysis.md) được tạo từ duy nhất `outputs/test_results/fc_bc_benchmark.csv`, với 20 lần chạy cho mỗi strategy/query. File JSON/Markdown trong `outputs/benchmarks/` thuộc lần thực nghiệm thăm dò trước với 5 lần chạy; chúng được giữ làm tư liệu lịch sử và không trộn vào bảng hiện hành.
 
-Knowledge Base có 62 fact và 20 luật. Mỗi lần đo FC dựng lại closure rồi tìm nghiệm của một query. BC tìm nghiệm và dựng proof theo query. Bảng so sánh ghi trung vị của năm lần chạy cho từng truy vấn và đỉnh cấp phát Python đo riêng bằng tracemalloc. Kịch bản dùng lại closure cho nhiều truy vấn chưa được đo.
+Benchmark đo median, mean, p95 latency bằng `perf_counter` và peak Python allocations bằng `tracemalloc`. Số memory này không phải RSS toàn tiến trình. FC dựng closure cho mỗi query; BC tìm chứng minh theo query. Hai chiến lược dùng cách đếm `rule_activations` khác nhau nên không diễn giải chúng như cùng một đại lượng.
 
-FC cung cấp số lần kích hoạt toàn bộ thân luật, số lần thử hợp nhất khi dựng closure và số fact suy ra. BC đếm số lần thử hợp nhất goal và số lần khớp head. Hai số đếm rule có ý nghĩa khác nhau. BC chỉ tìm chứng minh theo truy vấn nên không có số fact mới của toàn closure.
+## Luồng demo
 
-## Tích hợp và review
+1. Dùng SC08 để xem chuỗi ba tầng luật dẫn đến khuyến nghị khởi động lại router.
+2. Dùng SC10 để xem query biến trả nhiều substitutions và proof tree tương ứng.
+3. Dùng SC11 để xem chu trình bị prune; đối chiếu SC12 để phân biệt thiếu bằng chứng (`UNKNOWN`) với kết luận sai.
+4. Dùng truy vấn có `--max-depth` hoặc `--max-steps` thấp để xem `TIMEOUT`.
+5. Chạy `python main.py --query "Recommend(PC10, ?action)" --strategy backward --replay` để phát lại trace suy luận trong CLI.
+6. Chạy `python main.py --triage T100 PC01 --symptom "NoInternet(PC01)" --symptom "WifiAssociated(PC01)" --symptom "GatewayUnreachable(PC01)" --pretty` để xem giả thuyết, team/action cùng bằng chứng.
 
-Trace BC được bật qua `BackwardChainingSolver(kb, trace=collector)`. Callback nhận các sự kiện thử fact, thử luật, cắt chu trình, đáp án và trạng thái kết thúc. JSON kết quả truy vấn vẫn theo schema hiện hành. Nếu nhóm muốn trình bày trace FC và BC trên cùng CLI, Trúc và Mạnh cần chốt cách CLI lấy provenance của FC và sự kiện tìm kiếm của BC.
+Các file kết quả mới được lưu ở `outputs/test_results/`, `outputs/inference/` và `outputs/benchmarks/`. Báo cáo tổng hợp là nguồn trạng thái validation hiện hành; `integration_validation.json` là snapshot của giai đoạn tích hợp trước.

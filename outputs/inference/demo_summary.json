@@ -64,7 +64,8 @@
       "iterations": 4,
       "rule_activations": 134,
       "attempted_unifications": 1222,
-      "derived_facts": 42
+      "derived_facts": 42,
+      "steps": 1302
     },
     "status": "PASS"
   },

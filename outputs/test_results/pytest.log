@@ -1,4 +1,4 @@
-$ C:\Users\DELL\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pytest -q
+$ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe -m pytest -q
 
 STDOUT
 ..................................................................................................................            [100%]

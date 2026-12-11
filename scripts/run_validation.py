@@ -28,7 +28,7 @@ def main() -> int:
     suite = json.loads(suite_path.read_text(encoding="utf-8")) if suite_path.exists() else {}
     steps["scenario_validation"] = {
         "return_code": rc,
-        "status": "PASS" if rc == 0 and suite.get("overall_status", "").startswith("PASS") else "FAIL",
+        "status": "PASS" if rc == 0 and suite.get("overall_status") == "PASS" else "FAIL",
         "report": str(suite_path.relative_to(ROOT)),
         "scenarios": suite.get("ticket_scenarios", {}),
         "fc_bc_benchmark": suite.get("fc_bc_benchmark", {}),
