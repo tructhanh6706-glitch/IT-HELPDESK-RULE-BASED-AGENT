@@ -12,6 +12,10 @@ Kiểm tra các ca: suy diễn một bước; chuỗi nhiều tầng; dừng đ�
 
 File test: `tests/unit/test_forward_chaining.py`.
 
+Incremental FC regression coverage lives in `tests/integration/test_incremental_forward_chaining.py`. It first materializes the initial closure, adds `DNSLookupFailed(PC06)`, verifies the four expected derived facts and their provenance, compares the incremental closure to a fresh full FC closure, and confirms a subsequent query is a cache hit. The test uses an isolated KB so it does not mutate the session-scoped shared fixture.
+
+Run only this regression with `python -m pytest tests/integration/test_incremental_forward_chaining.py -q`.
+
 ## TV2-16 – Đối chiếu FC với query chuẩn
 
 Chạy closure từ cùng bộ dữ liệu gốc và xác nhận ba kết luận chuẩn:

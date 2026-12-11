@@ -12,7 +12,7 @@ python scripts/run_validation.py
 
 `run_validation.py` chạy test suite, compileall, scenario validation, benchmark FC/BC, demo, kiểm tra output schema và smoke test CLI. Kết quả tổng hợp hiện tại nằm tại `outputs/test_results/validation_report.json`; chi tiết scenario và benchmark ở `outputs/test_results/validation_suite_report.json` và `outputs/test_results/fc_bc_benchmark.csv`.
 
-Lần kiểm tra gần nhất ghi nhận **114 tests passed**, 12/12 ticket scenarios, 3/3 FC/BC benchmark parity checks, 16/16 output records hợp lệ theo schema và demo CLI đạt. Các số liệu này được ghi trong báo cáo validation được tạo lại bởi lệnh trên; không dùng các báo cáo giai đoạn cũ làm số tổng hiện tại.
+Lần chạy đầy đủ test suite cho thay đổi incremental FC ghi nhận **115 tests passed, 19 subtests passed**. Regression riêng nằm tại `tests/integration/test_incremental_forward_chaining.py`. Các số scenario, benchmark parity, schema và demo được ghi trong `outputs/test_results/validation_report.json` và `outputs/test_results/validation_suite_report.json`; chạy `python scripts/run_validation.py` để tái tạo các báo cáo tổng hợp sau khi thay đổi source.
 
 ## Nguồn benchmark hiện hành
 

@@ -177,8 +177,15 @@ def _materialize(knowledge_base: KnowledgeBase, max_steps: int, max_time_ms: flo
         }
         delta = set(delta or ())
     fact_set = set(facts)
+    if previous is not None:
+        # Delta facts must participate in joins alongside the retained closure.
+        # Keep already-derived facts in place, but promote them to base facts above.
+        for fact in delta:
+            if fact not in fact_set:
+                facts.append(fact)
+                fact_set.add(fact)
     metrics = ForwardMetrics(incremental=previous is not None,
-                             reused_facts=len(facts) if previous is not None else 0,
+                             reused_facts=len(previous.facts) if previous is not None else 0,
                              cache_hit=previous is not None and not delta)
     budget = _ForwardBudget(max_steps, max_time_ms, metrics)
     serial_counter = count(1)
