@@ -22,6 +22,9 @@ class ForwardMetrics:
     attempted_unifications: int = 0
     derived_facts: int = 0
     steps: int = 0
+    incremental: bool = False
+    reused_facts: int = 0
+    cache_hit: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -30,6 +33,9 @@ class ForwardMetrics:
             "attempted_unifications": self.attempted_unifications,
             "derived_facts": self.derived_facts,
             "steps": self.steps,
+            "incremental": self.incremental,
+            "reused_facts": self.reused_facts,
+            "cache_hit": self.cache_hit,
         }
 
 
@@ -103,6 +109,8 @@ def _match_body(
     substitution: Substitution | None = None,
     used: tuple[Predicate, ...] = (),
     budget: _ForwardBudget | None = None,
+    delta_index: int | None = None,
+    delta_facts: set[Predicate] | None = None,
 ):
     """Yield each satisfying ground tuple for a rule body."""
     current = substitution or Substitution()
@@ -112,6 +120,8 @@ def _match_body(
 
     atom = current.apply(body[index])
     for candidate in facts_by_name.get(atom.name, []):
+        if index == delta_index and delta_facts is not None and candidate not in delta_facts:
+            continue
         if budget is not None:
             budget.tick()
         metrics.attempted_unifications += 1
@@ -120,7 +130,7 @@ def _match_body(
             continue
         composed = current.compose(theta)
         yield from _match_body(body, facts_by_name, metrics, index + 1, composed,
-                               (*used, candidate), budget)
+                               (*used, candidate), budget, delta_index, delta_facts)
 
 
 def run_forward_chaining(knowledge_base: KnowledgeBase, max_steps: int = 20000,
@@ -132,16 +142,49 @@ def run_forward_chaining(knowledge_base: KnowledgeBase, max_steps: int = 20000,
     The absence of function symbols and the finite constant set make the ground
     closure finite; duplicate suppression ensures cycle termination.
     """
-    facts = list(knowledge_base.facts)
+    return _materialize(knowledge_base, max_steps, max_time_ms)
+
+
+def extend_forward_chaining(knowledge_base: KnowledgeBase,
+                            previous: ForwardChainingResult,
+                            new_facts: list[Predicate], max_steps: int = 20000,
+                            max_time_ms: float = 5000) -> ForwardChainingResult:
+    """Extend a materialized closure using semi-naive evaluation of new facts."""
+    return _materialize(knowledge_base, max_steps, max_time_ms,
+                        previous=previous, delta=set(new_facts))
+
+
+def _materialize(knowledge_base: KnowledgeBase, max_steps: int, max_time_ms: float,
+                 previous: ForwardChainingResult | None = None,
+                 delta: set[Predicate] | None = None) -> ForwardChainingResult:
+    if previous is None:
+        facts = list(knowledge_base.facts)
+        base_facts = set(facts)
+        provenance: dict[Predicate, list[dict]] = {}
+        derivation_keys: dict[Predicate, set[tuple]] = {}
+    else:
+        facts = list(previous.facts)
+        base_facts = set(previous.base_facts) | set(knowledge_base.facts)
+        provenance = {
+            fact: [Derivation(row["rule_id"], row["premises"], row["substitution"],
+                              getattr(row, "rule_index", None)) for row in rows]
+            for fact, rows in previous.provenance.items()
+        }
+        derivation_keys = {
+            fact: {(row["rule_id"], tuple(row["premises"]),
+                    tuple(sorted(row["substitution"].items()))) for row in rows}
+            for fact, rows in provenance.items()
+        }
+        delta = set(delta or ())
     fact_set = set(facts)
-    base_facts = set(facts)
-    provenance: dict[Predicate, list[dict]] = {}
-    derivation_keys: dict[Predicate, set[tuple]] = {}
-    metrics = ForwardMetrics()
+    metrics = ForwardMetrics(incremental=previous is not None,
+                             reused_facts=len(facts) if previous is not None else 0,
+                             cache_hit=previous is not None and not delta)
     budget = _ForwardBudget(max_steps, max_time_ms, metrics)
     serial_counter = count(1)
 
-    while True:
+    frontier = delta
+    while previous is None or frontier:
         metrics.iterations += 1
         facts_by_name: dict[str, list[Predicate]] = {}
         for fact in facts:
@@ -151,44 +194,54 @@ def run_forward_chaining(knowledge_base: KnowledgeBase, max_steps: int = 20000,
         pending_set: set[Predicate] = set()
 
         for rule_index, rule in enumerate(knowledge_base.rules, start=1):
-            budget.tick()
-            serial = next(serial_counter)
-            reserved = {
-                arg.name for atom in [*rule.body, rule.head] for arg in atom.args
-                if isinstance(arg, Variable)
-            }
-            fresh_rule, renamed = standardize_apart(rule, serial, reserved)
-            for substitution, premises in _match_body(fresh_rule.body, facts_by_name, metrics,
-                                                      budget=budget):
-                metrics.rule_activations += 1
-                conclusion = substitution.apply(fresh_rule.head)
-                if not isinstance(conclusion, Predicate) or not conclusion.is_ground:
-                    # Safe rules plus ground premises should guarantee ground heads.
+            positions = (None,) if previous is None else range(len(rule.body))
+            if not rule.body and previous is not None:
+                continue
+            seen_activations: set[tuple] = set()
+            for delta_index in positions:
+                if previous is not None and not any(
+                    fact.name == rule.body[delta_index].name for fact in frontier
+                ):
                     continue
-
-                premise_texts = [format_predicate(item) for item in premises]
-                rule_id = rule.rule_id or f"RULE-{rule_index:03d}"
-                binding = {}
-                for old_name, fresh_var in renamed.items():
-                    resolved = substitution.apply(fresh_var)
-                    if isinstance(resolved, Constant):
-                        binding[old_name] = resolved.value
-                entry = {
-                    "rule_id": rule_id,
-                    "premises": premise_texts,
-                    "substitution": binding,
+                budget.tick()
+                serial = next(serial_counter)
+                reserved = {
+                    arg.name for atom in [*rule.body, rule.head] for arg in atom.args
+                    if isinstance(arg, Variable)
                 }
-                key = (rule_id, tuple(premise_texts), tuple(sorted(binding.items())))
-                seen = derivation_keys.setdefault(conclusion, set())
-                if key not in seen:
-                    seen.add(key)
-                    provenance.setdefault(conclusion, []).append(
-                        Derivation(rule_id, premise_texts, binding, rule_index)
-                    )
+                fresh_rule, renamed = standardize_apart(rule, serial, reserved)
+                matches = _match_body(
+                    fresh_rule.body, facts_by_name, metrics, budget=budget,
+                    delta_index=delta_index,
+                    delta_facts=frontier if previous is not None else None,
+                )
+                for substitution, premises in matches:
+                    conclusion = substitution.apply(fresh_rule.head)
+                    if not isinstance(conclusion, Predicate) or not conclusion.is_ground:
+                        # Safe rules plus ground premises should guarantee ground heads.
+                        continue
 
-                if conclusion not in fact_set and conclusion not in pending_set:
-                    pending.append(conclusion)
-                    pending_set.add(conclusion)
+                    premise_texts = [format_predicate(item) for item in premises]
+                    rule_id = rule.rule_id or f"RULE-{rule_index:03d}"
+                    binding = {}
+                    for old_name, fresh_var in renamed.items():
+                        resolved = substitution.apply(fresh_var)
+                        if isinstance(resolved, Constant):
+                            binding[old_name] = resolved.value
+                    key = (rule_id, tuple(premise_texts), tuple(sorted(binding.items())))
+                    if key not in seen_activations:
+                        metrics.rule_activations += 1
+                        seen_activations.add(key)
+                    seen = derivation_keys.setdefault(conclusion, set())
+                    if key not in seen:
+                        seen.add(key)
+                        provenance.setdefault(conclusion, []).append(
+                            Derivation(rule_id, premise_texts, binding, rule_index)
+                        )
+
+                    if conclusion not in fact_set and conclusion not in pending_set:
+                        pending.append(conclusion)
+                        pending_set.add(conclusion)
 
         if not pending:
             break
@@ -196,6 +249,8 @@ def run_forward_chaining(knowledge_base: KnowledgeBase, max_steps: int = 20000,
             fact_set.add(fact)
             facts.append(fact)
         metrics.derived_facts += len(pending)
+        if previous is not None:
+            frontier = set(pending)
 
     # The metric counts unique newly materialized facts; elapsed time is measured
     # by the facade so the result remains reusable by benchmarks.

@@ -291,7 +291,11 @@ elif area == "Inference Playground":
         st.session_state.playground_result = None
         try:
             query = parser.parse_query(query_text.strip())
-            result = QueryService(load_knowledge_base(ROOT)).execute_query(query, method, "GUI-PLAYGROUND")
+            service = st.session_state.get("playground_query_service")
+            if service is None:
+                service = QueryService(load_knowledge_base(ROOT))
+                st.session_state.playground_query_service = service
+            result = service.execute_query(query, method, "GUI-PLAYGROUND")
             st.session_state.playground_result = result
             st.session_state.replay_step = 0
         except Exception as exc:

@@ -18,7 +18,7 @@ Lần kiểm tra gần nhất ghi nhận **114 tests passed**, 12/12 ticket scen
 
 Bảng benchmark trong [phân tích FC/BC](benchmark_analysis.md) được tạo từ duy nhất `outputs/test_results/fc_bc_benchmark.csv`, với 20 lần chạy cho mỗi strategy/query. File JSON/Markdown trong `outputs/benchmarks/` thuộc lần thực nghiệm thăm dò trước với 5 lần chạy; chúng được giữ làm tư liệu lịch sử và không trộn vào bảng hiện hành.
 
-Benchmark đo median, mean, p95 latency bằng `perf_counter` và peak Python allocations bằng `tracemalloc`. Số memory này không phải RSS toàn tiến trình. FC dựng closure cho mỗi query; BC tìm chứng minh theo query. Hai chiến lược dùng cách đếm `rule_activations` khác nhau nên không diễn giải chúng như cùng một đại lượng.
+Benchmark đo median, mean, p95 latency bằng `perf_counter` và peak Python allocations bằng `tracemalloc`. Số memory này không phải RSS toàn tiến trình. Runtime FC lưu closure trong `InferenceEngine` và mở rộng closure theo delta khi KB được thêm facts; các kết quả benchmark hiện có là số liệu lịch sử theo thiết lập ghi trong từng báo cáo. BC tìm chứng minh theo query. Hai chiến lược dùng cách đếm `rule_activations` khác nhau nên không diễn giải chúng như cùng một đại lượng.
 
 ## Luồng demo
 

@@ -9,7 +9,10 @@ from core.substitution import Substitution
 from core.unification import unify
 from explanation.proof_tree import format_predicate
 from inference.backward_chaining import BackwardChainingSolver
-from inference.forward_chaining import run_forward_chaining, ForwardChainingResult, ForwardLimitReached
+from inference.forward_chaining import (
+    run_forward_chaining, extend_forward_chaining, ForwardChainingResult,
+    ForwardMetrics, ForwardLimitReached,
+)
 
 
 def _collect_forward_proof(fact: Predicate, fc: ForwardChainingResult,
@@ -65,6 +68,9 @@ class InferenceEngine:
         if max_depth < 1 or max_steps < 1 or not isfinite(max_time_ms) or max_time_ms <= 0:
             raise ValueError("max_depth, max_steps and max_time_ms must be positive.")
         self.max_time_ms = max_time_ms
+        self._fc_cache: ForwardChainingResult | None = None
+        self._fc_base_snapshot: frozenset[Predicate] = frozenset()
+        self._fc_rules_snapshot = ()
 
     def add_fact(self, fact: Predicate) -> bool:
         """Update the shared KB; return False when the fact already exists."""
@@ -96,9 +102,7 @@ class InferenceEngine:
 
         started = perf_counter()
         try:
-            closure = run_forward_chaining(
-                self.kb, max_steps=self.max_steps, max_time_ms=self.max_time_ms
-            )
+            closure = self._forward_closure()
         except ForwardLimitReached as exc:
             return self._limited_result(query, query_id, "forward", exc.code,
                                         str(exc), exc.metrics.to_dict(), started)
@@ -170,6 +174,44 @@ class InferenceEngine:
             },
             "trace": trace,
         }
+
+    def _forward_closure(self) -> ForwardChainingResult:
+        """Reuse the FC closure and process only newly added facts when possible."""
+        current_facts = self.kb.facts
+        current_fact_set = set(current_facts)
+        current_rules = tuple(self.kb.rules)
+        cache_is_compatible = (
+            self._fc_cache is not None
+            and self._fc_rules_snapshot == current_rules
+            and self._fc_base_snapshot.issubset(current_fact_set)
+        )
+
+        if not cache_is_compatible:
+            closure = run_forward_chaining(
+                self.kb, max_steps=self.max_steps, max_time_ms=self.max_time_ms
+            )
+        else:
+            added_facts = current_fact_set - self._fc_base_snapshot
+            if added_facts:
+                closure = extend_forward_chaining(
+                    self.kb, self._fc_cache, list(added_facts),
+                    max_steps=self.max_steps, max_time_ms=self.max_time_ms,
+                )
+            else:
+                previous = self._fc_cache
+                closure = ForwardChainingResult(
+                    facts=previous.facts,
+                    base_facts=set(previous.base_facts),
+                    provenance=previous.provenance,
+                    metrics=ForwardMetrics(
+                        incremental=True, reused_facts=len(previous.facts), cache_hit=True
+                    ),
+                )
+
+        self._fc_cache = closure
+        self._fc_base_snapshot = frozenset(current_fact_set)
+        self._fc_rules_snapshot = current_rules
+        return closure
 
     @staticmethod
     def _limited_result(query: Predicate, query_id: str, strategy: str, code: str,

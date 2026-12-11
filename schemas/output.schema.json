@@ -79,6 +79,16 @@
               "type": "integer",
               "minimum": 0
             },
+            "incremental": {
+              "type": "boolean"
+            },
+            "reused_facts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cache_hit": {
+              "type": "boolean"
+            },
             "loop_pruned": {
               "type": "integer",
               "minimum": 0

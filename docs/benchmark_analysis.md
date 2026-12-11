@@ -24,6 +24,6 @@ Kết quả parity: 3/3 query có cùng status và tập substitutions giữa FC
 
 ## Diễn giải
 
-- FC dựng closure cho toàn bộ Knowledge Base trong mỗi lần chạy; vì vậy metrics closure của FC lặp lại giữa các query trên cùng KB.
+- Bảng CSV này là baseline lịch sử đo FC tính closure đầy đủ từ đầu cho mỗi lần chạy. Runtime hiện tại tái sử dụng closure theo `InferenceEngine` instance và mở rộng bằng delta khi facts được thêm; không dùng bảng baseline này để khẳng định hiệu năng incremental.
 - BC tìm proof theo query. `rule_activations` của FC đếm lần khớp hoàn chỉnh body; ở BC, chỉ số này đếm lần unify thành công giữa rule head và goal. Không so hai bộ đếm như cùng một đại lượng.
 - Kết quả latency và bộ nhớ chỉ mô tả workload, dataset và môi trường của lần chạy này; không khẳng định thuật toán nào luôn nhanh hoặc tiết kiệm bộ nhớ hơn.

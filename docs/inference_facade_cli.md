@@ -10,13 +10,13 @@
 
 `InferenceEngine(kb, max_depth=80, max_steps=20000).run(query, strategy, query_id)` nhận `strategy` là `forward` hoặc `backward`. Cả hai trả các trường chung theo `schemas/output.schema.json`: `schema_version`, `query_id`, `query`, `strategy`, `status`, `answers`, `execution`. Các trường mở rộng tùy chọn là `execution.metrics` và `trace`.
 
-- FC: tính closure, match query với các fact trong closure và dựng một proof tree hợp lệ cho từng substitution duy nhất.
+- FC: giữ closure trong `InferenceEngine`; ở lần chạy đầu, vật chất hóa toàn bộ KB. Khi chỉ thêm facts, semi-naive incremental evaluation chỉ kích hoạt các rule có premise khớp với frontier facts mới và tiếp tục đến fixpoint. Query sau dùng closure đã cập nhật.
 - BC: gọi `BackwardChainingSolver`, trả substitutions, proof trees và trace SLD.
 - Kết quả được chuẩn hóa về `PROVED` hoặc `UNKNOWN`; BC có thể trả `TIMEOUT` nếu chạm depth/step bound.
 
 ## Cập nhật KB
 
-`KnowledgeBase.add_fact(fact)` trả `True` khi thêm mới, `False` khi duplicate. `revision` chỉ tăng khi KB thay đổi thật. `QueryService.add_fact` trả log revision và số facts. Sau cập nhật, query chạy lại trên KB hiện tại; không tái sử dụng closure cũ.
+`KnowledgeBase.add_fact(fact)` trả `True` khi thêm mới, `False` khi duplicate. `revision` chỉ tăng khi KB thay đổi thật. `QueryService.add_fact` trả log revision và số facts. Engine tiếp tục closure từ facts mới và tái sử dụng facts/provenance đã vật chất hóa. Cache được dựng lại nếu rules thay đổi hoặc KB bị giảm facts.
 
 ## CLI
 
@@ -45,7 +45,7 @@ Triage chỉ trả về team, giả thuyết và hành động mà Knowledge Bas
 
 ## Giới hạn
 
-Facade hiện chạy đồng bộ, tính closure FC lại khi thực hiện một query forward. Chưa có cache/incremental materialization. Lỗi input/parse/strategy trả thông báo `P06_ERROR` trên stderr và exit code 2.
+Facade hiện chạy đồng bộ. Incremental FC dùng cache theo từng `InferenceEngine` instance; metrics trả `incremental`, `reused_facts` và `cache_hit` để phân biệt lần tính đầu, lần mở rộng delta và lần tái sử dụng closure. Cache trong bộ nhớ không tồn tại sau khi process kết thúc. Lỗi input/parse/strategy trả thông báo `P06_ERROR` trên stderr và exit code 2.
 
 
 ---
