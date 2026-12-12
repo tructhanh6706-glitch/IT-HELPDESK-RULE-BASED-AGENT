@@ -326,7 +326,7 @@ elif area == "Smart Ticket Triage":
         st.caption("Nhập dữ liệu ticket, chọn observation đã xác nhận và chiến lược suy luận.")
         with st.form("ticket_triage_form", border=True):
             a, b, c = st.columns([1, 1, 1])
-            ticket_id = a.text_input("Ticket ID", value="T100", placeholder="T100")
+            a.text_input("Ticket ID (tự động cấp)", value=APP_STATE.next_ticket_id(), disabled=True)
             device_id = b.text_input("Device ID", value="PC01", placeholder="PC01")
             strategy = c.selectbox(
                 "Chiến lược", ["backward", "forward"],
@@ -355,9 +355,10 @@ elif area == "Smart Ticket Triage":
             submitted = st.form_submit_button("Phân tích ticket", type="primary", width="stretch")
         if submitted:
             st.session_state.triage_result = None
-            if not ticket_id.strip() or not device_id.strip():
-                st.error("Cần nhập Ticket ID và Device ID.")
+            if not device_id.strip():
+                st.error("Cần nhập Device ID.")
             else:
+                reserved_run_id = None
                 try:
                     expressions = [f"{name}({device_id.strip()})" for name in selected_unary]
                     for name, values in multi_values.items():
@@ -366,15 +367,22 @@ elif area == "Smart Ticket Triage":
                         elif any(values):
                             raise ValueError(f"Vui lòng điền đủ giá trị cho observation {name}.")
                     observations = [parser.parse_fact(expr) for expr in expressions]
+                    ticket_id, reserved_run_id = APP_STATE.reserve_ticket_id(
+                        device_id.strip(), strategy
+                    )
                     triage = make_ticket_triage_service(parser, observation_definitions)
                     result = triage.triage(
-                        ticket_id.strip(), device_id.strip(), observations, strategy=strategy
+                        ticket_id, device_id.strip(), observations, strategy=strategy
                     )
-                    APP_STATE.save_ticket_run(result)
+                    APP_STATE.complete_ticket(
+                        reserved_run_id, result, [format_predicate(item) for item in observations]
+                    )
                     st.session_state.triage_result = result
                     st.session_state.replay_step = 0
-                    st.success("Đã phân tích và tự lưu ticket cùng triệu chứng vào Lịch sử.")
+                    st.success(f"Đã phân tích và tự lưu ticket {ticket_id} cùng triệu chứng vào Lịch sử.")
                 except Exception as exc:
+                    if reserved_run_id is not None:
+                        APP_STATE.fail_ticket(reserved_run_id, str(exc))
                     st.error(str(exc))
         if st.session_state.triage_result:
             render_triage_result(st.session_state.triage_result, "latest_triage")
@@ -387,7 +395,7 @@ elif area == "Smart Ticket Triage":
             labels = {
                 item["run_id"]: (
                     f"#{item['run_id']} · {item['ticket_id']} · {item['device_id']} · "
-                    f"{item['strategy'].upper()} · {item['created_at']}"
+                    f"{item['strategy'].upper()} · {item['status']} · {item['created_at']}"
                 )
                 for item in history
             }
@@ -409,7 +417,11 @@ elif area == "Smart Ticket Triage":
             if stored:
                 st.caption(f"Ngày lưu: {stored['created_at']} · Triệu chứng: "
                            + (", ".join(stored["observations"]) or "Không có"))
-                if rerun_clicked:
+                if stored["status"] == "FAILED":
+                    st.error(f"Ticket xử lý thất bại: {stored['result'].get('error', 'Không rõ nguyên nhân.')}")
+                elif stored["status"] == "PROCESSING":
+                    st.info("Ticket đang được xử lý.")
+                elif rerun_clicked:
                     try:
                         observations = [parser.parse_fact(item) for item in stored["observations"]]
                         triage = make_ticket_triage_service(parser, observation_definitions)
@@ -434,9 +446,12 @@ elif area == "Smart Ticket Triage":
 
     elif triage_section == "Quản trị KB":
         st.caption(
-            "Triệu chứng ticket được tự lưu riêng trong Lịch sử. Facts gửi từ đây sẽ ở trạng thái Chờ duyệt "
-            "và chưa được dùng trong suy luận cho đến khi quản trị viên phê duyệt."
+            "Triệu chứng ticket được tự lưu riêng trong Lịch sử và tự đưa vào hàng chờ. "
+            "Chỉ facts được duyệt mới được dùng chung trong các lần suy luận tiếp theo."
         )
+        review_notice = st.session_state.pop("fact_review_notice", None)
+        if review_notice:
+            st.success(review_notice)
         fact_form_col, fact_count_col = st.columns([3.5, 1], gap="large", vertical_alignment="center")
         with fact_form_col:
             with st.form("reusable_fact_form", border=True):
@@ -455,7 +470,7 @@ elif area == "Smart Ticket Triage":
                 if was_added:
                     st.success(f"Đã gửi fact để chờ duyệt: {canonical_fact}. Fact chưa được dùng trong suy luận.")
                 else:
-                    st.info(f"Fact này đã tồn tại (đang chờ duyệt hoặc đã được duyệt): {canonical_fact}")
+                    st.info(f"Fact này đã được gửi hoặc đã tồn tại với trạng thái khác: {canonical_fact}")
             except Exception as exc:
                 st.error(str(exc))
         with fact_count_col:
@@ -473,17 +488,54 @@ elif area == "Smart Ticket Triage":
         pending_facts = APP_STATE.list_pending_facts()
         if pending_facts:
             st.markdown("#### Danh sách Facts đã gửi")
-            st.dataframe(
-                [{"Fact": item["fact"], "Gửi lúc": item["created_at"], "Trạng thái": "Chờ duyệt"}
-                 for item in pending_facts],
-                use_container_width=True, hide_index=True,
-            )
+            for index, item in enumerate(pending_facts):
+                fact_col, source_col, approve_col, reject_col = st.columns(
+                    [4, 2.1, 1, 1], vertical_alignment="center"
+                )
+                fact_col.markdown(f"`{item['fact']}`")
+                sources = item["source_ticket_ids"]
+                source_label = ", ".join(sources) if sources else "Nhập thủ công"
+                source_col.caption(f"Nguồn: {source_label} · {item['created_at']}")
+                if approve_col.button(
+                    "Duyệt", type="primary", key=f"approve_fact_{index}", width="stretch"
+                ):
+                    if APP_STATE.approve_fact(item["fact"]):
+                        st.session_state.fact_review_notice = f"Đã duyệt fact {item['fact']}; fact sẽ được dùng trong suy luận tiếp theo."
+                        st.rerun()
+                if reject_col.button(
+                    "Từ chối", key=f"reject_fact_{index}", width="stretch"
+                ):
+                    if APP_STATE.reject_fact(item["fact"]):
+                        st.session_state.fact_review_notice = f"Đã từ chối fact {item['fact']}; fact không được dùng trong suy luận."
+                        st.rerun()
+                st.divider()
+        else:
+            st.info("Chưa có fact nào chờ duyệt.")
         if reusable_facts:
             st.markdown("#### Facts đã được duyệt và đang dùng")
-            st.dataframe(
-                [{"Fact": fact} for fact in reusable_facts],
-                use_container_width=True, hide_index=True,
-            )
+            managed_facts = APP_STATE.list_managed_facts()
+            for index, item in enumerate(managed_facts):
+                fact_col, source_col, remove_col = st.columns(
+                    [5, 2.1, 1], vertical_alignment="center"
+                )
+                fact_col.markdown(f"`{item['fact']}`")
+                sources = item["source_ticket_ids"]
+                source_col.caption("Nguồn: " + (", ".join(sources) if sources else "Nhập thủ công"))
+                if remove_col.button(
+                    "Xóa", key=f"remove_approved_fact_{index}", width="stretch"
+                ):
+                    if APP_STATE.remove_managed_fact(item["fact"]):
+                        st.session_state.fact_review_notice = f"Đã xóa fact {item['fact']} khỏi KB dùng chung."
+                        st.rerun()
+                st.divider()
+        rejected_facts = APP_STATE.list_rejected_facts()
+        if rejected_facts:
+            with st.expander("Facts đã bị từ chối"):
+                st.dataframe(
+                    [{"Fact": item["fact"], "Nguồn": ", ".join(item["source_ticket_ids"]) or "Nhập thủ công",
+                      "Gửi lúc": item["created_at"]} for item in rejected_facts],
+                    use_container_width=True, hide_index=True,
+                )
 
 
 elif area == "Inference Playground":
