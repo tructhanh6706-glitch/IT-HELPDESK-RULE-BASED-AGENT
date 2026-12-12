@@ -6,7 +6,7 @@
 - Support unification, substitution, variable standardization, forward chaining, and backward chaining.
 - Return schema-valid results with answers, status, proof information, and execution metrics.
 - Support CLI queries and benchmark/evaluation workflows.
-- Persist GUI ticket results and history across restarts, and allow validated ground facts to be saved and reused in later analyses.
+- Persist GUI ticket results and history across restarts; store validated GUI ground-fact submissions as pending and use them in inference only after approval.
 
 ## Constraints
 - The implemented logic is positive definite Horn logic without function symbols or default negation.

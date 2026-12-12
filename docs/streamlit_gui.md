@@ -17,17 +17,17 @@ Streamlit prints the local URL in the terminal and opens the application in a br
 ## Triage workflow
 
 1. Enter a ticket ID and device ID, select Forward or Backward Chaining, and provide observations.
-2. Submit the form to run the selected strategy against the project Knowledge Base plus reusable facts saved in the GUI.
+2. Submit the form to run the selected strategy against the project Knowledge Base plus saved shared facts.
 3. Review team assignments, diagnostic hypotheses, and suggested actions. Expand each result to inspect its proof tree, supporting facts, and rule IDs.
-4. The complete result, strategy, observations, and ticket/device identifiers are saved automatically in local history.
+4. The complete result, strategy, observations, and ticket/device identifiers are saved automatically as a ticket-specific history record. Ticket observations do not become shared Knowledge Base facts.
 5. Download the structured triage result as JSON, or select a saved run to view it or run it again.
 
 ## Persistent facts and history
 
 - **Lịch sử** lists saved triage runs across app restarts. Selecting a run restores the saved result and makes it available to Inference Replay. **Chạy lại ticket này** runs the saved observations against the current project KB and reusable facts, then creates a new history entry.
-- **Facts dùng lại** accepts a ground fact using an existing predicate in the vocabulary, for example `DNSLookupFailed(PC06)`. The parser and Knowledge Base validate the expression; duplicate facts are ignored.
-- Saved facts are loaded into each new ticket KB and into the Playground's session KB. Ticket observations are stored with that ticket's result; they do not become global reusable facts automatically.
-- Runtime state is stored in `data/app_state/helpdesk.sqlite3` using Python's built-in SQLite support. The file is local and ignored by Git; copy it separately when backing up history and user-added facts.
+- **Quản trị KB** accepts a ground fact using an existing predicate in the vocabulary, for example `DNSLookupFailed(PC06)`. The parser checks syntax, vocabulary, and groundness. New GUI submissions are stored as **Chờ duyệt** and are excluded from inference; duplicate submissions are ignored.
+- Approved shared facts are loaded into each new ticket KB and into the Playground's session KB. Ticket observations are saved automatically with their ticket history and are not added to shared facts. The current GUI has no approval action yet; pending facts require the future admin review workflow before use.
+- Runtime state is stored in `data/app_state/helpdesk.sqlite3` using Python's built-in SQLite support. The file is local and ignored by Git; copy it separately when backing up history and fact submissions.
 - The Dashboard's processed-ticket and fact counts include persistent records/facts.
 
 The interface only offers predicates categorized as `Observation` in `data/knowledge_base/predicates.json`. It does not infer false observations from unchecked boxes. `Suspect...` results remain hypotheses. Priority scoring is not shown because the current Knowledge Base has no priority predicates or rules.
@@ -35,7 +35,7 @@ The interface only offers predicates categorized as `Observation` in `data/knowl
 ## Work areas
 
 - **Dashboard** shows predicate, fact, and rule counts; total saved ticket runs; Knowledge Base readiness; and a short explanation of FC and BC.
-- **Smart Ticket Triage** accepts ticket/device IDs and observations, lets the user select FC or BC, displays diagnoses, team assignments, recommendations, proof trees, facts, rules, and query metrics, and provides ticket history and reusable-fact management.
+- **Smart Ticket Triage** accepts ticket/device IDs and observations, lets the user select FC or BC, displays diagnoses, team assignments, recommendations, proof trees, facts, rules, and query metrics, saves each ticket and its observations automatically, and provides ticket history and shared-fact management.
 - **Inference Playground** runs a Horn query such as `Recommend(PC10, ?action)` with either inference strategy and displays PROVED/UNKNOWN/TIMEOUT, substitutions, evidence, proof trees, and inference time.
 - **Inference Replay & Explanation** replays events returned in `result["trace"]`. Previous, Next, Play, Pause, and Restart operate on the selected real query result. The event, supporting evidence, substitutions, and available proof tree are shown together. No illustrative events are generated.
 

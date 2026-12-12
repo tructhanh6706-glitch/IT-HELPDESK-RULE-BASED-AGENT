@@ -164,7 +164,7 @@ def render_triage_result(result: dict[str, Any], key_prefix: str) -> None:
     metrics[0].metric("Đội hỗ trợ", len(result["assignments"]))
     metrics[1].metric("Chẩn đoán", len(result["diagnoses"]))
     metrics[2].metric("Đề xuất", len(result["recommendations"]))
-    st.write("**Observations:** " + (" · ".join(f"`{item}`" for item in result["observations"]) or "Chưa nhập"))
+    st.write("**Triệu chứng:** " + (" · ".join(f"`{item}`" for item in result["observations"]) or "Chưa nhập"))
     left, right = st.columns(2)
     with left:
         st.markdown("#### Nhóm phụ trách")
@@ -317,7 +317,7 @@ elif area == "Smart Ticket Triage":
     multi_observations = [p for p in observation_definitions if p.get("arity", 0) > 1]
     triage_section = st.segmented_control(
         "Nhóm chức năng ticket",
-        ["Phân tích ticket", "Lịch sử", "Facts dùng lại"],
+        ["Phân tích ticket", "Lịch sử", "Quản trị KB"],
         default="Phân tích ticket", label_visibility="collapsed", width="stretch",
         key="triage_section",
     )
@@ -372,6 +372,7 @@ elif area == "Smart Ticket Triage":
                     APP_STATE.save_ticket_run(result)
                     st.session_state.triage_result = result
                     st.session_state.replay_step = 0
+                    st.success("Đã phân tích và tự lưu ticket cùng triệu chứng vào Lịch sử.")
                 except Exception as exc:
                     st.error(str(exc))
         if st.session_state.triage_result:
@@ -405,7 +406,7 @@ elif area == "Smart Ticket Triage":
             )
             stored = APP_STATE.get_ticket_run(selected_run_id)
             if stored:
-                st.caption(f"Ngày lưu: {stored['created_at']} · Observations: "
+                st.caption(f"Ngày lưu: {stored['created_at']} · Triệu chứng: "
                            + (", ".join(stored["observations"]) or "Không có"))
                 if rerun_clicked:
                     try:
@@ -430,8 +431,11 @@ elif area == "Smart Ticket Triage":
                 else:
                     render_triage_result(stored["result"], f"history_{selected_run_id}")
 
-    elif triage_section == "Facts dùng lại":
-        st.caption("Facts đã lưu sẽ được nạp vào các lần phân tích ticket tiếp theo.")
+    elif triage_section == "Quản trị KB":
+        st.caption(
+            "Triệu chứng ticket được tự lưu riêng trong Lịch sử. Facts gửi từ đây sẽ ở trạng thái Chờ duyệt "
+            "và chưa được dùng trong suy luận cho đến khi quản trị viên phê duyệt."
+        )
         fact_form_col, fact_count_col = st.columns([3.5, 1], gap="large", vertical_alignment="center")
         with fact_form_col:
             with st.form("reusable_fact_form", border=True):
@@ -440,32 +444,38 @@ elif area == "Smart Ticket Triage":
                     help="Nhập predicate có sẵn trong vocabulary, chỉ dùng constants, không dùng biến.",
                 )
                 add_fact_submitted = st.form_submit_button("Lưu fact", type="primary")
-        with fact_count_col:
-            st.markdown(
-                "<div class='fact-count-card'>"
-                "<div class='fact-count-card-label'>Đã lưu</div>"
-                f"<div class='fact-count-card-value'>{len(APP_STATE.list_facts())}</div>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
         if add_fact_submitted:
             try:
                 fact = parser.parse_fact(fact_expression.strip())
                 if not fact.is_ground:
                     raise ValueError("Fact phải ground, không được chứa biến.")
                 canonical_fact = format_predicate(fact)
-                was_added = APP_STATE.add_fact(canonical_fact)
-                playground_service = st.session_state.get("playground_query_service")
-                if was_added and playground_service is not None:
-                    playground_service.add_fact(fact)
+                was_added = APP_STATE.submit_fact(canonical_fact)
                 if was_added:
-                    st.success(f"Đã lưu fact: {canonical_fact}")
+                    st.success(f"Đã gửi fact để chờ duyệt: {canonical_fact}. Fact chưa được dùng trong suy luận.")
                 else:
-                    st.info(f"Fact đã được lưu trước đó: {canonical_fact}")
+                    st.info(f"Fact này đã tồn tại (đang chờ duyệt hoặc đã được duyệt): {canonical_fact}")
             except Exception as exc:
                 st.error(str(exc))
+        with fact_count_col:
+            st.markdown(
+                "<div class='fact-count-card'>"
+                "<div class='fact-count-card-label'>Chờ duyệt</div>"
+                f"<div class='fact-count-card-value'>{len(APP_STATE.list_pending_facts())}</div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
         reusable_facts = APP_STATE.list_facts()
+        pending_facts = APP_STATE.list_pending_facts()
+        if pending_facts:
+            st.markdown("#### Facts đang chờ duyệt")
+            st.dataframe(
+                [{"Fact": item["fact"], "Gửi lúc": item["created_at"], "Trạng thái": "Chờ duyệt"}
+                 for item in pending_facts],
+                use_container_width=True, hide_index=True,
+            )
         if reusable_facts:
+            st.markdown("#### Facts đã được duyệt và đang dùng")
             st.dataframe(
                 [{"Fact": fact} for fact in reusable_facts],
                 use_container_width=True, hide_index=True,

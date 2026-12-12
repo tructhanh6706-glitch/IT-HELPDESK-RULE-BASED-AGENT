@@ -37,7 +37,8 @@ class AppStateStore:
                 """
                 CREATE TABLE IF NOT EXISTS reusable_facts (
                     fact TEXT PRIMARY KEY,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'APPROVED'
                 );
                 CREATE TABLE IF NOT EXISTS ticket_history (
                     run_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -53,11 +54,29 @@ class AppStateStore:
                 """
             )
 
+            # Existing GUI facts were already active in the KB. Preserve them as approved.
+            fact_columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(reusable_facts)")
+            }
+            if "status" not in fact_columns:
+                connection.execute(
+                    "ALTER TABLE reusable_facts ADD COLUMN status TEXT NOT NULL DEFAULT 'APPROVED'"
+                )
+
     def add_fact(self, expression: str) -> bool:
-        """Store a validated, canonical fact; return False if it already exists."""
+        """Store an approved fact; intended for trusted setup and migration code."""
         with self._connection() as connection:
             cursor = connection.execute(
-                "INSERT OR IGNORE INTO reusable_facts(fact, created_at) VALUES (?, ?)",
+                "INSERT OR IGNORE INTO reusable_facts(fact, created_at, status) VALUES (?, ?, 'APPROVED')",
+                (expression, _utc_now()),
+            )
+            return cursor.rowcount == 1
+
+    def submit_fact(self, expression: str) -> bool:
+        """Save a validated fact as pending review; pending facts are not used by inference."""
+        with self._connection() as connection:
+            cursor = connection.execute(
+                "INSERT OR IGNORE INTO reusable_facts(fact, created_at, status) VALUES (?, ?, 'PENDING')",
                 (expression, _utc_now()),
             )
             return cursor.rowcount == 1
@@ -65,9 +84,16 @@ class AppStateStore:
     def list_facts(self) -> list[str]:
         with self._connection() as connection:
             rows = connection.execute(
-                "SELECT fact FROM reusable_facts ORDER BY created_at, fact"
+                "SELECT fact FROM reusable_facts WHERE status = 'APPROVED' ORDER BY created_at, fact"
             ).fetchall()
         return [row["fact"] for row in rows]
+
+    def list_pending_facts(self) -> list[dict[str, str]]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                "SELECT fact, created_at FROM reusable_facts WHERE status = 'PENDING' ORDER BY created_at, fact"
+            ).fetchall()
+        return [dict(row) for row in rows]
 
     def save_ticket_run(self, result: dict[str, Any]) -> int:
         """Save the complete triage result and return its persistent history ID."""
