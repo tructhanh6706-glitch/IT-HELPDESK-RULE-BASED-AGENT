@@ -56,6 +56,18 @@ div[data-testid="stSegmentedControl"] [role="radio"]:hover {background:#f8fbff!i
 div[data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
 div[data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {background:#2457d6!important;border-color:#2457d6!important;
   color:#fff!important;box-shadow:0 2px 7px rgba(42,65,85,.12)!important;}
+div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radiogroup"] {
+  gap:.4rem!important;padding:.35rem!important;background:#e8eff8!important;
+  border:1px solid #d2deec!important;border-radius:12px!important;}
+div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"] {
+  border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;
+  color:#47617e!important;min-height:44px!important;}
+div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"]:hover {
+  background:#dce7f5!important;color:#244f86!important;}
+div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
+div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {
+  background:#2457d6!important;border-color:#2457d6!important;color:#fff!important;
+  box-shadow:0 2px 7px rgba(42,65,85,.14)!important;}
 section[data-testid="stSidebar"] {border-right:1px solid #e1e8f2;background:#fff;}
 section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:1.1rem;}
 .sidebar-brand {display:flex;align-items:center;gap:.75rem;padding:.25rem .4rem 1.15rem;margin-bottom:.55rem;border-bottom:1px solid #edf1f7;}
@@ -554,17 +566,24 @@ elif area == "Smart Ticket Triage":
             managed_facts = APP_STATE.list_managed_facts()
             if managed_facts:
                 st.markdown("#### Facts đã duyệt và đang dùng")
-                for index, item in enumerate(managed_facts):
-                    fact_col, source_col, remove_col = st.columns(
-                        [5, 2.1, 1], vertical_alignment="center"
-                    )
-                    fact_col.markdown(f"`{item['fact']}`")
-                    source_col.caption("Nguồn: " + (", ".join(item["source_ticket_ids"]) or "Nhập thủ công"))
-                    if remove_col.button("Xóa", key=f"remove_approved_fact_{index}", width="stretch"):
-                        if APP_STATE.remove_managed_fact(item["fact"]):
-                            st.session_state.fact_review_notice = f"Đã xóa fact {item['fact']} khỏi KB dùng chung."
-                            st.rerun()
+                with st.container(border=True):
+                    fact_header, source_header, action_header = st.columns([5, 2.1, 1])
+                    fact_header.markdown("**Fact**")
+                    source_header.markdown("**Nguồn**")
+                    action_header.markdown("**Thao tác**")
                     st.divider()
+                    for index, item in enumerate(managed_facts):
+                        fact_col, source_col, remove_col = st.columns(
+                            [5, 2.1, 1], vertical_alignment="center"
+                        )
+                        fact_col.markdown(f"`{item['fact']}`")
+                        source_col.caption(", ".join(item["source_ticket_ids"]) or "Nhập thủ công")
+                        if remove_col.button("Xóa", key=f"remove_approved_fact_{index}", width="stretch"):
+                            if APP_STATE.remove_managed_fact(item["fact"]):
+                                st.session_state.fact_review_notice = f"Đã xóa fact {item['fact']} khỏi KB dùng chung."
+                                st.rerun()
+                        if index < len(managed_facts) - 1:
+                            st.divider()
 
             rejected_facts = APP_STATE.list_rejected_facts()
             if rejected_facts:
