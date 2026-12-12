@@ -38,13 +38,15 @@ class AppStateStore:
                 CREATE TABLE IF NOT EXISTS reusable_facts (
                     fact TEXT PRIMARY KEY,
                     created_at TEXT NOT NULL,
-                    status TEXT NOT NULL DEFAULT 'APPROVED'
+                    status TEXT NOT NULL DEFAULT 'APPROVED',
+                    source_ticket_ids_json TEXT NOT NULL DEFAULT '[]'
                 );
                 CREATE TABLE IF NOT EXISTS ticket_history (
                     run_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     ticket_id TEXT NOT NULL,
                     device_id TEXT NOT NULL,
                     strategy TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'COMPLETED',
                     observations_json TEXT NOT NULL,
                     result_json TEXT NOT NULL,
                     created_at TEXT NOT NULL
@@ -62,24 +64,70 @@ class AppStateStore:
                 connection.execute(
                     "ALTER TABLE reusable_facts ADD COLUMN status TEXT NOT NULL DEFAULT 'APPROVED'"
                 )
+            if "source_ticket_ids_json" not in fact_columns:
+                connection.execute(
+                    "ALTER TABLE reusable_facts ADD COLUMN source_ticket_ids_json TEXT NOT NULL DEFAULT '[]'"
+                )
+
+            ticket_columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(ticket_history)")
+            }
+            if "status" not in ticket_columns:
+                connection.execute(
+                    "ALTER TABLE ticket_history ADD COLUMN status TEXT NOT NULL DEFAULT 'COMPLETED'"
+                )
+                for row in connection.execute(
+                    "SELECT run_id, result_json FROM ticket_history"
+                ).fetchall():
+                    try:
+                        result_status = json.loads(row["result_json"]).get("status", "COMPLETED")
+                    except (TypeError, json.JSONDecodeError):
+                        result_status = "COMPLETED"
+                    connection.execute(
+                        "UPDATE ticket_history SET status = ? WHERE run_id = ?",
+                        (result_status, row["run_id"]),
+                    )
 
     def add_fact(self, expression: str) -> bool:
-        """Store an approved fact; intended for trusted setup and migration code."""
+        """Store or approve a fact; intended only for trusted administrative code."""
         with self._connection() as connection:
             cursor = connection.execute(
-                "INSERT OR IGNORE INTO reusable_facts(fact, created_at, status) VALUES (?, ?, 'APPROVED')",
+                """INSERT INTO reusable_facts(fact, created_at, status)
+                   VALUES (?, ?, 'APPROVED')
+                   ON CONFLICT(fact) DO UPDATE SET status = 'APPROVED'""",
                 (expression, _utc_now()),
             )
             return cursor.rowcount == 1
 
-    def submit_fact(self, expression: str) -> bool:
+    @staticmethod
+    def _submit_fact(connection: sqlite3.Connection, expression: str, ticket_id: str | None = None) -> bool:
+        row = connection.execute(
+            "SELECT status, source_ticket_ids_json FROM reusable_facts WHERE fact = ?",
+            (expression,),
+        ).fetchone()
+        if row is None:
+            sources = [ticket_id] if ticket_id else []
+            connection.execute(
+                """INSERT INTO reusable_facts
+                   (fact, created_at, status, source_ticket_ids_json)
+                   VALUES (?, ?, 'PENDING', ?)""",
+                (expression, _utc_now(), json.dumps(sources)),
+            )
+            return True
+        if row["status"] == "PENDING" and ticket_id:
+            sources = json.loads(row["source_ticket_ids_json"] or "[]")
+            if ticket_id not in sources:
+                sources.append(ticket_id)
+                connection.execute(
+                    "UPDATE reusable_facts SET source_ticket_ids_json = ? WHERE fact = ?",
+                    (json.dumps(sources), expression),
+                )
+        return False
+
+    def submit_fact(self, expression: str, source_ticket_id: str | None = None) -> bool:
         """Save a validated fact as pending review; pending facts are not used by inference."""
         with self._connection() as connection:
-            cursor = connection.execute(
-                "INSERT OR IGNORE INTO reusable_facts(fact, created_at, status) VALUES (?, ?, 'PENDING')",
-                (expression, _utc_now()),
-            )
-            return cursor.rowcount == 1
+            return self._submit_fact(connection, expression, source_ticket_id)
 
     def list_facts(self) -> list[str]:
         with self._connection() as connection:
@@ -91,9 +139,62 @@ class AppStateStore:
     def list_pending_facts(self) -> list[dict[str, str]]:
         with self._connection() as connection:
             rows = connection.execute(
-                "SELECT fact, created_at FROM reusable_facts WHERE status = 'PENDING' ORDER BY created_at, fact"
+                """SELECT fact, created_at, source_ticket_ids_json FROM reusable_facts
+                   WHERE status = 'PENDING' ORDER BY created_at, fact"""
             ).fetchall()
-        return [dict(row) for row in rows]
+        return [
+            {"fact": row["fact"], "created_at": row["created_at"],
+             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]")}
+            for row in rows
+        ]
+
+    def list_managed_facts(self) -> list[dict[str, Any]]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT fact, created_at, source_ticket_ids_json FROM reusable_facts
+                   WHERE status = 'APPROVED' ORDER BY created_at, fact"""
+            ).fetchall()
+        return [
+            {"fact": row["fact"], "created_at": row["created_at"],
+             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]")}
+            for row in rows
+        ]
+
+    def list_rejected_facts(self) -> list[dict[str, Any]]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT fact, created_at, source_ticket_ids_json FROM reusable_facts
+                   WHERE status = 'REJECTED' ORDER BY created_at, fact"""
+            ).fetchall()
+        return [
+            {"fact": row["fact"], "created_at": row["created_at"],
+             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]")}
+            for row in rows
+        ]
+
+    def approve_fact(self, expression: str) -> bool:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                "UPDATE reusable_facts SET status = 'APPROVED' WHERE fact = ? AND status = 'PENDING'",
+                (expression,),
+            )
+            return cursor.rowcount == 1
+
+    def reject_fact(self, expression: str) -> bool:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                "UPDATE reusable_facts SET status = 'REJECTED' WHERE fact = ? AND status = 'PENDING'",
+                (expression,),
+            )
+            return cursor.rowcount == 1
+
+    def remove_managed_fact(self, expression: str) -> bool:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                "DELETE FROM reusable_facts WHERE fact = ? AND status = 'APPROVED'",
+                (expression,),
+            )
+            return cursor.rowcount == 1
 
     def fact_status_counts(self) -> dict[str, int]:
         """Return total fact submissions and counts by review status."""
@@ -112,24 +213,76 @@ class AppStateStore:
         with self._connection() as connection:
             cursor = connection.execute(
                 """INSERT INTO ticket_history
-                   (ticket_id, device_id, strategy, observations_json, result_json, created_at)
-                   VALUES (?, ?, ?, ?, ?, ?)""",
+                   (ticket_id, device_id, strategy, status, observations_json, result_json, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
                 (
                     result["ticket_id"],
                     result["device_id"],
                     result["strategy"],
+                    result.get("status", "COMPLETED"),
                     json.dumps(result.get("observations", []), ensure_ascii=False),
                     json.dumps(result, ensure_ascii=False),
                     _utc_now(),
                 ),
             )
+            for expression in result.get("observations", []):
+                self._submit_fact(connection, expression, result["ticket_id"])
             return int(cursor.lastrowid)
+
+    @staticmethod
+    def _next_ticket_number(connection: sqlite3.Connection) -> int:
+        rows = connection.execute("SELECT ticket_id FROM ticket_history").fetchall()
+        numbers = [
+            int(row["ticket_id"][1:]) for row in rows
+            if row["ticket_id"].startswith("T") and row["ticket_id"][1:].isdecimal()
+        ]
+        return max(numbers, default=0) + 1
+
+    def next_ticket_id(self) -> str:
+        with self._connection() as connection:
+            return f"T{self._next_ticket_number(connection)}"
+
+    def reserve_ticket_id(self, device_id: str, strategy: str) -> tuple[str, int]:
+        timestamp = _utc_now()
+        with self._connection() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            ticket_id = f"T{self._next_ticket_number(connection)}"
+            cursor = connection.execute(
+                """INSERT INTO ticket_history
+                   (ticket_id, device_id, strategy, status, observations_json, result_json, created_at)
+                   VALUES (?, ?, ?, 'PROCESSING', '[]', '{}', ?)""",
+                (ticket_id, device_id, strategy, timestamp),
+            )
+            return ticket_id, int(cursor.lastrowid)
+
+    def complete_ticket(self, run_id: int, result: dict[str, Any], observations: list[str]) -> None:
+        with self._connection() as connection:
+            cursor = connection.execute(
+                """UPDATE ticket_history SET device_id = ?, strategy = ?, status = ?,
+                   observations_json = ?, result_json = ?, created_at = ?
+                   WHERE run_id = ? AND ticket_id = ? AND status = 'PROCESSING'""",
+                (result["device_id"], result.get("strategy", "backward"), result.get("status", "COMPLETED"),
+                 json.dumps(observations, ensure_ascii=False), json.dumps(result, ensure_ascii=False),
+                 _utc_now(), run_id, result["ticket_id"]),
+            )
+            if cursor.rowcount != 1:
+                raise ValueError(f"Ticket history record {run_id} was not reserved.")
+            for expression in observations:
+                self._submit_fact(connection, expression, result["ticket_id"])
+
+    def fail_ticket(self, run_id: int, message: str) -> None:
+        with self._connection() as connection:
+            connection.execute(
+                """UPDATE ticket_history SET status = 'FAILED', result_json = ?, created_at = ?
+                   WHERE run_id = ? AND status = 'PROCESSING'""",
+                (json.dumps({"error": message}, ensure_ascii=False), _utc_now(), run_id),
+            )
 
     def list_ticket_runs(self, limit: int | None = None) -> list[dict[str, Any]]:
         if limit is not None and limit < 1:
             raise ValueError("limit must be a positive integer.")
         with self._connection() as connection:
-            query = "SELECT run_id, ticket_id, device_id, strategy, created_at FROM ticket_history ORDER BY run_id DESC"
+            query = "SELECT run_id, ticket_id, device_id, strategy, status, created_at FROM ticket_history ORDER BY run_id DESC"
             rows = connection.execute(query).fetchall() if limit is None else connection.execute(
                 query + " LIMIT ?", (limit,)
             ).fetchall()
@@ -147,6 +300,7 @@ class AppStateStore:
             "ticket_id": row["ticket_id"],
             "device_id": row["device_id"],
             "strategy": row["strategy"],
+            "status": row["status"],
             "observations": json.loads(row["observations_json"]),
             "created_at": row["created_at"],
             "result": json.loads(row["result_json"]),
@@ -154,5 +308,7 @@ class AppStateStore:
 
     def ticket_run_count(self) -> int:
         with self._connection() as connection:
-            row = connection.execute("SELECT COUNT(*) AS count FROM ticket_history").fetchone()
+            row = connection.execute(
+                "SELECT COUNT(*) AS count FROM ticket_history WHERE status NOT IN ('PROCESSING', 'FAILED')"
+            ).fetchone()
         return int(row["count"])
