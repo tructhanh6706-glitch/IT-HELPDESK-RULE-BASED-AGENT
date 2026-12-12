@@ -50,4 +50,4 @@ Chạy validation cuối:
 python scripts/run_validation.py
 ```
 
-Nêu kết quả validation mới nhất: 117 tests và 19 subtests PASS; 12/12 ticket scenarios, 3/3 FC/BC parity checks, 16/16 JSON Schema records, compileall, CLI và demo đều PASS. GUI lưu lịch sử ticket và submissions của facts trong SQLite tại `data/app_state/helpdesk.sqlite3`; facts mới ở trạng thái chờ duyệt và chưa được dùng trong suy luận. Các giới hạn chính: chưa có giao diện admin duyệt facts, positive Horn clauses, không CWA, không function symbols, chưa kết nối telemetry và không thực thi khuyến nghị.
+Nêu kết quả validation mới nhất: 117 tests và 19 subtests PASS; 12/12 ticket scenarios, 3/3 FC/BC parity checks, 16/16 JSON Schema records, compileall, CLI và demo đều PASS. GUI lưu lịch sử, mã ticket và fact-review queue trong SQLite tại `data/app_state/helpdesk.sqlite3`; observation mới chờ duyệt, chỉ facts được duyệt mới tham gia suy luận. Các giới hạn chính: màn hình duyệt chưa có xác thực/phân quyền admin, positive Horn clauses, không CWA, không function symbols, chưa kết nối telemetry và không thực thi khuyến nghị.

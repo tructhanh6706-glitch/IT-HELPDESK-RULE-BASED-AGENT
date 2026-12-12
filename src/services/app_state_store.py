@@ -81,7 +81,7 @@ class AppStateStore:
                 ).fetchall():
                     try:
                         result_status = json.loads(row["result_json"]).get("status", "COMPLETED")
-                    except (TypeError, json.JSONDecodeError):
+                    except (TypeError, AttributeError, json.JSONDecodeError):
                         result_status = "COMPLETED"
                     connection.execute(
                         "UPDATE ticket_history SET status = ? WHERE run_id = ?",
@@ -89,12 +89,10 @@ class AppStateStore:
                     )
 
     def add_fact(self, expression: str) -> bool:
-        """Store or approve a fact; intended only for trusted administrative code."""
+        """Store a new already-approved fact; intended only for trusted setup code."""
         with self._connection() as connection:
             cursor = connection.execute(
-                """INSERT INTO reusable_facts(fact, created_at, status)
-                   VALUES (?, ?, 'APPROVED')
-                   ON CONFLICT(fact) DO UPDATE SET status = 'APPROVED'""",
+                "INSERT OR IGNORE INTO reusable_facts(fact, created_at, status) VALUES (?, ?, 'APPROVED')",
                 (expression, _utc_now()),
             )
             return cursor.rowcount == 1

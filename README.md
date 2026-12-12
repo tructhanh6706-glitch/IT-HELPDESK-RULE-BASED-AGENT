@@ -116,7 +116,7 @@ The system provides reasoning traces to explain why a conclusion was generated.
 
 ### 3.8. Explainable Smart Ticket Triage
 
-- Accept a ticket ID, device ID, and observed symptom facts.
+- Automatically assign a ticket ID; accept a device ID and observed symptom facts.
 - Infer the responsible support team, diagnostic hypotheses, and recommended actions from the Knowledge Base.
 - Include proof trees, supporting facts, and rule IDs for each result; recommendations are hypotheses, not confirmed root causes.
 
@@ -315,9 +315,9 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 
 ### 6.4. Partial: Knowledge Base Management
 
-- Submit reusable ground facts through the GUI; syntax, vocabulary, and groundness are validated, then submissions are stored locally as pending review.
-- Only approved facts are applied to subsequent triage and playground Knowledge Bases. Pending submissions do not affect inference.
-- Admin approval, rule authoring, editing, deletion, and full Knowledge Base administration remain future work.
+- Submit reusable ground facts through the GUI; syntax, vocabulary, and groundness are validated, then submissions are stored locally as pending review. Ticket observations are also collected as review candidates.
+- The GUI can approve or reject submitted facts and remove approved facts. Only approved facts are applied to subsequent triage and playground Knowledge Bases.
+- User authentication and role-based access control, rule authoring, and full Knowledge Base administration remain future work.
 
 ### 6.5. Implemented in CLI and GUI: Smart Ticket Triage
 
