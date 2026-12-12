@@ -1,6 +1,6 @@
 {
   "suite": "forward_backward_inference_benchmark",
-  "generated_at_utc": "2026-12-11T15:01:30.543407+00:00",
+  "generated_at_utc": "2026-12-12T09:48:59.022902+00:00",
   "environment": {
     "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -75,15 +75,18 @@
         ]
       ],
       "repetitions": 20,
-      "latency_ms_median": 22.7953,
-      "latency_ms_mean": 23.782,
-      "latency_ms_p95": 28.7782,
-      "peak_tracemalloc_bytes_max": 102290,
-      "peak_tracemalloc_bytes_median": 101339,
+      "latency_ms_median": 65.0489,
+      "latency_ms_mean": 67.6621,
+      "latency_ms_p95": 119.2592,
+      "peak_tracemalloc_bytes_max": 107279,
+      "peak_tracemalloc_bytes_median": 106328,
       "metrics_median": {
         "attempted_unifications": 1222.0,
+        "cache_hit": 0.0,
         "derived_facts": 42.0,
+        "incremental": 0.0,
         "iterations": 4.0,
+        "reused_facts": 0.0,
         "rule_activations": 134.0,
         "steps": 1302.0
       }
@@ -109,11 +112,11 @@
         ]
       ],
       "repetitions": 20,
-      "latency_ms_median": 4.4094,
-      "latency_ms_mean": 4.5506,
-      "latency_ms_p95": 5.3623,
-      "peak_tracemalloc_bytes_max": 61125,
-      "peak_tracemalloc_bytes_median": 61002,
+      "latency_ms_median": 4.9329,
+      "latency_ms_mean": 5.7621,
+      "latency_ms_p95": 8.6399,
+      "peak_tracemalloc_bytes_max": 61365,
+      "peak_tracemalloc_bytes_median": 61242,
       "metrics_median": {
         "attempted_unifications": 64.0,
         "derived_facts": 0.0,
@@ -132,15 +135,18 @@
         []
       ],
       "repetitions": 20,
-      "latency_ms_median": 25.8679,
-      "latency_ms_mean": 27.5197,
-      "latency_ms_p95": 37.0054,
-      "peak_tracemalloc_bytes_max": 101106,
-      "peak_tracemalloc_bytes_median": 101067,
+      "latency_ms_median": 38.04,
+      "latency_ms_mean": 42.7467,
+      "latency_ms_p95": 62.5756,
+      "peak_tracemalloc_bytes_max": 106135,
+      "peak_tracemalloc_bytes_median": 106112,
       "metrics_median": {
         "attempted_unifications": 1222.0,
+        "cache_hit": 0.0,
         "derived_facts": 42.0,
+        "incremental": 0.0,
         "iterations": 4.0,
+        "reused_facts": 0.0,
         "rule_activations": 134.0,
         "steps": 1302.0
       }
@@ -155,11 +161,11 @@
         []
       ],
       "repetitions": 20,
-      "latency_ms_median": 1.3201,
-      "latency_ms_mean": 1.4309,
-      "latency_ms_p95": 2.1483,
-      "peak_tracemalloc_bytes_max": 21865,
-      "peak_tracemalloc_bytes_median": 21865,
+      "latency_ms_median": 1.9765,
+      "latency_ms_mean": 2.1167,
+      "latency_ms_p95": 3.0153,
+      "peak_tracemalloc_bytes_max": 22105,
+      "peak_tracemalloc_bytes_median": 22105,
       "metrics_median": {
         "attempted_unifications": 24.0,
         "derived_facts": 0.0,
@@ -178,15 +184,18 @@
         []
       ],
       "repetitions": 20,
-      "latency_ms_median": 59.5909,
-      "latency_ms_mean": 55.3638,
-      "latency_ms_p95": 77.2218,
-      "peak_tracemalloc_bytes_max": 101067,
-      "peak_tracemalloc_bytes_median": 101067,
+      "latency_ms_median": 34.3845,
+      "latency_ms_mean": 40.7897,
+      "latency_ms_p95": 58.0004,
+      "peak_tracemalloc_bytes_max": 106112,
+      "peak_tracemalloc_bytes_median": 106112,
       "metrics_median": {
         "attempted_unifications": 1222.0,
+        "cache_hit": 0.0,
         "derived_facts": 42.0,
+        "incremental": 0.0,
         "iterations": 4.0,
+        "reused_facts": 0.0,
         "rule_activations": 134.0,
         "steps": 1302.0
       }
@@ -201,11 +210,11 @@
         []
       ],
       "repetitions": 20,
-      "latency_ms_median": 22.2452,
-      "latency_ms_mean": 23.0918,
-      "latency_ms_p95": 31.1001,
-      "peak_tracemalloc_bytes_max": 124242,
-      "peak_tracemalloc_bytes_median": 124242,
+      "latency_ms_median": 12.1301,
+      "latency_ms_mean": 12.2629,
+      "latency_ms_p95": 14.5622,
+      "peak_tracemalloc_bytes_max": 124482,
+      "peak_tracemalloc_bytes_median": 124482,
       "metrics_median": {
         "attempted_unifications": 273.0,
         "derived_facts": 0.0,

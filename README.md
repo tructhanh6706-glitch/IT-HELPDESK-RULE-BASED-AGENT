@@ -279,19 +279,20 @@ The system identifies a potential gateway issue, recommends restarting the route
 
 **Note:** Diagnostic conclusions represent hypotheses based on the available Knowledge Base, not guaranteed real-world root causes.
 
-## 6. Advanced Features and Planned Enhancements
+## 6. Implemented Features and Future Enhancements
 
-The following features improve usability and transparency. The CLI replay, FC/BC benchmark, and rule-based triage are implemented. A browser dashboard and a full Knowledge Base management interface remain future work.
+The project includes a Streamlit interface, CLI replay, FC/BC benchmark, and proof-backed ticket triage. Knowledge Base rule editing and interactive benchmark charts remain future enhancements.
 
-### 6.1. Planned: Interactive IT Helpdesk Dashboard
+### 6.1. Implemented: Streamlit Helpdesk Interface
 
-- Enter device identifiers, symptoms, and ticket information.
-- Select Forward Chaining or Backward Chaining.
-- Display potential diagnoses and troubleshooting recommendations.
-- Show inference execution states.
-- Provide an interactive interface for IT troubleshooting.
+- Dashboard with Knowledge Base counts and system status.
+- Smart Ticket Triage with ticket/device IDs, observations, and FC/BC selection.
+- Persistent local ticket history with saved results, proof evidence, and rerun support.
+- A Facts workspace to add validated ground facts and reuse them in later analyses.
+- Inference Playground and trace-backed Inference Replay.
+- SQLite app state at `data/app_state/helpdesk.sqlite3`; the database is local runtime data and is excluded from Git.
 
-### 6.2. Implemented in CLI: Inference Replay
+### 6.2. Implemented in CLI and GUI: Inference Replay
 
 An interactive feature that allows users to inspect the reasoning process step by step.
 
@@ -310,18 +311,15 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 - Measure Rule Activations.
 - Compare Attempted Unifications.
 - Measure execution time and memory consumption.
-- Save parity and performance comparisons as JSON, CSV, and Markdown reports; interactive visualization remains planned with the dashboard.
+- Save parity and performance comparisons as JSON, CSV, and Markdown reports; interactive benchmark charts remain future work.
 
 ### 6.4. Partial: Knowledge Base Management
 
-- View existing Facts and Rules.
-- Add new Facts.
-- Validate Rules before saving.
-- Detect unsafe Rules.
-- Update inference results after Knowledge Base changes.
-- Track the provenance of derived conclusions.
+- Add reusable ground facts through the GUI; facts are validated against the vocabulary and stored locally.
+- Apply saved facts to subsequent triage and playground Knowledge Bases.
+- Rule authoring, editing, deletion, and full Knowledge Base administration remain future work.
 
-### 6.5. Implemented in CLI: Smart Ticket Triage
+### 6.5. Implemented in CLI and GUI: Smart Ticket Triage
 
 An extension that improves the practical applicability of the IT Helpdesk Agent.
 
@@ -414,6 +412,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   │   └── inference_flow.png
 │   └── references.md
 ├── data/
+│   ├── app_state/ (generated locally; SQLite ticket history and reusable facts)
 │   ├── knowledge_base/
 │   │   ├── predicates.json
 │   │   ├── facts.json
@@ -435,13 +434,13 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   ├── parser/ (lexer.py, parser.py, parser_validator.py, syntax_error.py)
 │   ├── inference/ (forward_chaining.py, backward_chaining.py, sld_resolution.py, standardize_apart.py, loop_detection.py, inference_engine.py, metrics.py)
 │   ├── explanation/ (proof_node.py, proof_tree.py, provenance.py, trace_formatter.py)
-│   ├── services/ (query_service.py, knowledge_base_service.py, validation_service.py, benchmark_service.py, ticket_triage_service.py)
+│   ├── services/ (query_service.py, knowledge_base_service.py, app_state_store.py, validation_service.py, benchmark_service.py, ticket_triage_service.py)
 │   ├── evaluation/ (metrics.py, result_comparator.py, performance_tracker.py)
 │   ├── utils/ (json_handler.py, logger.py, timer.py, config.py)
 │   └── interface/ (cli.py, display.py)
 ├── tests/
 │   ├── unit/
-│   ├── integration/
+│   ├── integration/ (including incremental-FC and app-state persistence regressions)
 │   ├── scenarios/
 │   └── conftest.py
 ├── benchmarks/
@@ -539,7 +538,9 @@ The GUI is organized into four areas: **Dashboard** (Knowledge Base totals and s
 **Smart Ticket Triage** (ticket observations and FC/BC strategy selection),
 **Inference Playground** (interactive Horn queries), and **Inference Replay & Explanation**
 (step controls backed by the real inference trace, proof tree, substitutions, facts, and rules).
-Replay becomes available after running a triage or playground query.
+Replay becomes available after running a triage or playground query. Ticket results and
+user-added ground facts are persisted locally in `data/app_state/helpdesk.sqlite3`.
+See [the Streamlit GUI guide](docs/streamlit_gui.md) for history, rerun, and fact-management instructions.
 
 Triage a ticket and include its observations as ground facts:
 

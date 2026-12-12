@@ -14,13 +14,19 @@ if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
 
 from core.vocabulary import Vocabulary
+from explanation.proof_tree import format_predicate
 from parser.parser import MiniHornParser
+from services.app_state_store import AppStateStore
 from services.knowledge_base_service import load_knowledge_base
 from services.query_service import QueryService
 from services.ticket_triage_service import TicketTriageService
 
+APP_STATE = AppStateStore(ROOT / "data" / "app_state" / "helpdesk.sqlite3")
 
-st.set_page_config(page_title="IT Helpdesk Rule Agent", page_icon="🛠️", layout="wide")
+st.set_page_config(
+    page_title="IT Helpdesk Rule Agent", page_icon="🛠️", layout="wide",
+    initial_sidebar_state="expanded",
+)
 st.markdown("""
 <style>
 :root { --ink:#193653; --muted:#5f7185; --blue:#2457d6; --line:#d8e2ec; }
@@ -43,21 +49,35 @@ div[data-testid="stMetric"] label {color:#58718a;font-weight:650;}
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {color:#193653;font-weight:760;font-size:1.9rem;}
 div[data-testid="stSegmentedControl"] {margin:.15rem 0 1.25rem;width:100%;max-width:none;}
 div[data-testid="stSegmentedControl"] > div {width:100%;max-width:none;}
-div[role="radiogroup"]:has([role="radio"]) {gap:.4rem!important;padding:.35rem!important;background:#fff!important;
+div[data-testid="stSegmentedControl"] [role="radiogroup"] {gap:.4rem!important;padding:.35rem!important;background:#fff!important;
   border:1px solid #cfdae8!important;border-radius:11px!important;width:100%!important;display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;}
-div[role="radiogroup"] [role="radio"] {border:1px solid transparent!important;border-radius:7px!important;padding:.58rem 1rem!important;
+  grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;}
+div[data-testid="stSegmentedControl"] [role="radio"] {border:1px solid transparent!important;border-radius:7px!important;padding:.58rem 1rem!important;
   background:transparent!important;color:#405b78!important;font-weight:680!important;min-height:42px;width:100%;justify-content:center;transition:all .16s ease;}
-div[role="radiogroup"] [role="radio"]:hover {background:#f8fbff!important;color:#244e7b!important;}
-div[role="radiogroup"] [role="radio"][aria-checked="true"],
-div[role="radiogroup"] [role="radio"][data-selected="true"] {background:#2457d6!important;border-color:#2457d6!important;
+div[data-testid="stSegmentedControl"] [role="radio"]:hover {background:#f8fbff!important;color:#244e7b!important;}
+div[data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
+div[data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {background:#2457d6!important;border-color:#2457d6!important;
   color:#fff!important;box-shadow:0 2px 7px rgba(42,65,85,.12)!important;}
-.strategy-card {height:100%;min-height:190px;padding:1.4rem 1.5rem;border:1px solid #d7e1ec;border-radius:16px;background:linear-gradient(145deg,#fff,#f9fbfe);
-  box-shadow:0 7px 20px rgba(35,68,106,.055);transition:transform .18s ease,box-shadow .18s ease;}
-.strategy-card:hover {transform:translateY(-3px);box-shadow:0 12px 25px rgba(35,68,106,.10);}
+section[data-testid="stSidebar"] {border-right:1px solid #e1e8f2;background:#fff;}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:1.1rem;}
+.sidebar-brand {display:flex;align-items:center;gap:.75rem;padding:.25rem .4rem 1.15rem;margin-bottom:.55rem;border-bottom:1px solid #edf1f7;}
+.sidebar-brand-mark {display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#2457d6;color:#fff;font-weight:800;font-size:.9rem;}
+.sidebar-brand-name {font-size:1rem;font-weight:760;color:#193653;line-height:1.25;}
+.sidebar-brand-sub {margin-top:.18rem;color:#72849a;font-size:.62rem;font-weight:750;letter-spacing:.1em;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button {justify-content:flex-start!important;text-align:left!important;padding:.58rem .8rem!important;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button > div {width:100%;justify-content:flex-start!important;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p {width:100%;text-align:left!important;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"] {background:transparent;border-color:transparent;color:#415a75;box-shadow:none;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover {background:#f3f7fd;border-color:#e8eef7;color:#244f86;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"] {background:#eaf1ff;border-color:#dce7ff;color:#2457d6;box-shadow:none;}
+.strategy-card {height:100%;min-height:190px;padding:1.3rem 1.4rem;border:1px solid #d7e1ec;border-radius:14px;background:#fff;
+  box-shadow:0 5px 16px rgba(35,68,106,.045);}
 .strategy-card.fc {border-top:3px solid #5d86b5;}
 .strategy-card.bc {border-top:3px solid #8aa6c8;}
 .strategy-card .eyebrow {font-size:.69rem;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#496b91;margin-bottom:.55rem;}
+.fact-count-card {display:flex;width:100%!important;max-width:none;box-sizing:border-box;height:186px;flex-direction:column;align-items:center;justify-content:center;padding:1rem .75rem;border:1px solid #d8e2ec;border-radius:12px;background:#fff;text-align:center;}
+.fact-count-card-label {color:#5f7185;font-size:.88rem;font-weight:600;}
+.fact-count-card-value {margin-top:.35rem;color:#193653;font-size:1.8rem;font-weight:760;line-height:1.15;}
 .strategy-card h3 {font-size:1.16rem;margin:0 0 .55rem;color:#2a4055;}
 .strategy-card p {line-height:1.65;color:#53677b;margin:0;}
 .status-card {height:100%;min-height:112px;display:flex;align-items:center;gap:.8rem;padding:1rem 1.15rem;border:1px solid #d7e7dd;border-radius:15px;
@@ -69,18 +89,20 @@ div[role="radiogroup"] [role="radio"][data-selected="true"] {background:#2457d6!
 .status-card.error .status-label {color:#8f2924;}
 .status-detail {color:#64778a;font-size:.8rem;margin-top:.2rem;}
 div[data-testid="stRadio"] [role="radiogroup"] {gap:.4rem;}
-div[data-testid="stForm"] {background:rgba(255,255,255,.94);border:1px solid #dfe7f0;border-radius:18px;padding:1.35rem 1.4rem;box-shadow:0 8px 24px rgba(35,68,106,.045);}
+div[data-testid="stForm"] {background:rgba(255,255,255,.88);border:1px solid #e5eaf0;border-radius:20px;padding:1.25rem 1.3rem;}
+div[data-testid="stForm"]:has(input[placeholder="DNSLookupFailed(PC06)"]) {height:186px;box-sizing:border-box;}
 div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea,
 div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
 div[data-testid="stMultiSelect"] [data-baseweb="select"] > div {border-radius:10px!important;border-color:#cbd8e9!important;background:#fff!important;}
 div[data-testid="stCheckbox"] label p {color:#45566b;}
 div[data-testid="stButton"] button, div[data-testid="stDownloadButton"] button {border-radius:10px;border:1px solid #cedbe2;background:#fff;color:#354e64;font-weight:650;min-height:42px;transition:all .16s ease;}
 div[data-testid="stButton"] button:hover, div[data-testid="stDownloadButton"] button:hover {border-color:#8aa9ce;color:#244f7f;background:#f0f5fb;}
-div[data-testid="stButton"] button[kind="primaryFormSubmit"], div[data-testid="stButton"] button[kind="primary"] {background:linear-gradient(110deg,#2457d6,#3478dc);border-color:#2457d6;color:#fff;box-shadow:0 4px 10px rgba(36,87,214,.15);}
-div[data-testid="stButton"] button[kind="primaryFormSubmit"]:hover, div[data-testid="stButton"] button[kind="primary"]:hover {background:#1946bd;border-color:#1946bd;color:#fff;box-shadow:0 6px 14px rgba(36,87,214,.22);}
-div[data-testid="stExpander"] {border:1px solid #dfe6ec;border-radius:13px;background:rgba(255,255,255,.92);transition:border-color .16s ease,box-shadow .16s ease;}
-div[data-testid="stExpander"]:hover {border-color:#c8d6e7;box-shadow:0 4px 14px rgba(35,68,106,.045);}
-div[data-testid="stAlert"] {border-radius:12px;}
+div[data-testid="stDownloadButton"] button {background:#2457d6;border-color:#2457d6;color:#fff;}
+div[data-testid="stDownloadButton"] button:hover {background:#1946bd;border-color:#1946bd;color:#fff;}
+div[data-testid="stButton"] button[kind="primaryFormSubmit"], div[data-testid="stButton"] button[kind="primary"] {background:#2457d6;border-color:#2457d6;color:#fff;}
+div[data-testid="stButton"] button[kind="primaryFormSubmit"]:hover, div[data-testid="stButton"] button[kind="primary"]:hover {background:#1946bd;border-color:#1946bd;color:#fff;}
+div[data-testid="stExpander"] {border:1px solid #dfe6ec;border-radius:12px;background:rgba(255,255,255,.9);}
+div[data-testid="stAlert"] {border-radius:10px;}
 div[data-testid="stCaptionContainer"] p {color:#536b83!important;opacity:1;}
 hr {border-color:#e8edf1;}
 @media (max-width:700px) {
@@ -127,6 +149,82 @@ def proof_tree_view(node: dict[str, Any]) -> None:
             proof_tree_view(child)
 
 
+def load_kb_with_user_facts(parser: MiniHornParser):
+    """Load the source KB plus durable facts added from the GUI."""
+    kb = load_knowledge_base(ROOT)
+    for expression in APP_STATE.list_facts():
+        kb.add_fact(parser.parse_fact(expression))
+    return kb
+
+
+def make_ticket_triage_service(
+    parser: MiniHornParser, observation_definitions: list[dict]
+) -> TicketTriageService:
+    """Create an isolated ticket KB seeded with reusable GUI facts."""
+    kb = load_kb_with_user_facts(parser)
+    return TicketTriageService(kb, {item["name"] for item in observation_definitions})
+
+
+def render_triage_result(result: dict[str, Any], key_prefix: str) -> None:
+    labels = {
+        "TRIAGED": ("success", "Đã phân loại"),
+        "NEEDS_INFORMATION": ("warning", "Cần thêm thông tin"),
+        "UNCLASSIFIED": ("info", "Chưa khớp luật hiện có"),
+        "INCOMPLETE": ("error", "Suy luận chưa hoàn tất"),
+    }
+    kind, message = labels.get(result["status"], ("info", result["status"]))
+    getattr(st, kind)(
+        f"{message} · {result['ticket_id']} · {result['device_id']} · "
+        f"{result['strategy'].title()} Chaining"
+    )
+    metrics = st.columns(3)
+    metrics[0].metric("Đội hỗ trợ", len(result["assignments"]))
+    metrics[1].metric("Chẩn đoán", len(result["diagnoses"]))
+    metrics[2].metric("Đề xuất", len(result["recommendations"]))
+    st.write("**Observations:** " + (" · ".join(f"`{item}`" for item in result["observations"]) or "Chưa nhập"))
+    left, right = st.columns(2)
+    with left:
+        st.markdown("#### Nhóm phụ trách")
+        if not result["assignments"]:
+            st.caption("Chưa có rule phân loại.")
+        for item in result["assignments"]:
+            with st.expander(item["value"], expanded=True):
+                st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
+                st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+                proof_tree_view(item["proof_tree"])
+    with right:
+        st.markdown("#### Hành động đề xuất")
+        if not result["recommendations"]:
+            st.caption("Knowledge Base chưa chứng minh được hành động.")
+        for item in result["recommendations"]:
+            with st.expander(item["value"], expanded=True):
+                st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
+                st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+                proof_tree_view(item["proof_tree"])
+    st.markdown("#### Chẩn đoán và thông tin cần bổ sung")
+    if not result["diagnoses"]:
+        st.caption("Không suy ra được chẩn đoán cụ thể từ các facts đã nhập.")
+    for item in result["diagnoses"]:
+        heading = f"Giả thuyết: {item['predicate']}" if item["hypothesis"] else item["predicate"]
+        with st.expander(heading):
+            st.write("Rules: " + (", ".join(item["used_rules"]) or "Fact trực tiếp"))
+            st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+            proof_tree_view(item["proof_tree"])
+    with st.expander("Metrics và trạng thái từng truy vấn"):
+        st.json(result["execution"])
+        st.json(result.get("query_results", []))
+    _, download_col = st.columns([5, 1])
+    with download_col:
+        st.download_button(
+            "Tải xuống kết quả",
+            json.dumps(result, ensure_ascii=False, indent=2),
+            file_name=f"{result['ticket_id']}_triage.json",
+            mime="application/json",
+            width="stretch",
+            key=f"{key_prefix}_download",
+        )
+
+
 def event_summary(event: dict[str, Any]) -> str:
     fields = [f"**{event.get('event', 'EVENT')}**"]
     for key, label in (("goal", "Goal"), ("outcome", "Kết quả"), ("rule_id", "Rule"),
@@ -142,8 +240,6 @@ def event_summary(event: dict[str, Any]) -> str:
     return "  ·  ".join(fields)
 
 
-if "triage_count" not in st.session_state:
-    st.session_state.triage_count = 0
 if "triage_result" not in st.session_state:
     st.session_state.triage_result = None
 if "playground_result" not in st.session_state:
@@ -160,39 +256,57 @@ except Exception as exc:  # surface a useful system state in Dashboard
     predicate_data, fact_data, rule_data = {}, {}, {}
     kb_load_error = str(exc)
 
-st.markdown("""
-<div class="hero"><h1>IT Helpdesk Rule-Based Agent</h1>
-<p>Chẩn đoán ticket có căn cứ, truy vấn logic Horn và phát lại quá trình suy luận.</p></div>
-""", unsafe_allow_html=True)
-
-area = st.segmented_control(
-    "Khu vực chức năng",
-    ["Dashboard", "Smart Ticket Triage", "Inference Playground", "Inference Replay & Explanation"],
-    default="Dashboard",
-    label_visibility="collapsed",
-    width="stretch",
-    key="main_area",
-) or "Dashboard"
+main_areas = [
+    ("Dashboard", ":material/dashboard:"),
+    ("Smart Ticket Triage", ":material/support_agent:"),
+    ("Inference Playground", ":material/account_tree:"),
+    ("Inference Replay & Explanation", ":material/history:"),
+]
+if st.session_state.get("main_area") not in {label for label, _ in main_areas}:
+    st.session_state.main_area = "Dashboard"
+with st.sidebar:
+    st.markdown(
+        "<div class='sidebar-brand'><div class='sidebar-brand-mark'>IT</div>"
+        "<div><div class='sidebar-brand-name'>Helpdesk Agent</div>"
+        "<div class='sidebar-brand-sub'>RULE-BASED SUPPORT</div></div></div>",
+        unsafe_allow_html=True,
+    )
+    st.caption("WORKSPACE")
+    for label, icon in main_areas:
+        if st.button(
+            label,
+            key=f"main_nav_{label.lower().replace(' ', '_').replace('&', 'and')}",
+            icon=icon,
+            type="primary" if st.session_state.main_area == label else "secondary",
+            width="stretch",
+        ):
+            st.session_state.main_area = label
+            st.rerun()
+area = st.session_state.main_area
+area_descriptions = {
+    "Dashboard": "Tình trạng Knowledge Base và hoạt động suy luận trong phiên hiện tại.",
+    "Smart Ticket Triage": "Phân tích ticket, xem lịch sử và quản lý facts dùng lại.",
+    "Inference Playground": "Chạy trực tiếp truy vấn Horn bằng Forward Chaining hoặc Backward Chaining.",
+    "Inference Replay & Explanation": "Theo dõi từng bước suy luận, facts và rules làm căn cứ cho kết quả.",
+}
+st.markdown(
+    f'<div class="hero"><h1>{area}</h1><p>{area_descriptions[area]}</p></div>',
+    unsafe_allow_html=True,
+)
 
 
 if area == "Dashboard":
     st.subheader("Tổng quan hệ thống")
     st.caption("Tình trạng Knowledge Base và hoạt động suy luận trong phiên hiện tại.")
-    status_text = "Sẵn sàng · Knowledge Base đã tải" if not kb_load_error else f"Lỗi tải Knowledge Base: {kb_load_error}"
-    cols = st.columns([1, 1, 1, 1, 1.3], gap="medium")
+    status_text = f"Lỗi tải Knowledge Base: {kb_load_error}" if kb_load_error else None
+    cols = st.columns(5)
     cols[0].metric("Predicates", len(predicate_data.get("predicates", [])))
-    cols[1].metric("Facts", len(fact_data.get("facts", [])))
+    current_facts = set(fact_data.get("facts", [])) | set(APP_STATE.list_facts())
+    cols[1].metric("Facts", len(current_facts))
     cols[2].metric("Rules", len(rule_data.get("rules", [])))
-    cols[3].metric("Ticket đã xử lý", st.session_state.triage_count)
-    status_class = "error" if kb_load_error else "ready"
-    status_label = "Cần kiểm tra" if kb_load_error else "Đang hoạt động"
-    status_detail = "Knowledge Base chưa tải" if kb_load_error else "Knowledge Base sẵn sàng"
-    cols[4].markdown(
-        f'<div class="status-card {status_class}"><span class="status-dot"></span>'
-        f'<div><div class="status-label">{status_label}</div><div class="status-detail">{status_detail}</div></div></div>',
-        unsafe_allow_html=True,
-    )
-    if kb_load_error:
+    cols[3].metric("Ticket đã xử lý", APP_STATE.ticket_run_count())
+    cols[4].metric("Trạng thái hệ thống", "ONLINE" if not kb_load_error else "ERROR")
+    if status_text:
         st.error(status_text)
     st.markdown("### Bộ máy suy luận")
     fc, bc = st.columns(2)
@@ -215,100 +329,167 @@ if area == "Dashboard":
 
 
 elif area == "Smart Ticket Triage":
-    st.subheader("Smart Ticket Triage")
-    st.caption("Nhập dữ liệu ticket, chọn observation đã xác nhận và chiến lược suy luận.")
     parser, observation_definitions, _ = make_parser()
     unary_observations = [p for p in observation_definitions if p.get("arity") == 1]
     multi_observations = [p for p in observation_definitions if p.get("arity", 0) > 1]
-    with st.form("ticket_triage_form", border=True):
-        a, b, c = st.columns([1, 1, 1])
-        ticket_id = a.text_input("Ticket ID", value="T100", placeholder="T100")
-        device_id = b.text_input("Device ID", value="PC01", placeholder="PC01")
-        strategy = c.selectbox("Chiến lược", ["backward", "forward"], format_func=lambda x: "Backward Chaining (SLD)" if x == "backward" else "Forward Chaining")
-        st.markdown("#### Triệu chứng / observations")
-        st.caption("Chỉ chọn dấu hiệu đã xác nhận. Không chọn một fact nghĩa là chưa biết, không phải phủ định.")
-        symptom_columns = st.columns(2)
-        selected_unary = []
-        for i, definition in enumerate(unary_observations):
-            name = definition["name"]
-            label = f"{name} — {definition.get('description', '')}"
-            if symptom_columns[i % 2].checkbox(label, key=f"triage_{name}"):
-                selected_unary.append(name)
-        multi_values = {}
-        if multi_observations:
-            with st.expander("Observation có nhiều tham số"):
-                for definition in multi_observations:
-                    name = definition["name"]
-                    arg_types = definition.get("argument_types", [])[1:]
-                    fields = st.columns(max(1, len(arg_types)))
-                    multi_values[name] = [fields[i].text_input(f"{name} · {arg_type}", key=f"triage_{name}_{i}").strip() for i, arg_type in enumerate(arg_types)]
-        submitted = st.form_submit_button("Phân tích ticket", type="primary", width="stretch")
-    if submitted:
-        st.session_state.triage_result = None
-        if not ticket_id.strip() or not device_id.strip():
-            st.error("Cần nhập Ticket ID và Device ID.")
+    triage_section = st.segmented_control(
+        "Nhóm chức năng ticket",
+        ["Phân tích ticket", "Lịch sử", "Facts dùng lại"],
+        default="Phân tích ticket", label_visibility="collapsed", width="stretch",
+        key="triage_section",
+    )
+    if triage_section == "Phân tích ticket":
+        st.caption("Nhập dữ liệu ticket, chọn observation đã xác nhận và chiến lược suy luận.")
+        with st.form("ticket_triage_form", border=True):
+            a, b, c = st.columns([1, 1, 1])
+            ticket_id = a.text_input("Ticket ID", value="T100", placeholder="T100")
+            device_id = b.text_input("Device ID", value="PC01", placeholder="PC01")
+            strategy = c.selectbox(
+                "Chiến lược", ["backward", "forward"],
+                format_func=lambda x: "Backward Chaining (SLD)" if x == "backward" else "Forward Chaining",
+            )
+            st.markdown("#### Triệu chứng")
+            st.caption("Chỉ chọn dấu hiệu đã xác nhận. Không chọn một fact nghĩa là chưa biết, không phải phủ định.")
+            symptom_columns = st.columns(2)
+            selected_unary = []
+            for i, definition in enumerate(unary_observations):
+                name = definition["name"]
+                label = f"{name} — {definition.get('description', '')}"
+                if symptom_columns[i % 2].checkbox(label, key=f"triage_{name}"):
+                    selected_unary.append(name)
+            multi_values = {}
+            if multi_observations:
+                with st.expander("Observation có nhiều tham số"):
+                    for definition in multi_observations:
+                        name = definition["name"]
+                        arg_types = definition.get("argument_types", [])[1:]
+                        fields = st.columns(max(1, len(arg_types)))
+                        multi_values[name] = [
+                            fields[i].text_input(f"{name} · {arg_type}", key=f"triage_{name}_{i}").strip()
+                            for i, arg_type in enumerate(arg_types)
+                        ]
+            submitted = st.form_submit_button("Phân tích ticket", type="primary", width="stretch")
+        if submitted:
+            st.session_state.triage_result = None
+            if not ticket_id.strip() or not device_id.strip():
+                st.error("Cần nhập Ticket ID và Device ID.")
+            else:
+                try:
+                    expressions = [f"{name}({device_id.strip()})" for name in selected_unary]
+                    for name, values in multi_values.items():
+                        if values and all(values):
+                            expressions.append(f"{name}({device_id.strip()}, {', '.join(values)})")
+                        elif any(values):
+                            raise ValueError(f"Vui lòng điền đủ giá trị cho observation {name}.")
+                    observations = [parser.parse_fact(expr) for expr in expressions]
+                    triage = make_ticket_triage_service(parser, observation_definitions)
+                    result = triage.triage(
+                        ticket_id.strip(), device_id.strip(), observations, strategy=strategy
+                    )
+                    APP_STATE.save_ticket_run(result)
+                    st.session_state.triage_result = result
+                    st.session_state.replay_step = 0
+                except Exception as exc:
+                    st.error(str(exc))
+        if st.session_state.triage_result:
+            render_triage_result(st.session_state.triage_result, "latest_triage")
+
+    elif triage_section == "Lịch sử":
+        history = APP_STATE.list_ticket_runs()
+        if not history:
+            st.info("Chưa có ticket nào trong lịch sử.")
         else:
+            labels = {
+                item["run_id"]: (
+                    f"#{item['run_id']} · {item['ticket_id']} · {item['device_id']} · "
+                    f"{item['strategy'].upper()} · {item['created_at']}"
+                )
+                for item in history
+            }
+            history_select, rerun_button, reuse_button = st.columns(
+                [5, 1.6, 1.5], vertical_alignment="bottom"
+            )
+            selected_run_id = history_select.selectbox(
+                "Ticket đã lưu", list(labels), format_func=lambda run_id: labels[run_id],
+                key="ticket_history_selection", width="stretch",
+            )
+            rerun_clicked = rerun_button.button(
+                "Chạy lại ticket", type="primary", key="rerun_saved_ticket", width="stretch"
+            )
+            reuse_clicked = reuse_button.button(
+                "Dùng kết quả", key="reuse_saved_result", width="stretch",
+                help="Đưa kết quả đã lưu sang khu vực Inference Replay & Explanation.",
+            )
+            stored = APP_STATE.get_ticket_run(selected_run_id)
+            if stored:
+                st.caption(f"Ngày lưu: {stored['created_at']} · Observations: "
+                           + (", ".join(stored["observations"]) or "Không có"))
+                if rerun_clicked:
+                    try:
+                        observations = [parser.parse_fact(item) for item in stored["observations"]]
+                        triage = make_ticket_triage_service(parser, observation_definitions)
+                        rerun_result = triage.triage(
+                            stored["ticket_id"], stored["device_id"], observations,
+                            strategy=stored["strategy"],
+                        )
+                        APP_STATE.save_ticket_run(rerun_result)
+                        st.session_state.triage_result = rerun_result
+                        st.session_state.replay_step = 0
+                        st.success("Đã chạy lại và lưu thành một bản ghi lịch sử mới.")
+                        render_triage_result(rerun_result, f"rerun_{selected_run_id}")
+                    except Exception as exc:
+                        st.error(str(exc))
+                elif reuse_clicked:
+                    st.session_state.triage_result = stored["result"]
+                    st.session_state.replay_step = 0
+                    st.success("Đã chọn kết quả. Mở khu vực Inference Replay & Explanation để xem lại.")
+                    render_triage_result(stored["result"], f"history_{selected_run_id}")
+                else:
+                    render_triage_result(stored["result"], f"history_{selected_run_id}")
+
+    elif triage_section == "Facts dùng lại":
+        st.caption("Facts đã lưu sẽ được nạp vào các lần phân tích ticket tiếp theo.")
+        fact_form_col, fact_count_col = st.columns([3.5, 1], gap="large", vertical_alignment="center")
+        with fact_form_col:
+            with st.form("reusable_fact_form", border=True):
+                fact_expression = st.text_input(
+                    "Fact ground", placeholder="DNSLookupFailed(PC06)",
+                    help="Nhập predicate có sẵn trong vocabulary, chỉ dùng constants, không dùng biến.",
+                )
+                add_fact_submitted = st.form_submit_button("Lưu fact", type="primary")
+        with fact_count_col:
+            st.markdown(
+                "<div class='fact-count-card'>"
+                "<div class='fact-count-card-label'>Đã lưu</div>"
+                f"<div class='fact-count-card-value'>{len(APP_STATE.list_facts())}</div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        if add_fact_submitted:
             try:
-                expressions = [f"{name}({device_id.strip()})" for name in selected_unary]
-                for name, values in multi_values.items():
-                    if values and all(values):
-                        expressions.append(f"{name}({device_id.strip()}, {', '.join(values)})")
-                    elif any(values):
-                        raise ValueError(f"Vui lòng điền đủ giá trị cho observation {name}.")
-                observations = [parser.parse_fact(expr) for expr in expressions]
-                kb = load_knowledge_base(ROOT)
-                triage = TicketTriageService(kb, {p["name"] for p in observation_definitions})
-                result = triage.triage(ticket_id.strip(), device_id.strip(), observations, strategy=strategy)
-                st.session_state.triage_result = result
-                st.session_state.triage_count += 1
-                st.session_state.replay_step = 0
+                fact = parser.parse_fact(fact_expression.strip())
+                if not fact.is_ground:
+                    raise ValueError("Fact phải ground, không được chứa biến.")
+                canonical_fact = format_predicate(fact)
+                was_added = APP_STATE.add_fact(canonical_fact)
+                playground_service = st.session_state.get("playground_query_service")
+                if was_added and playground_service is not None:
+                    playground_service.add_fact(fact)
+                if was_added:
+                    st.success(f"Đã lưu fact: {canonical_fact}")
+                else:
+                    st.info(f"Fact đã được lưu trước đó: {canonical_fact}")
             except Exception as exc:
                 st.error(str(exc))
-    result = st.session_state.triage_result
-    if result:
-        st.divider()
-        labels = {"TRIAGED": ("success", "Đã phân loại"), "NEEDS_INFORMATION": ("warning", "Cần thêm thông tin"), "UNCLASSIFIED": ("info", "Chưa khớp luật hiện có"), "INCOMPLETE": ("error", "Suy luận chưa hoàn tất")}
-        kind, message = labels.get(result["status"], ("info", result["status"]))
-        getattr(st, kind)(f"{message} · {result['ticket_id']} · {result['device_id']} · {result['strategy'].title()} Chaining")
-        metrics = st.columns(3)
-        metrics[0].metric("Đội hỗ trợ", len(result["assignments"]))
-        metrics[1].metric("Chẩn đoán", len(result["diagnoses"]))
-        metrics[2].metric("Đề xuất", len(result["recommendations"]))
-        st.write("**Observations:** " + (" · ".join(f"`{x}`" for x in result["observations"]) or "Chưa nhập"))
-        left, right = st.columns(2)
-        with left:
-            st.markdown("#### Nhóm phụ trách")
-            if not result["assignments"]: st.caption("Chưa có rule phân loại.")
-            for item in result["assignments"]:
-                with st.expander(f"{item['value']}", expanded=True):
-                    st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
-                    st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
-                    proof_tree_view(item["proof_tree"])
-        with right:
-            st.markdown("#### Hành động đề xuất")
-            if not result["recommendations"]: st.caption("Knowledge Base chưa chứng minh được hành động.")
-            for item in result["recommendations"]:
-                with st.expander(item["value"], expanded=True):
-                    st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
-                    st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
-                    proof_tree_view(item["proof_tree"])
-        st.markdown("#### Chẩn đoán và thông tin cần bổ sung")
-        if not result["diagnoses"]: st.caption("Không suy ra được chẩn đoán cụ thể từ các facts đã nhập.")
-        for item in result["diagnoses"]:
-            name = f"Giả thuyết: {item['predicate']}" if item["hypothesis"] else item["predicate"]
-            with st.expander(name):
-                st.write("Rules: " + (", ".join(item["used_rules"]) or "Fact trực tiếp"))
-                st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
-                proof_tree_view(item["proof_tree"])
-        with st.expander("Metrics và trạng thái từng truy vấn"):
-            st.json(result["execution"])
-            st.json(result.get("query_results", []))
-        st.download_button("Tải kết quả triage (JSON)", json.dumps(result, ensure_ascii=False, indent=2), file_name=f"{result['ticket_id']}_triage.json", mime="application/json", width="stretch")
+        reusable_facts = APP_STATE.list_facts()
+        if reusable_facts:
+            st.dataframe(
+                [{"Fact": fact} for fact in reusable_facts],
+                use_container_width=True, hide_index=True,
+            )
 
 
 elif area == "Inference Playground":
-    st.subheader("Inference Playground")
-    st.caption("Chạy trực tiếp truy vấn Horn; cú pháp biến theo đề án, ví dụ `Recommend(PC10, ?action)`. ")
     parser, _, predicates = make_parser()
     with st.form("playground_form", border=True):
         query_text = st.text_input("Query", value="Recommend(PC10, ?action)")
@@ -320,7 +501,7 @@ elif area == "Inference Playground":
             query = parser.parse_query(query_text.strip())
             service = st.session_state.get("playground_query_service")
             if service is None:
-                service = QueryService(load_knowledge_base(ROOT))
+                service = QueryService(load_kb_with_user_facts(parser))
                 st.session_state.playground_query_service = service
             result = service.execute_query(query, method, "GUI-PLAYGROUND")
             st.session_state.playground_result = result
@@ -404,7 +585,6 @@ def render_replay(replay: dict) -> None:
 
 
 if area == "Inference Replay & Explanation":
-    st.subheader("Inference Replay & Explanation")
     replay_sources = {}
     triage_result = st.session_state.triage_result
     if triage_result:

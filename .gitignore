@@ -5,3 +5,5 @@ __pycache__/
 venv/
 .env
 outputs/tmp/
+data/app_state/*.sqlite3
+data/app_state/*.sqlite3-*

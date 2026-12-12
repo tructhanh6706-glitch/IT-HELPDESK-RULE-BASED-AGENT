@@ -1,6 +1,8 @@
 $ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe -m pytest --collect-only -q
 
 STDOUT
+tests/integration/test_app_state_persistence.py: 2
+tests/integration/test_incremental_forward_chaining.py: 1
 tests/integration/test_query_integration.py: 11
 tests/scenarios/test_scenarios.py: 28
 tests/unit/test_backward_chaining.py: 6

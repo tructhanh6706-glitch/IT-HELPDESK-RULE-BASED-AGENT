@@ -23,7 +23,7 @@
       "status": "PASS"
     },
     "pytest": {
-      "total": 114,
+      "total": 117,
       "status": "PASS",
       "command": "python -m pytest -q"
     },
