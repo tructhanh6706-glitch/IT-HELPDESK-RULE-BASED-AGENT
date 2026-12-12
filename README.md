@@ -315,9 +315,9 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 
 ### 6.4. Partial: Knowledge Base Management
 
-- Add reusable ground facts through the GUI; facts are validated against the vocabulary and stored locally.
-- Apply saved facts to subsequent triage and playground Knowledge Bases.
-- Rule authoring, editing, deletion, and full Knowledge Base administration remain future work.
+- Submit reusable ground facts through the GUI; syntax, vocabulary, and groundness are validated, then submissions are stored locally as pending review.
+- Only approved facts are applied to subsequent triage and playground Knowledge Bases. Pending submissions do not affect inference.
+- Admin approval, rule authoring, editing, deletion, and full Knowledge Base administration remain future work.
 
 ### 6.5. Implemented in CLI and GUI: Smart Ticket Triage
 
@@ -412,7 +412,7 @@ P06_IT_HELPDESK_RULE_BASED_AGENT/
 │   │   └── inference_flow.png
 │   └── references.md
 ├── data/
-│   ├── app_state/ (generated locally; SQLite ticket history and reusable facts)
+│   ├── app_state/ (generated locally; SQLite ticket history and pending/approved facts)
 │   ├── knowledge_base/
 │   │   ├── predicates.json
 │   │   ├── facts.json
@@ -539,7 +539,7 @@ The GUI is organized into four areas: **Dashboard** (Knowledge Base totals and s
 **Inference Playground** (interactive Horn queries), and **Inference Replay & Explanation**
 (step controls backed by the real inference trace, proof tree, substitutions, facts, and rules).
 Replay becomes available after running a triage or playground query. Ticket results and
-user-added ground facts are persisted locally in `data/app_state/helpdesk.sqlite3`.
+ground-fact submissions are persisted locally in `data/app_state/helpdesk.sqlite3`; pending submissions do not affect inference until approved.
 See [the Streamlit GUI guide](docs/streamlit_gui.md) for history, rerun, and fact-management instructions.
 
 Triage a ticket and include its observations as ground facts:
