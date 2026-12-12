@@ -88,6 +88,9 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]
 .strategy-card.fc {border-top:3px solid #5d86b5;}
 .strategy-card.bc {border-top:3px solid #8aa6c8;}
 .strategy-card .eyebrow {font-size:.69rem;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#496b91;margin-bottom:.55rem;}
+.replay-event {border-top:3px solid #2457d6;background:#fff;}
+.replay-step-number {display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#eaf1ff;color:#2457d6;font-size:1.1rem;font-weight:800;}
+.replay-trace-copy {line-height:1.55;overflow-wrap:anywhere;}
 .fact-count-card {display:flex;width:100%!important;max-width:none;box-sizing:border-box;height:186px;flex-direction:column;justify-content:center;gap:.45rem;padding:1rem 1.1rem;border:1px solid #d8e2ec;border-radius:12px;background:#fff;}
 .fact-count-item {display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#52677e;font-size:.82rem;line-height:1.1;}
 .fact-count-item.total {padding-bottom:.45rem;border-bottom:1px solid #e7edf5;color:#193653;font-weight:700;}
@@ -225,6 +228,7 @@ def humanize_value(value: str, argument_type: str = "") -> str:
 
 def humanize_expression(expression: str) -> str:
     """Turn a Horn atom or query into a short Vietnamese explanation."""
+    expression = re.sub(r"\?__p\d+(?:_\d+)*_([A-Za-z]\w*)", r"?\1", expression or "")
     match = re.fullmatch(r"\s*([A-Za-z][A-Za-z0-9_]*)\((.*)\)\s*", expression or "")
     if not match:
         return expression
@@ -280,10 +284,22 @@ def humanize_substitution(substitution: dict[str, str]) -> str:
         return "Không có biến cần thay thế."
     parts = []
     for variable, value in substitution.items():
+        variable = re.sub(r"\?__p\d+(?:_\d+)*_([A-Za-z]\w*)", r"?\1", variable)
         kind = "Action" if variable.endswith("action") else "Team" if variable.endswith("team") else ""
         label = {"?action": "Hành động", "?team": "Nhóm hỗ trợ", "?t": "Ticket", "?d": "Thiết bị", "?h": "Máy chủ"}.get(variable, variable)
         parts.append(f"{label}: {humanize_value(value, kind)}")
     return " · ".join(parts)
+
+
+def resolve_trace_variables(expression: str, substitution: dict[str, str] | None) -> str:
+    """Replace standardized-apart rule variables with their current bindings."""
+    resolved = expression or ""
+    for variable, value in (substitution or {}).items():
+        readable_variable = re.sub(r"\?__p\d+(?:_\d+)*_([A-Za-z]\w*)", r"?\1", variable)
+        if readable_variable != variable:
+            resolved = re.sub(re.escape(variable) + r"(?=\W|$)", value, resolved)
+        resolved = re.sub(re.escape(readable_variable) + r"(?=\W|$)", value, resolved)
+    return resolved
 
 
 def proof_rule_explanations(node: dict[str, Any]) -> list[tuple[str, str]]:
@@ -337,26 +353,21 @@ def humanize_outcome(outcome: str) -> str:
 
 def humanize_event(event: dict[str, Any]) -> str:
     event_type = event.get("event", "EVENT")
-    goal = humanize_expression(str(event.get("goal", "")))
-    candidate = str(event.get("candidate", ""))
+    substitution = event.get("substitution", {})
+    goal = humanize_expression(resolve_trace_variables(str(event.get("goal", "")), substitution))
+    candidate = resolve_trace_variables(str(event.get("candidate", "")), substitution)
     rule_id = event.get("rule_id")
     outcome = humanize_outcome(event.get("outcome", ""))
     if event_type == "FACT_CANDIDATE":
-        text = f"Đối chiếu mục tiêu {goal} với một fact đã biết."
-        if candidate:
-            text += f" Fact: {humanize_expression(candidate)}"
+        text = f"Đối chiếu mục tiêu {goal} với các fact đã biết."
         return f"{outcome}. {text}" if outcome else text
     if event_type == "RULE_CANDIDATE":
         if event.get("outcome") == "NO_MATCH":
             outcome = "Đầu rule không khớp mục tiêu"
-        text = f"Kiểm tra xem {rule_title(rule_id) if rule_id else 'một rule'} có thể hỗ trợ mục tiêu {goal} không."
-        if candidate:
-            text += f" Kết luận của rule: {humanize_expression(candidate)}"
+        text = f"Đối chiếu mục tiêu với kết luận của {rule_id or 'rule phù hợp'}: {goal}."
         return f"{outcome}. {text}" if outcome else text
     if event_type == "RULE_BRANCH":
-        text = f"Xét các điều kiện đầu vào của {rule_title(rule_id) if rule_id else 'rule này'} để chứng minh {goal}."
-        if candidate:
-            text += " Các điều kiện: " + "; ".join(humanize_expression(part.strip()) for part in candidate.split(" & ")) + "."
+        text = f"Kiểm tra các điều kiện của {rule_id or 'rule này'} để chứng minh {goal}."
         return f"{outcome}. {text}" if outcome else text
     if event_type == "FACT_DERIVED":
         premises = "; ".join(humanize_expression(part.strip()) for part in candidate.split(" & ") if part.strip())
@@ -921,7 +932,14 @@ def render_replay(replay: dict) -> None:
     events = replay.get("trace", [])
     answers = replay.get("answers", [])
     status_labels = {"PROVED": "Đã chứng minh", "UNKNOWN": "Chưa tìm thấy chứng minh", "TIMEOUT": "Đạt giới hạn thời gian", "OUT_OF_MEMORY": "Vượt giới hạn bộ nhớ"}
-    st.markdown(f"**Mục tiêu:** {humanize_expression(replay['query'])}  \n**Thuật toán:** {replay['strategy'].upper()} · **Kết quả:** {status_labels.get(replay['status'], replay['status'])}")
+    with st.container(border=True):
+        meta_goal, meta_strategy, meta_status = st.columns([3, 1, 1])
+        meta_goal.markdown("**Mục tiêu truy vấn**")
+        meta_goal.write(humanize_expression(replay["query"]))
+        meta_strategy.markdown("**Chiến lược**")
+        meta_strategy.write(replay["strategy"].upper())
+        meta_status.markdown("**Kết quả**")
+        meta_status.write(status_labels.get(replay["status"], replay["status"]))
     if not events:
         st.info("Kết quả này không có event trace được ghi nhận; không có bước replay để hiển thị.")
         return
@@ -947,44 +965,56 @@ def render_replay(replay: dict) -> None:
     step = st.session_state.replay_step
     st.progress((step + 1) / len(events), text=f"Bước {step + 1}/{len(events)}")
     current = events[st.session_state.replay_step]
-    st.markdown("### Sự kiện hiện tại")
-    st.caption(current.get("event", "Sự kiện").replace("_", " ").title())
-    st.write(humanize_event(current))
+    st.markdown("### Diễn biến hiện tại")
+    with st.container(border=True):
+        number_col, copy_col, outcome_col = st.columns([.7, 5, 1.5], vertical_alignment="center")
+        number_col.markdown(f"<div class='replay-step-number'>{step + 1:02d}</div>", unsafe_allow_html=True)
+        copy_col.caption(current.get("event", "Sự kiện").replace("_", " ").title())
+        copy_col.markdown(humanize_event(current))
+        outcome = humanize_outcome(current.get("outcome", ""))
+        if outcome:
+            outcome_col.markdown("**Kết quả bước**")
+            outcome_col.write(outcome)
     detail_left, detail_right = st.columns(2)
     with detail_left:
-        st.markdown("#### Căn cứ và phép thế")
-        if current.get("candidate"):
-            st.markdown("**Ứng viên / điều kiện**")
-            render_humanized_facts([part.strip() for part in str(current["candidate"]).split(" & ") if part.strip()])
-        if current.get("rule_id"):
-            st.markdown(f"**Rule {current['rule_id']}**")
-            st.caption(RULE_EXPLANATIONS.get(current["rule_id"], "Luật được dùng để kiểm tra mục tiêu."))
-        if current.get("substitution"):
-            st.markdown("**Thay thế biến**")
-            st.write(humanize_substitution(current["substitution"]))
-        if current.get("message") or current.get("reason"):
-            st.caption(current.get("message") or current.get("reason"))
+        with st.container(border=True):
+            st.markdown("#### Căn cứ của bước")
+            if current.get("candidate"):
+                st.markdown("**Ứng viên / điều kiện**")
+                render_humanized_facts([
+                    humanize_expression(resolve_trace_variables(part.strip(), current.get("substitution")))
+                    for part in str(current["candidate"]).split(" & ") if part.strip()
+                ])
+            if current.get("rule_id"):
+                st.markdown(f"**{current['rule_id']} · Rule áp dụng**")
+                st.caption(RULE_EXPLANATIONS.get(current["rule_id"], "Luật được dùng để kiểm tra mục tiêu."))
+            if current.get("message") or current.get("reason"):
+                st.caption(current.get("message") or current.get("reason"))
     with detail_right:
-        st.markdown("#### Proof Tree")
-        matched = [answer for answer in answers if (not current.get("substitution") or answer.get("substitution") == current.get("substitution"))]
-        if matched:
-            proof_tree_view(matched[0].get("proof_tree", {}))
-        elif answers:
-            proof_tree_view(answers[0].get("proof_tree", {}))
-        else:
-            st.caption("Không có proof tree cho kết quả hoặc nhánh hiện tại.")
-    with st.expander("Toàn bộ trace", expanded=True):
+        with st.container(border=True):
+            st.markdown("#### Phép thế và chứng minh")
+            if current.get("substitution"):
+                st.write(humanize_substitution(current["substitution"]))
+            matched = [answer for answer in answers if (not current.get("substitution") or answer.get("substitution") == current.get("substitution"))]
+            if matched:
+                proof_tree_view(matched[0].get("proof_tree", {}))
+            elif answers:
+                proof_tree_view(answers[0].get("proof_tree", {}))
+            else:
+                st.caption("Bước này chưa tạo proof tree; cây chứng minh sẽ có khi truy vấn được chứng minh.")
+    with st.expander(f"Toàn bộ trace · {len(events)} bước", expanded=False):
         for i, event in enumerate(events):
-            marker = "▶" if i == st.session_state.replay_step else "·"
-            st.markdown(f"{marker} **{i + 1}. {event.get('event', 'Sự kiện').replace('_', ' ').title()}** — {humanize_event(event)}")
-            if event.get("rule_id"):
-                st.caption(rule_title(event["rule_id"]))
+            marker = "▶" if i == st.session_state.replay_step else f"{i + 1:02d}"
+            trace_col, trace_text, trace_result = st.columns([.55, 5, 1.5], vertical_alignment="center")
+            trace_col.markdown(f"**{marker}**")
+            trace_text.markdown(f"**{event.get('event', 'Sự kiện').replace('_', ' ').title()}**  \n{humanize_event(event)}")
+            trace_result.caption(humanize_outcome(event.get("outcome", "")))
     with st.expander("Trace kỹ thuật gốc"):
         st.json(events)
     if answers:
-        with st.expander("Substitutions và bằng chứng của các đáp án"):
-            for answer in answers:
-                st.write("**Thay thế biến:**", humanize_substitution(answer.get("substitution", {})))
+        with st.expander(f"Đáp án đã chứng minh · {len(answers)}", expanded=False):
+            for index, answer in enumerate(answers, 1):
+                st.markdown(f"**Đáp án {index}** · {humanize_substitution(answer.get('substitution', {}))}")
                 st.markdown("**Facts làm căn cứ**")
                 render_humanized_facts(answer.get("used_facts", []))
                 st.markdown("**Rules được áp dụng**")
