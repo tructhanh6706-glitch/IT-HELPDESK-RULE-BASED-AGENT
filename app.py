@@ -468,7 +468,7 @@ elif area == "Smart Ticket Triage":
         reusable_facts = APP_STATE.list_facts()
         pending_facts = APP_STATE.list_pending_facts()
         if pending_facts:
-            st.markdown("#### Facts đang chờ duyệt")
+            st.markdown("#### Danh sách Facts đã gửi")
             st.dataframe(
                 [{"Fact": item["fact"], "Gửi lúc": item["created_at"], "Trạng thái": "Chờ duyệt"}
                  for item in pending_facts],
