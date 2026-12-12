@@ -7,6 +7,7 @@
 | `src/inference/` | Forward closure, SLD proof search, variable standardization, and loop controls. |
 | `src/explanation/` | Proof nodes, proof-tree serialization, provenance, and trace formatting. |
 | `src/services/` | Knowledge-base loading, query execution, schema validation, and benchmark setup. |
+| `src/services/app_state_store.py` | Local SQLite persistence for ticket history and reusable ground facts. |
 | `src/evaluation/` | Result parity and performance metrics. |
 | `src/interface/` | CLI and display adapters. |
 | `src/utils/` | JSON, configuration, logging, and timing helpers. |
@@ -19,6 +20,8 @@
 | `tests/unit/` | Core model, parser, and inference behavior. |
 | `tests/integration/` | CLI, service, schema, and cross-module behavior. |
 | `tests/integration/test_incremental_forward_chaining.py` | Incremental FC delta joins, closure parity, provenance, and cache reuse regression. |
+| `tests/integration/test_app_state_persistence.py` | Durable storage and retrieval tests for ticket results and reusable facts. |
+| `data/app_state/helpdesk.sqlite3` | Runtime SQLite database created by the GUI; excluded from version control. |
 | `tests/scenarios/` | Scenario-based semantic coverage. |
 | `scripts/run_demo.py` | End-to-end demonstration of parsing, unification, FC, and BC. |
 | `scripts/run_validation.py` | Compile, test, schema, demo, and CLI validation. |

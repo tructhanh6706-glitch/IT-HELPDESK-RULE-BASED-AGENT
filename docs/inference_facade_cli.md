@@ -66,7 +66,7 @@ Facade hiện chạy đồng bộ. Incremental FC dùng cache theo từng `Infer
 
 ## Kiểm chứng
 
-- Unit tests: 38/38 passed (22 test kế thừa Đợt 3 và 16 test bổ sung Đợt 4).
+- Historical phase-4 unit-test snapshot: 38/38 passed (22 test kế thừa Đợt 3 và 16 test bổ sung Đợt 4); không phải tổng test hiện tại. Tổng hiện tại được ghi trong `docs/evaluation_and_demo.md` và `outputs/test_results/validation_report.json`.
 - JSON Schema: 26 QueryResult records hợp lệ, gồm examples từ các đợt trước, outputs Phase 3/4 và CLI outputs.
 - Python compileall: PASS.
 - CLI mặc định chạy được 3 query trong basic_queries.json; CLI input mode chạy được `examples/input_gateway.json`.

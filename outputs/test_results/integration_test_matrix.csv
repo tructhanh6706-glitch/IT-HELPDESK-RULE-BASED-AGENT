@@ -10,4 +10,4 @@ INT-SEMANTICS-01,Conclusion semantics,Suspect is hypothesis; UNKNOWN is not FALS
 INT-SCHEMA-CLI-01,QueryResult / CLI,QueryResult follows schema; CLI returns parseable output,CLI integration tests passed; every scenario output validated by Draft 2020-12 schema,Trúc,PASS,tests/integration/test_query_integration.py; schemas/output.schema.json
 INT-FCBC-01,FC vs BC parity,Same KB/query yields same status and answer substitutions,3/3 benchmark queries matched,Thư + Mạnh,PASS,outputs/test_results/fc_bc_benchmark.csv
 INT-BENCH-01,Performance measurement,Record latency and peak memory with reproducible config,"20 runs per strategy/query; median, mean, p95 and tracemalloc peaks recorded",Thư,PASS,outputs/test_results/fc_bc_benchmark.json
-INT-TESTS-01,Automated test suite,All existing and new regression tests pass,114/114 tests passed,Trúc + Mạnh + Thư,PASS,outputs/test_results/pytest.log
+INT-TESTS-01,Automated test suite,All existing and new regression tests pass,117/117 tests passed,Trúc + Mạnh + Thư,PASS,outputs/test_results/pytest.log

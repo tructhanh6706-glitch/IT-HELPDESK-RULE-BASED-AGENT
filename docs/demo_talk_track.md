@@ -50,4 +50,4 @@ Chạy validation cuối:
 python scripts/run_validation.py
 ```
 
-Nêu kết quả mới nhất 77/77 tests, 16/16 JSON Schema, compileall, CLI và demo đều PASS. Các giới hạn chính: positive Horn clauses, không CWA, không function symbols, chưa kết nối telemetry và không thực thi khuyến nghị.
+Nêu kết quả validation mới nhất: 117 tests và 19 subtests PASS; 12/12 ticket scenarios, 3/3 FC/BC parity checks, 16/16 JSON Schema records, compileall, CLI và demo đều PASS. GUI lưu lịch sử ticket và reusable facts trong SQLite tại `data/app_state/helpdesk.sqlite3`. Các giới hạn chính: positive Horn clauses, không CWA, không function symbols, chưa kết nối telemetry và không thực thi khuyến nghị.

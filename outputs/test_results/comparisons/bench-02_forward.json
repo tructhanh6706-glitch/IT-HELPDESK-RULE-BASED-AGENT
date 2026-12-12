@@ -43,13 +43,16 @@
     }
   ],
   "execution": {
-    "time_ms": 36.6098,
+    "time_ms": 54.1194,
     "metrics": {
       "iterations": 4,
       "rule_activations": 134,
       "attempted_unifications": 1222,
       "derived_facts": 42,
-      "steps": 1302
+      "steps": 1302,
+      "incremental": false,
+      "reused_facts": 0,
+      "cache_hit": false
     }
   },
   "trace": [

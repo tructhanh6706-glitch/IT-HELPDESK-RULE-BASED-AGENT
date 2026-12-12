@@ -13,17 +13,17 @@
 
 | Query ID | Query | Strategy | Runs | Status | Answers | Median (ms) | Mean (ms) | P95 (ms) | Peak traced bytes | Rule activations | Attempted unifications | Derived facts |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| BENCH-01 | `Recommend(PC10, ?action)` | forward | 20 | PROVED | 2 | 22.7953 | 23.782 | 28.7782 | 102290 | 134.0 | 1222.0 | 42.0 |
-| BENCH-01 | `Recommend(PC10, ?action)` | backward | 20 | PROVED | 2 | 4.4094 | 4.5506 | 5.3623 | 61125 | 16.0 | 64.0 | 0.0 |
-| BENCH-02 | `SuspectGatewayIssue(PC01)` | forward | 20 | PROVED | 1 | 25.8679 | 27.5197 | 37.0054 | 101106 | 134.0 | 1222.0 | 42.0 |
-| BENCH-02 | `SuspectGatewayIssue(PC01)` | backward | 20 | PROVED | 1 | 1.3201 | 1.4309 | 2.1483 | 21865 | 1.0 | 24.0 | 0.0 |
-| BENCH-03 | `Flag(T7, NetworkTeam)` | forward | 20 | PROVED | 1 | 59.5909 | 55.3638 | 77.2218 | 101067 | 134.0 | 1222.0 | 42.0 |
-| BENCH-03 | `Flag(T7, NetworkTeam)` | backward | 20 | PROVED | 1 | 22.2452 | 23.0918 | 31.1001 | 124242 | 6.0 | 273.0 | 0.0 |
+| BENCH-01 | `Recommend(PC10, ?action)` | forward | 20 | PROVED | 2 | 65.0489 | 67.6621 | 119.2592 | 107279 | 134.0 | 1222.0 | 42.0 |
+| BENCH-01 | `Recommend(PC10, ?action)` | backward | 20 | PROVED | 2 | 4.9329 | 5.7621 | 8.6399 | 61365 | 16.0 | 64.0 | 0.0 |
+| BENCH-02 | `SuspectGatewayIssue(PC01)` | forward | 20 | PROVED | 1 | 38.04 | 42.7467 | 62.5756 | 106135 | 134.0 | 1222.0 | 42.0 |
+| BENCH-02 | `SuspectGatewayIssue(PC01)` | backward | 20 | PROVED | 1 | 1.9765 | 2.1167 | 3.0153 | 22105 | 1.0 | 24.0 | 0.0 |
+| BENCH-03 | `Flag(T7, NetworkTeam)` | forward | 20 | PROVED | 1 | 34.3845 | 40.7897 | 58.0004 | 106112 | 134.0 | 1222.0 | 42.0 |
+| BENCH-03 | `Flag(T7, NetworkTeam)` | backward | 20 | PROVED | 1 | 12.1301 | 12.2629 | 14.5622 | 124482 | 6.0 | 273.0 | 0.0 |
 
 Kết quả parity: 3/3 query có cùng status và tập substitutions giữa FC và BC.
 
 ## Diễn giải
 
-- Bảng CSV này là baseline lịch sử đo FC tính closure đầy đủ từ đầu cho mỗi lần chạy. Runtime hiện tại tái sử dụng closure theo `InferenceEngine` instance và mở rộng bằng delta khi facts được thêm; không dùng bảng baseline này để khẳng định hiệu năng incremental.
+- FC dựng closure cho toàn bộ Knowledge Base trong mỗi lần chạy; vì vậy metrics closure của FC lặp lại giữa các query trên cùng KB.
 - BC tìm proof theo query. `rule_activations` của FC đếm lần khớp hoàn chỉnh body; ở BC, chỉ số này đếm lần unify thành công giữa rule head và goal. Không so hai bộ đếm như cùng một đại lượng.
 - Kết quả latency và bộ nhớ chỉ mô tả workload, dataset và môi trường của lần chạy này; không khẳng định thuật toán nào luôn nhanh hoặc tiết kiệm bộ nhớ hơn.

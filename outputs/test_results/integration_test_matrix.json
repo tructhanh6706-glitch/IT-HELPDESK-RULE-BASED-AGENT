@@ -1,6 +1,6 @@
 {
   "suite": "integration_test_matrix",
-  "generated_at_utc": "2026-12-11T15:01:31.690573+00:00",
+  "generated_at_utc": "2026-12-12T09:49:00.002200+00:00",
   "rows": [
     {
       "test_id": "INT-DATA-01",
@@ -105,7 +105,7 @@
       "test_id": "INT-TESTS-01",
       "area": "Automated test suite",
       "expected": "All existing and new regression tests pass",
-      "actual": "114/114 tests passed",
+      "actual": "117/117 tests passed",
       "owner": "Trúc + Mạnh + Thư",
       "result": "PASS",
       "evidence": "outputs/test_results/pytest.log"
@@ -113,5 +113,5 @@
   ],
   "passed": 12,
   "failed": 0,
-  "test_count": 114
+  "test_count": 117
 }
