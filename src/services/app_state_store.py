@@ -39,7 +39,8 @@ class AppStateStore:
                     fact TEXT PRIMARY KEY,
                     created_at TEXT NOT NULL,
                     status TEXT NOT NULL DEFAULT 'APPROVED',
-                    source_ticket_ids_json TEXT NOT NULL DEFAULT '[]'
+                    source_ticket_ids_json TEXT NOT NULL DEFAULT '[]',
+                    rejection_reason TEXT
                 );
                 CREATE TABLE IF NOT EXISTS ticket_history (
                     run_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -67,6 +68,10 @@ class AppStateStore:
             if "source_ticket_ids_json" not in fact_columns:
                 connection.execute(
                     "ALTER TABLE reusable_facts ADD COLUMN source_ticket_ids_json TEXT NOT NULL DEFAULT '[]'"
+                )
+            if "rejection_reason" not in fact_columns:
+                connection.execute(
+                    "ALTER TABLE reusable_facts ADD COLUMN rejection_reason TEXT"
                 )
 
             ticket_columns = {
@@ -161,12 +166,27 @@ class AppStateStore:
     def list_rejected_facts(self) -> list[dict[str, Any]]:
         with self._connection() as connection:
             rows = connection.execute(
-                """SELECT fact, created_at, source_ticket_ids_json FROM reusable_facts
+                """SELECT fact, created_at, source_ticket_ids_json, rejection_reason FROM reusable_facts
                    WHERE status = 'REJECTED' ORDER BY created_at, fact"""
             ).fetchall()
         return [
             {"fact": row["fact"], "created_at": row["created_at"],
-             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]")}
+             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]"),
+             "rejection_reason": row["rejection_reason"] or ""}
+            for row in rows
+        ]
+
+    def list_submitted_facts(self) -> list[dict[str, Any]]:
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT fact, created_at, status, source_ticket_ids_json, rejection_reason
+                   FROM reusable_facts ORDER BY created_at DESC, fact"""
+            ).fetchall()
+        return [
+            {"fact": row["fact"], "created_at": row["created_at"],
+             "status": row["status"],
+             "source_ticket_ids": json.loads(row["source_ticket_ids_json"] or "[]"),
+             "rejection_reason": row["rejection_reason"] or ""}
             for row in rows
         ]
 
@@ -178,11 +198,15 @@ class AppStateStore:
             )
             return cursor.rowcount == 1
 
-    def reject_fact(self, expression: str) -> bool:
+    def reject_fact(self, expression: str, reason: str) -> bool:
+        reason = reason.strip()
+        if not reason:
+            raise ValueError("Nhập lý do từ chối trước khi xác nhận.")
         with self._connection() as connection:
             cursor = connection.execute(
-                "UPDATE reusable_facts SET status = 'REJECTED' WHERE fact = ? AND status = 'PENDING'",
-                (expression,),
+                """UPDATE reusable_facts SET status = 'REJECTED', rejection_reason = ?
+                   WHERE fact = ? AND status = 'PENDING'""",
+                (reason, expression),
             )
             return cursor.rowcount == 1
 
