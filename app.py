@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -134,17 +135,276 @@ def proof_tree_view(node: dict[str, Any]) -> None:
         st.caption("Không có proof tree cho kết quả này.")
         return
     source = node.get("source", "RULE" if node.get("rule_id") else "FACT")
-    label = node.get("goal", "(goal)")
+    goal = node.get("goal", "(goal)")
+    label = humanize_expression(goal)
     if node.get("rule_id"):
         label += f"  ← {node['rule_id']}"
     if node.get("substitution"):
-        label += f"  θ={node['substitution']}"
+        label += f"  · {humanize_substitution(node['substitution'])}"
     if source == "FACT":
         st.markdown(f"- **{label}** · fact")
         return
     with st.expander(label, expanded=True):
         for child in node.get("children", []):
             proof_tree_view(child)
+
+
+TEAM_TITLES = {
+    "NetworkTeam": "Nhóm hỗ trợ mạng",
+    "WirelessTeam": "Nhóm hỗ trợ Wi-Fi",
+}
+ACTION_TITLES = {
+    "RestartRouter": "Khởi động lại router",
+    "CheckDNSSettings": "Kiểm tra cài đặt DNS",
+    "ReconnectWiFi": "Kết nối lại Wi-Fi",
+    "CheckNetworkStability": "Kiểm tra độ ổn định mạng",
+    "CollectGatewayDiagnostics": "Thu thập chẩn đoán Gateway",
+    "CollectGatewayData": "Bổ sung dữ liệu Gateway",
+}
+ACTION_DETAILS = {
+    "RestartRouter": "Khởi động lại router theo quy trình hỗ trợ, sau đó kiểm tra lại kết nối.",
+    "CheckDNSSettings": "Kiểm tra DNS server thiết bị đang dùng và thử phân giải lại tên miền.",
+    "ReconnectWiFi": "Kết nối lại thiết bị vào mạng Wi-Fi rồi kiểm tra trạng thái Internet.",
+    "CheckNetworkStability": "Kiểm tra độ ổn định đường truyền tới máy chủ bị timeout.",
+    "CollectGatewayDiagnostics": "Thu thập thông tin Gateway để làm rõ dữ liệu đang mâu thuẫn.",
+    "CollectGatewayData": "Bổ sung thông tin Gateway vào ticket trước khi chẩn đoán tiếp.",
+}
+RULE_EXPLANATIONS = {
+    "R01": "Không có Internet, Wi-Fi đã kết nối và Gateway không truy cập được; suy ra giả thuyết sự cố Gateway.",
+    "R02": "Khi có giả thuyết sự cố Gateway, cần kiểm tra Gateway.",
+    "R03": "Khi cần kiểm tra Gateway, đề xuất khởi động lại router.",
+    "R04": "Ticket có giả thuyết sự cố Gateway được chuyển cho nhóm hỗ trợ mạng.",
+    "R05": "Không có Internet cùng lỗi phân giải DNS tạo thành giả thuyết sự cố DNS.",
+    "R06": "Khi có giả thuyết sự cố DNS, cần kiểm tra cấu hình DNS.",
+    "R07": "Khi cần kiểm tra DNS, đề xuất kiểm tra cài đặt DNS.",
+    "R08": "Ticket có giả thuyết sự cố DNS được chuyển cho nhóm hỗ trợ mạng.",
+    "R09": "Không có Internet đồng thời Wi-Fi mất kết nối tạo thành giả thuyết sự cố Wi-Fi.",
+    "R10": "Khi có giả thuyết sự cố Wi-Fi, cần kết nối lại Wi-Fi.",
+    "R11": "Khi cần kết nối lại Wi-Fi, đề xuất thực hiện kết nối lại.",
+    "R12": "Ticket có giả thuyết sự cố Wi-Fi được chuyển cho nhóm hỗ trợ Wi-Fi.",
+    "R13": "Timeout tới máy chủ cùng Gateway không truy cập được tạo thành giả thuyết sự cố timeout mạng.",
+    "R14": "Khi có giả thuyết timeout mạng, cần kiểm tra độ ổn định mạng.",
+    "R15": "Khi cần kiểm tra độ ổn định, đề xuất kiểm tra đường truyền.",
+    "R16": "Gateway được ghi nhận vừa truy cập được vừa không truy cập được; dữ liệu có mâu thuẫn.",
+    "R17": "Khi dữ liệu Gateway mâu thuẫn, đề xuất thu thập chẩn đoán Gateway.",
+    "R18": "Ticket thiếu dữ liệu Gateway và thiết bị không có Internet nên cần bổ sung thông tin Gateway.",
+    "R19": "Khi thiếu dữ liệu Gateway, cần thu thập thông tin đó trước khi chẩn đoán tiếp.",
+    "R20": "Ticket có giả thuyết cấu hình mạng mâu thuẫn được chuyển cho nhóm hỗ trợ mạng.",
+}
+METRIC_EXPLANATIONS = {
+    "time_ms": "Thời gian xử lý truy vấn, tính bằng mili giây.",
+    "steps": "Số bước kiểm tra mục tiêu, facts và rules.",
+    "iterations": "Số vòng mở rộng facts trong Forward Chaining.",
+    "loop_pruned": "Số nhánh lặp đã dừng để tránh vòng lặp vô hạn.",
+    "rule_activations": "Số lần luật được áp dụng hoặc thử áp dụng; cách đếm khác nhau giữa FC và BC.",
+    "attempted_unifications": "Số lần so khớp logic giữa mục tiêu và fact/đầu luật.",
+    "derived_facts": "Số facts mới suy ra; thường bằng 0 với Backward Chaining.",
+    "peak_tracemalloc_bytes": "Bộ nhớ Python tracemalloc theo dõi, không phải RAM toàn tiến trình.",
+    "reused_facts": "Số facts có sẵn được tái sử dụng từ closure đã tính trước.",
+    "cache_hit": "Cho biết kết quả closure được lấy trực tiếp từ cache hay không.",
+    "incremental": "Cho biết Forward Chaining có mở rộng closure theo delta hay không.",
+}
+
+
+@st.cache_data
+def predicate_definitions() -> dict[str, dict[str, Any]]:
+    return {
+        item["name"]: item
+        for item in read_kb_payloads()[0].get("predicates", [])
+        if item.get("name")
+    }
+
+
+def humanize_value(value: str, argument_type: str = "") -> str:
+    if argument_type == "Team":
+        return TEAM_TITLES.get(value, value)
+    if argument_type == "Action" or value in ACTION_TITLES:
+        return ACTION_TITLES.get(value, value)
+    return value
+
+
+def humanize_expression(expression: str) -> str:
+    """Turn a Horn atom or query into a short Vietnamese explanation."""
+    match = re.fullmatch(r"\s*([A-Za-z][A-Za-z0-9_]*)\((.*)\)\s*", expression or "")
+    if not match:
+        return expression
+    name, raw_args = match.groups()
+    args = [part.strip().strip("\"'") for part in raw_args.split(",")]
+    definition = predicate_definitions().get(name, {})
+    arg_types = definition.get("argument_types", [])
+
+    def value_at(index: int) -> str:
+        if index >= len(args):
+            return ""
+        return humanize_value(args[index], arg_types[index] if index < len(arg_types) else "")
+
+    first = value_at(0)
+    second = value_at(1)
+    if name == "Recommend":
+        if len(args) > 1 and args[1].startswith("?"):
+            return f"Đang tìm hành động phù hợp cho thiết bị {first}."
+        return f"Đề xuất **{second}** cho thiết bị **{first}**."
+    if name == "Flag":
+        if len(args) > 1 and args[1].startswith("?"):
+            return f"Đang xác định nhóm hỗ trợ cho ticket {first}."
+        return f"Ticket **{first}** được chuyển cho **{second}**."
+    if name == "Ticket" and len(args) > 1:
+        return f"Ticket **{first}** thuộc thiết bị **{second}**."
+
+    templates = {
+        "NoInternet": f"Thiết bị **{first}** không truy cập được Internet.",
+        "WifiAssociated": f"Thiết bị **{first}** đã kết nối với Wi-Fi.",
+        "WifiDisconnected": f"Thiết bị **{first}** đang mất kết nối Wi-Fi.",
+        "GatewayUnreachable": f"Thiết bị **{first}** không truy cập được Gateway.",
+        "GatewayReachable": f"Thiết bị **{first}** truy cập được Gateway.",
+        "DNSLookupFailed": f"Thiết bị **{first}** không phân giải được DNS.",
+        "NetworkTimeout": f"Kết nối từ thiết bị **{first}** tới máy chủ **{second}** bị timeout.",
+        "HasValidIP": f"Thiết bị **{first}** được ghi nhận có địa chỉ IP hợp lệ.",
+        "IPAssigned": f"Địa chỉ IP **{second}** được gán cho thiết bị **{first}**.",
+        "UsesDNS": f"Thiết bị **{first}** đang dùng DNS server **{second}**.",
+    }
+    if name in templates:
+        return templates[name]
+    description = definition.get("description", name).rstrip(".")
+    if len(args) == 1:
+        return f"{description} — thiết bị **{first}**."
+    context = ", ".join(
+        humanize_value(value, arg_types[index] if index < len(arg_types) else "")
+        for index, value in enumerate(args)
+    )
+    return f"{description}. Đối tượng liên quan: {context}."
+
+
+def humanize_substitution(substitution: dict[str, str]) -> str:
+    if not substitution:
+        return "Không có biến cần thay thế."
+    parts = []
+    for variable, value in substitution.items():
+        kind = "Action" if variable.endswith("action") else "Team" if variable.endswith("team") else ""
+        label = {"?action": "Hành động", "?team": "Nhóm hỗ trợ", "?t": "Ticket", "?d": "Thiết bị", "?h": "Máy chủ"}.get(variable, variable)
+        parts.append(f"{label}: {humanize_value(value, kind)}")
+    return " · ".join(parts)
+
+
+def proof_rule_explanations(node: dict[str, Any]) -> list[tuple[str, str]]:
+    applied: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def visit(current: dict[str, Any]) -> None:
+        for child in current.get("children", []):
+            visit(child)
+        rule_id = current.get("rule_id")
+        if rule_id and rule_id not in seen:
+            seen.add(rule_id)
+            applied.append((rule_id, RULE_EXPLANATIONS.get(rule_id, f"Hệ thống áp dụng luật {rule_id}.")))
+
+    if node:
+        visit(node)
+    return applied
+
+
+def render_rule_explanation(node: dict[str, Any], used_facts: list[str] | None = None) -> None:
+    explanations = proof_rule_explanations(node)
+    if explanations:
+        st.markdown("**Vì sao có kết quả này?**")
+        for rule_id, explanation in explanations:
+            st.markdown(f"- {explanation} (`{rule_id}`)")
+    else:
+        st.caption("Kết quả khớp trực tiếp với dữ liệu đã biết, không cần suy ra qua rule.")
+    if used_facts:
+        st.markdown("**Dữ kiện làm căn cứ**")
+        for fact in used_facts:
+            st.markdown(f"- {humanize_expression(fact)}")
+
+
+def rule_title(rule_id: str) -> str:
+    return f"{rule_id} · {RULE_EXPLANATIONS.get(rule_id, 'Luật được dùng để suy luận kết quả.')}"
+
+
+def humanize_outcome(outcome: str) -> str:
+    return {
+        "MATCH": "Khớp với fact đã biết",
+        "NO_MATCH": "Không khớp fact này",
+        "HEAD_MATCH": "Đầu rule phù hợp với mục tiêu",
+        "DERIVED": "Suy ra fact mới",
+        "PROVED": "Chứng minh thành công",
+        "FAILED": "Nhánh rule chưa chứng minh được",
+        "PRUNED": "Dừng nhánh lặp",
+        "UNKNOWN": "Chưa tìm thấy chứng minh",
+        "TIMEOUT": "Đạt giới hạn thời gian",
+    }.get(outcome, outcome.replace("_", " ").capitalize() if outcome else "")
+
+
+def humanize_event(event: dict[str, Any]) -> str:
+    event_type = event.get("event", "EVENT")
+    goal = humanize_expression(str(event.get("goal", "")))
+    candidate = str(event.get("candidate", ""))
+    rule_id = event.get("rule_id")
+    outcome = humanize_outcome(event.get("outcome", ""))
+    if event_type == "FACT_CANDIDATE":
+        text = f"Đối chiếu mục tiêu {goal} với một fact đã biết."
+        if candidate:
+            text += f" Fact: {humanize_expression(candidate)}"
+        return f"{outcome}. {text}" if outcome else text
+    if event_type == "RULE_CANDIDATE":
+        if event.get("outcome") == "NO_MATCH":
+            outcome = "Đầu rule không khớp mục tiêu"
+        text = f"Kiểm tra xem {rule_title(rule_id) if rule_id else 'một rule'} có thể hỗ trợ mục tiêu {goal} không."
+        if candidate:
+            text += f" Kết luận của rule: {humanize_expression(candidate)}"
+        return f"{outcome}. {text}" if outcome else text
+    if event_type == "RULE_BRANCH":
+        text = f"Xét các điều kiện đầu vào của {rule_title(rule_id) if rule_id else 'rule này'} để chứng minh {goal}."
+        if candidate:
+            text += " Các điều kiện: " + "; ".join(humanize_expression(part.strip()) for part in candidate.split(" & ")) + "."
+        return f"{outcome}. {text}" if outcome else text
+    if event_type == "FACT_DERIVED":
+        premises = "; ".join(humanize_expression(part.strip()) for part in candidate.split(" & ") if part.strip())
+        text = f"Suy ra {goal}"
+        if premises:
+            text += f" từ {premises}"
+        if rule_id:
+            text += f" bằng {rule_title(rule_id)}"
+        return text + "."
+    if event_type == "LOOP_DETECTED":
+        return f"Đã gặp lại mục tiêu {goal}; hệ thống dừng nhánh này để tránh lặp vô hạn."
+    if event_type == "backtrack":
+        return f"Quay lui: không chứng minh được mục tiêu {goal}."
+    if event_type == "answer":
+        return f"Tìm thấy một đáp án cho {goal}."
+    if event_type == "finished":
+        return "Hoàn tất quá trình suy luận."
+    if event.get("message"):
+        return str(event["message"])
+    return f"Sự kiện {event_type.replace('_', ' ').lower()} · {goal}".strip(" ·")
+
+
+def render_humanized_facts(facts: list[str]) -> None:
+    if not facts:
+        st.caption("Không có facts riêng được ghi nhận cho bước này.")
+        return
+    for fact in facts:
+        st.markdown(f"- {humanize_expression(fact)}")
+
+
+def render_metric_explanations(query_results: list[dict[str, Any]]) -> None:
+    rows = []
+    for query in query_results:
+        execution = query.get("execution", {})
+        metrics = execution.get("metrics", {})
+        row: dict[str, Any] = {
+            "Truy vấn": query.get("query_id", ""),
+            "Trạng thái": query.get("status", ""),
+            "Thời gian (ms)": execution.get("time_ms", 0),
+        }
+        for key, value in metrics.items():
+            row[key] = value
+        rows.append(row)
+    if rows:
+        st.dataframe(rows, use_container_width=True, hide_index=True)
+    st.markdown("**Ý nghĩa metrics**")
+    for name, description in METRIC_EXPLANATIONS.items():
+        st.markdown(f"- `{name}`: {description}")
 
 
 def load_kb_with_user_facts(parser: MiniHornParser):
@@ -192,31 +452,37 @@ def render_triage_result(result: dict[str, Any], key_prefix: str) -> None:
         if not result["assignments"]:
             st.caption("Chưa có rule phân loại.")
         for item in result["assignments"]:
-            with st.expander(item["value"], expanded=True):
-                st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
-                st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+            assignment_query = f"Flag({result['ticket_id']}, {item['value']})"
+            with st.expander(humanize_expression(assignment_query), expanded=True):
+                render_rule_explanation(item["proof_tree"], item["used_facts"])
                 proof_tree_view(item["proof_tree"])
     with right:
         st.markdown("#### Hành động đề xuất")
         if not result["recommendations"]:
             st.caption("Knowledge Base chưa chứng minh được hành động.")
         for item in result["recommendations"]:
-            with st.expander(item["value"], expanded=True):
-                st.write("Rules: " + (", ".join(item["used_rules"]) or "Không có"))
-                st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+            action = ACTION_TITLES.get(item["value"], item["value"])
+            recommendation_query = f"Recommend({result['device_id']}, {item['value']})"
+            with st.expander(action, expanded=True):
+                if item["value"] in ACTION_DETAILS:
+                    st.write(ACTION_DETAILS[item["value"]])
+                st.caption(humanize_expression(recommendation_query))
+                render_rule_explanation(item["proof_tree"], item["used_facts"])
                 proof_tree_view(item["proof_tree"])
     st.markdown("#### Chẩn đoán và thông tin cần bổ sung")
     if not result["diagnoses"]:
         st.caption("Không suy ra được chẩn đoán cụ thể từ các facts đã nhập.")
     for item in result["diagnoses"]:
-        heading = f"Giả thuyết: {item['predicate']}" if item["hypothesis"] else item["predicate"]
+        diagnosis_query = f"{item['predicate']}({result['device_id']})"
+        heading = ("Giả thuyết: " if item["hypothesis"] else "") + humanize_expression(diagnosis_query)
         with st.expander(heading):
-            st.write("Rules: " + (", ".join(item["used_rules"]) or "Fact trực tiếp"))
-            st.write("Facts: " + (", ".join(item["used_facts"]) or "Không có"))
+            render_rule_explanation(item["proof_tree"], item["used_facts"])
             proof_tree_view(item["proof_tree"])
     with st.expander("Metrics và trạng thái từng truy vấn"):
-        st.json(result["execution"])
-        st.json(result.get("query_results", []))
+        render_metric_explanations(result.get("query_results", []))
+        with st.expander("Dữ liệu kỹ thuật đầy đủ"):
+            st.json(result["execution"])
+            st.json(result.get("query_results", []))
     _, download_col = st.columns([5, 1])
     with download_col:
         st.download_button(
@@ -230,18 +496,7 @@ def render_triage_result(result: dict[str, Any], key_prefix: str) -> None:
 
 
 def event_summary(event: dict[str, Any]) -> str:
-    fields = [f"**{event.get('event', 'EVENT')}**"]
-    for key, label in (("goal", "Goal"), ("outcome", "Kết quả"), ("rule_id", "Rule"),
-                       ("candidate", "Candidate"), ("reason", "Lý do"), ("message", "Chi tiết")):
-        if event.get(key) is not None:
-            fields.append(f"{label}: `{event[key]}`")
-    if event.get("substitution"):
-        fields.append(f"θ: `{json.dumps(event['substitution'], ensure_ascii=False)}`")
-    if event.get("used_facts"):
-        fields.append("Facts: " + ", ".join(f"`{fact}`" for fact in event["used_facts"]))
-    if event.get("used_rules"):
-        fields.append("Rules: " + ", ".join(f"`{rule}`" for rule in event["used_rules"]))
-    return "  ·  ".join(fields)
+    return humanize_event(event)
 
 
 if "triage_result" not in st.session_state:
@@ -647,23 +902,26 @@ elif area == "Inference Playground":
         status_col.metric("Trạng thái", result["status"])
         time_col.metric("Thời gian suy luận", f"{result['execution']['time_ms']} ms")
         answer_col.metric("Số substitution", len(result.get("answers", [])))
-        st.markdown(f"**Query:** `{result['query']}` · **Chiến lược:** {result['strategy'].upper()}")
+        st.markdown(f"**Mục tiêu:** {humanize_expression(result['query'])} · **Chiến lược:** {result['strategy'].upper()}")
         if result["status"] == "TIMEOUT": st.warning(result.get("error", {}).get("message", "Inference đạt giới hạn."))
         elif result["status"] == "PROVED":
             for i, answer in enumerate(result["answers"], 1):
-                with st.expander(f"Substitution {i}: {answer['substitution'] or '∅'}", expanded=True):
-                    st.write("Facts: " + (", ".join(answer["used_facts"]) or "Không có"))
-                    st.write("Rules: " + (", ".join(answer["used_rules"]) or "Không có"))
-                    proof_tree_view(answer["proof_tree"])
+                with st.expander(f"Đáp án {i} · {humanize_substitution(answer['substitution'])}", expanded=True):
+                    render_rule_explanation(answer["proof_tree"], answer["used_facts"])
+                    with st.expander("Cây chứng minh chi tiết"):
+                        proof_tree_view(answer["proof_tree"])
         else: st.info("UNKNOWN · Không có chứng minh trong Knowledge Base hiện tại.")
-        with st.expander("Metrics suy luận"): st.json(result["execution"]["metrics"])
+        with st.expander("Hiệu năng và ý nghĩa chỉ số"):
+            render_metric_explanations([result])
+            st.caption("Metrics kỹ thuật: " + json.dumps(result["execution"]["metrics"], ensure_ascii=False))
 
 
 @st.fragment(run_every=1)
 def render_replay(replay: dict) -> None:
     events = replay.get("trace", [])
     answers = replay.get("answers", [])
-    st.markdown(f"**Query:** `{replay['query']}` · **Thuật toán:** {replay['strategy'].upper()} · **Kết quả:** {replay['status']}")
+    status_labels = {"PROVED": "Đã chứng minh", "UNKNOWN": "Chưa tìm thấy chứng minh", "TIMEOUT": "Đạt giới hạn thời gian", "OUT_OF_MEMORY": "Vượt giới hạn bộ nhớ"}
+    st.markdown(f"**Mục tiêu:** {humanize_expression(replay['query'])}  \n**Thuật toán:** {replay['strategy'].upper()} · **Kết quả:** {status_labels.get(replay['status'], replay['status'])}")
     if not events:
         st.info("Kết quả này không có event trace được ghi nhận; không có bước replay để hiển thị.")
         return
@@ -690,11 +948,22 @@ def render_replay(replay: dict) -> None:
     st.progress((step + 1) / len(events), text=f"Bước {step + 1}/{len(events)}")
     current = events[st.session_state.replay_step]
     st.markdown("### Sự kiện hiện tại")
-    st.markdown(event_summary(current))
+    st.caption(current.get("event", "Sự kiện").replace("_", " ").title())
+    st.write(humanize_event(current))
     detail_left, detail_right = st.columns(2)
     with detail_left:
-        st.markdown("#### Facts và rules của sự kiện")
-        st.json({key: current.get(key) for key in ("candidate", "rule_id", "substitution", "used_facts", "used_rules", "reason") if key in current} or {"chi_tiet": "Event không có trường facts/rules riêng."})
+        st.markdown("#### Căn cứ và phép thế")
+        if current.get("candidate"):
+            st.markdown("**Ứng viên / điều kiện**")
+            render_humanized_facts([part.strip() for part in str(current["candidate"]).split(" & ") if part.strip()])
+        if current.get("rule_id"):
+            st.markdown(f"**Rule {current['rule_id']}**")
+            st.caption(RULE_EXPLANATIONS.get(current["rule_id"], "Luật được dùng để kiểm tra mục tiêu."))
+        if current.get("substitution"):
+            st.markdown("**Thay thế biến**")
+            st.write(humanize_substitution(current["substitution"]))
+        if current.get("message") or current.get("reason"):
+            st.caption(current.get("message") or current.get("reason"))
     with detail_right:
         st.markdown("#### Proof Tree")
         matched = [answer for answer in answers if (not current.get("substitution") or answer.get("substitution") == current.get("substitution"))]
@@ -707,13 +976,20 @@ def render_replay(replay: dict) -> None:
     with st.expander("Toàn bộ trace", expanded=True):
         for i, event in enumerate(events):
             marker = "▶" if i == st.session_state.replay_step else "·"
-            st.markdown(f"{marker} **{i + 1}.** {event_summary(event)}")
+            st.markdown(f"{marker} **{i + 1}. {event.get('event', 'Sự kiện').replace('_', ' ').title()}** — {humanize_event(event)}")
+            if event.get("rule_id"):
+                st.caption(rule_title(event["rule_id"]))
+    with st.expander("Trace kỹ thuật gốc"):
+        st.json(events)
     if answers:
         with st.expander("Substitutions và bằng chứng của các đáp án"):
             for answer in answers:
-                st.write("**θ:**", answer.get("substitution", {}))
-                st.write("**Facts:**", answer.get("used_facts", []))
-                st.write("**Rules:**", answer.get("used_rules", []))
+                st.write("**Thay thế biến:**", humanize_substitution(answer.get("substitution", {})))
+                st.markdown("**Facts làm căn cứ**")
+                render_humanized_facts(answer.get("used_facts", []))
+                st.markdown("**Rules được áp dụng**")
+                for rule_id in answer.get("used_rules", []):
+                    st.markdown(f"- {rule_title(rule_id)}")
                 proof_tree_view(answer.get("proof_tree", {}))
 
 
