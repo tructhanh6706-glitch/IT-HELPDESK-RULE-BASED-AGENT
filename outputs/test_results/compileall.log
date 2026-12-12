@@ -1,4 +1,4 @@
-$ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe -m compileall -q src benchmarks tests scripts main.py
+$ C:\Users\ACER\AppData\Local\Programs\Python\Python314\python.exe -m compileall -q src benchmarks tests scripts main.py
 
 STDOUT
 

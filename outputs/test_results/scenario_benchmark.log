@@ -1,9 +1,9 @@
-$ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe benchmarks/run_benchmark.py
+$ C:\Users\ACER\AppData\Local\Programs\Python\Python314\python.exe benchmarks/run_benchmark.py
 
 STDOUT
 {
   "suite": "scenario_and_inference_validation",
-  "generated_at_utc": "2026-12-11T15:01:30.821853+00:00",
+  "generated_at_utc": "2026-12-12T10:53:31.728506+00:00",
   "ticket_scenarios": {
     "passed": 12,
     "total": 12,

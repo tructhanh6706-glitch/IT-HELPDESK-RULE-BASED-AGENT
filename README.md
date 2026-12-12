@@ -281,15 +281,16 @@ The system identifies a potential gateway issue, recommends restarting the route
 
 ## 6. Advanced Features and Planned Enhancements
 
-The following features improve usability and transparency. The CLI replay, FC/BC benchmark, and rule-based triage are implemented. A browser dashboard and a full Knowledge Base management interface remain future work.
+The following features improve usability and transparency. The CLI replay, FC/BC benchmark, rule-based triage, and Streamlit dashboard are implemented. A full interface for editing vocabulary and rules remains future work.
 
-### 6.1. Planned: Interactive IT Helpdesk Dashboard
+### 6.1. Implemented: Interactive IT Helpdesk Dashboard
 
 - Enter device identifiers, symptoms, and ticket information.
 - Select Forward Chaining or Backward Chaining.
 - Display potential diagnoses and troubleshooting recommendations.
 - Show inference execution states.
-- Provide an interactive interface for IT troubleshooting.
+- Inspect ticket history and download saved results.
+- Automatically save ticket observations and results to local history; manually review observations before adding them to reusable facts.
 
 ### 6.2. Implemented in CLI: Inference Replay
 
@@ -310,16 +311,14 @@ Compare both inference algorithms using the same Knowledge Base and query scenar
 - Measure Rule Activations.
 - Compare Attempted Unifications.
 - Measure execution time and memory consumption.
-- Save parity and performance comparisons as JSON, CSV, and Markdown reports; interactive visualization remains planned with the dashboard.
+- Save parity and performance comparisons as JSON, CSV, and Markdown reports; interactive benchmark visualization remains planned.
 
-### 6.4. Partial: Knowledge Base Management
+### 6.4. Partial: Additive Fact Persistence
 
-- View existing Facts and Rules.
-- Add new Facts.
-- Validate Rules before saving.
-- Detect unsafe Rules.
-- Update inference results after Knowledge Base changes.
-- Track the provenance of derived conclusions.
+- Ticket observations and analysis history are stored in `data/ticket_history.sqlite3`.
+- Saved observations are loaded into the working Knowledge Base for later GUI queries and triage.
+- The original `data/knowledge_base/predicates.json`, `facts.json`, and `rules.json` remain the base Knowledge Base and are not edited by the GUI.
+- Rules and vocabulary are read-only in the GUI; there is no full rule editor.
 
 ### 6.5. Implemented in CLI: Smart Ticket Triage
 
@@ -535,11 +534,20 @@ Launch the Streamlit GUI:
 streamlit run app.py
 ```
 
-The GUI is organized into four areas: **Dashboard** (Knowledge Base totals and system status),
-**Smart Ticket Triage** (ticket observations and FC/BC strategy selection),
-**Inference Playground** (interactive Horn queries), and **Inference Replay & Explanation**
-(step controls backed by the real inference trace, proof tree, substitutions, facts, and rules).
-Replay becomes available after running a triage or playground query.
+The GUI has a sidebar for **Dashboard**, **Smart Ticket Triage**,
+**Inference Playground**, and **Inference Replay & Explanation**. Smart Ticket Triage contains
+the ticket form, history, and a review screen for reusable facts.
+Ticket IDs are generated sequentially as `T1`, `T2`, `T3`, … and shown before submission.
+Ticket observations and results are stored in `data/ticket_history.sqlite3`. Observations enter
+the reusable Knowledge Base only after a person reviews and approves them in **Facts dùng lại**.
+Only approved add-on facts are loaded for later queries. The source JSON files for predicates,
+base facts, and rules are not modified. Replay uses real traces from current and saved queries.
+Each ticket analysis also includes the base JSON facts. Ticket observations are added to this
+working set; they do not replace or retract base facts for the same device. If a device has
+conflicting observations in the base KB and ticket, the GUI warns about the conflict and labels
+proof facts by source. Both remain available to the rules; the app does not automatically choose
+which fact is correct. Sample `Ticket(...)` facts are excluded from triage to avoid collisions
+with auto-generated ticket IDs, but remain available in the inference playground.
 
 Triage a ticket and include its observations as ground facts:
 

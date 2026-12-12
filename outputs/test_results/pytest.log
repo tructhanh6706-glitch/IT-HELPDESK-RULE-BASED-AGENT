@@ -1,6 +1,7 @@
-$ C:\Github\IT-HELPDESK-RULE-BASED-AGENT\.venv\Scripts\python.exe -m pytest -q
+$ C:\Users\ACER\AppData\Local\Programs\Python\Python314\python.exe -m pytest -q
 
 STDOUT
-..................................................................................................................            [100%]
+............................................................ [ 52%]
+.......................................................           [100%]
 
 STDERR
