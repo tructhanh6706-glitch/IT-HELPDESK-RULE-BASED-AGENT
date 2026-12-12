@@ -31,18 +31,20 @@ st.markdown("""
 <style>
 :root { --ink:#193653; --muted:#5f7185; --blue:#2457d6; --line:#d8e2ec; }
 html, body, [class*="css"] {font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink);}
-.stApp {background:#f8faff;}
-.block-container {max-width:1320px;padding-top:1.6rem;padding-bottom:3.5rem;}
-.hero {position:relative;overflow:hidden;padding:1.55rem 2rem;border:1px solid #1948bd;border-left:5px solid #173fa5;border-radius:16px;
-  background:#2457d6;color:#fff;
-  box-shadow:0 10px 26px rgba(36,87,214,.2);margin:0 0 1.05rem;}
-.hero:before {content:"RULE-BASED SUPPORT  /  KNOWLEDGE SYSTEM";display:block;margin-bottom:.55rem;color:#dbe7ff;font-size:.68rem;font-weight:750;letter-spacing:.13em;}
-.hero:after {content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:6%;top:-120px;background:rgba(255,255,255,.12);}
-.hero h1 {font-size:2.05rem;font-weight:760;letter-spacing:-.04em;color:#fff;margin:0 0 .35rem;text-shadow:0 1px 1px rgba(12,39,103,.16);}
-.hero p {color:#edf3ff;margin:0;font-size:1rem;}
-h2,h3 {color:#2c3d52;letter-spacing:-.02em;}
-div[data-testid="stMetric"] {border:1px solid #d8e2ec;border-top:3px solid #6e93bf;border-radius:13px;padding:15px 17px;background:#fff;
-  box-shadow:0 5px 16px rgba(35,68,106,.055);min-height:112px;}
+.stApp {background:linear-gradient(180deg,#f2f6fc 0,#f8faff 260px,#f8faff 100%);}
+.block-container {max-width:1320px;padding-top:1.8rem;padding-bottom:4rem;}
+.hero {position:relative;isolation:isolate;overflow:hidden;padding:1.9rem 2.15rem;border:1px solid #2857ae;border-left:5px solid #123782;border-radius:20px;
+  background:linear-gradient(118deg,#173d82 0%,#2457d6 58%,#3678dc 100%);color:#fff;
+  box-shadow:0 14px 34px rgba(28,70,145,.18);margin:0 0 1.3rem;}
+.hero:before {content:"RULE-BASED SUPPORT  /  KNOWLEDGE SYSTEM";display:block;margin-bottom:.7rem;color:#dbe7ff;font-size:.68rem;font-weight:750;letter-spacing:.14em;}
+.hero:after {content:"";position:absolute;z-index:-1;width:250px;height:250px;border-radius:50%;right:5%;top:-150px;background:rgba(255,255,255,.13);box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 65px rgba(255,255,255,.025);}
+.hero h1 {font-size:2.2rem;font-weight:760;letter-spacing:-.045em;color:#fff;margin:0 0 .45rem;text-shadow:0 1px 1px rgba(12,39,103,.16);}
+.hero p {color:#edf3ff;margin:0;font-size:1rem;line-height:1.55;max-width:760px;}
+h2,h3 {color:#2c3d52;letter-spacing:-.025em;}
+div[data-testid="stSubheader"] {padding-top:.2rem;}
+div[data-testid="stMetric"] {border:1px solid #d8e2ec;border-top:3px solid #6e93bf;border-radius:15px;padding:16px 18px;background:rgba(255,255,255,.94);
+  box-shadow:0 6px 18px rgba(35,68,106,.06);min-height:112px;transition:transform .16s ease,box-shadow .16s ease;}
+div[data-testid="stMetric"]:hover {transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,68,106,.10);}
 div[data-testid="stMetric"] label {color:#58718a;font-weight:650;}
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {color:#193653;font-weight:760;font-size:1.9rem;}
 div[data-testid="stSegmentedControl"] {margin:.15rem 0 1.25rem;width:100%;max-width:none;}
@@ -78,6 +80,14 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]
 .fact-count-card-value {margin-top:.35rem;color:#193653;font-size:1.8rem;font-weight:760;line-height:1.15;}
 .strategy-card h3 {font-size:1.16rem;margin:0 0 .55rem;color:#2a4055;}
 .strategy-card p {line-height:1.65;color:#53677b;margin:0;}
+.status-card {height:100%;min-height:112px;display:flex;align-items:center;gap:.8rem;padding:1rem 1.15rem;border:1px solid #d7e7dd;border-radius:15px;
+  background:linear-gradient(145deg,#fff,#f3faf6);box-shadow:0 6px 18px rgba(35,68,106,.05);}
+.status-card.error {border-color:#f0d6d6;background:linear-gradient(145deg,#fff,#fff6f5);}
+.status-dot {width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 5px rgba(34,160,107,.12);}
+.status-card.error .status-dot {background:#d92d20;box-shadow:0 0 0 5px rgba(217,45,32,.10);}
+.status-label {font-weight:750;color:#24543e;font-size:.96rem;}
+.status-card.error .status-label {color:#8f2924;}
+.status-detail {color:#64778a;font-size:.8rem;margin-top:.2rem;}
 div[data-testid="stRadio"] [role="radiogroup"] {gap:.4rem;}
 div[data-testid="stForm"] {background:rgba(255,255,255,.88);border:1px solid #e5eaf0;border-radius:20px;padding:1.25rem 1.3rem;}
 div[data-testid="stForm"]:has(input[placeholder="DNSLookupFailed(PC06)"]) {height:186px;box-sizing:border-box;}
@@ -85,7 +95,7 @@ div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea,
 div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
 div[data-testid="stMultiSelect"] [data-baseweb="select"] > div {border-radius:10px!important;border-color:#cbd8e9!important;background:#fff!important;}
 div[data-testid="stCheckbox"] label p {color:#45566b;}
-div[data-testid="stButton"] button, div[data-testid="stDownloadButton"] button {border-radius:8px;border:1px solid #cedbe2;background:#fff;color:#354e64;font-weight:650;min-height:40px;transition:all .16s ease;}
+div[data-testid="stButton"] button, div[data-testid="stDownloadButton"] button {border-radius:10px;border:1px solid #cedbe2;background:#fff;color:#354e64;font-weight:650;min-height:42px;transition:all .16s ease;}
 div[data-testid="stButton"] button:hover, div[data-testid="stDownloadButton"] button:hover {border-color:#8aa9ce;color:#244f7f;background:#f0f5fb;}
 div[data-testid="stDownloadButton"] button {background:#2457d6;border-color:#2457d6;color:#fff;}
 div[data-testid="stDownloadButton"] button:hover {background:#1946bd;border-color:#1946bd;color:#fff;}
@@ -95,6 +105,13 @@ div[data-testid="stExpander"] {border:1px solid #dfe6ec;border-radius:12px;backg
 div[data-testid="stAlert"] {border-radius:10px;}
 div[data-testid="stCaptionContainer"] p {color:#536b83!important;opacity:1;}
 hr {border-color:#e8edf1;}
+@media (max-width:700px) {
+  .block-container {padding:1rem 1rem 2.5rem;}
+  .hero {padding:1.35rem 1.25rem;border-radius:16px;}
+  .hero h1 {font-size:1.7rem;}
+  .hero:after {right:-25%;}
+  div[role="radiogroup"]:has([role="radio"]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
 </style>
 """, unsafe_allow_html=True)
 
