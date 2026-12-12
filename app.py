@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import html
 import re
 import sys
 from pathlib import Path
@@ -91,6 +92,16 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]
 .replay-event {border-top:3px solid #2457d6;background:#fff;}
 .replay-step-number {display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#eaf1ff;color:#2457d6;font-size:1.1rem;font-weight:800;}
 .replay-trace-copy {line-height:1.55;overflow-wrap:anywhere;}
+.fact-submissions-wrap {overflow-x:auto;border:1px solid #d8e2ec;border-radius:12px;background:#fff;}
+.fact-submissions-table {width:100%;border-collapse:collapse;background:#fff;color:#111827;font-size:.9rem;}
+.fact-submissions-table th,.fact-submissions-table td {padding:.72rem .82rem;border-bottom:1px solid #e5eaf0;text-align:left;vertical-align:top;}
+.fact-submissions-table th {background:#fff;color:#111827;font-weight:700;white-space:nowrap;}
+.fact-submissions-table tr:last-child td {border-bottom:0;}
+.fact-status {display:inline-block;padding:.22rem .58rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;}
+.fact-status.pending {background:#fff2c7;color:#795500;}
+.fact-status.rejected {background:#fde8ef;color:#a42d51;}
+.fact-status.approved {background:#e4f5e9;color:#17663c;}
+.fact-table-muted {color:#65758a;}
 .fact-count-card {display:flex;width:100%!important;max-width:none;box-sizing:border-box;height:186px;flex-direction:column;justify-content:center;gap:.45rem;padding:1rem 1.1rem;border:1px solid #d8e2ec;border-radius:12px;background:#fff;}
 .fact-count-item {display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#52677e;font-size:.82rem;line-height:1.1;}
 .fact-count-item.total {padding-bottom:.45rem;border-bottom:1px solid #e7edf5;color:#193653;font-weight:700;}
@@ -396,6 +407,32 @@ def render_humanized_facts(facts: list[str]) -> None:
         return
     for fact in facts:
         st.markdown(f"- {humanize_expression(fact)}")
+
+
+def render_submitted_facts_table(items: list[dict[str, Any]], status_labels: dict[str, str]) -> None:
+    status_classes = {"PENDING": "pending", "REJECTED": "rejected", "APPROVED": "approved"}
+    rows = []
+    for item in items:
+        raw_status = item.get("status", "")
+        status_class = status_classes.get(raw_status, "pending")
+        reason = item.get("rejection_reason") or "—"
+        rows.append(
+            "<tr>"
+            f"<td>{html.escape(str(item.get('fact', '')))}</td>"
+            f"<td>{html.escape(', '.join(item.get('source_ticket_ids', [])) or 'Nhập thủ công')}</td>"
+            f"<td>{html.escape(str(item.get('created_at', '')))}</td>"
+            f"<td><span class='fact-status {status_class}'>{html.escape(status_labels.get(raw_status, raw_status))}</span></td>"
+            f"<td class='fact-table-muted'>{html.escape(str(reason))}</td>"
+            "</tr>"
+        )
+    headers = ("Fact", "Nguồn", "Gửi lúc", "Trạng thái", "Lý do từ chối")
+    head = "".join(f"<th>{html.escape(label)}</th>" for label in headers)
+    st.markdown(
+        "<div class='fact-submissions-wrap'><table class='fact-submissions-table'>"
+        f"<thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody>"
+        "</table></div>",
+        unsafe_allow_html=True,
+    )
 
 
 def render_metric_explanations(query_results: list[dict[str, Any]]) -> None:
@@ -775,16 +812,7 @@ elif area == "Smart Ticket Triage":
             if submitted_facts:
                 status_labels = {"PENDING": "Chờ duyệt", "APPROVED": "Được duyệt", "REJECTED": "Bị từ chối"}
                 st.markdown("#### Danh sách Facts đã gửi")
-                st.dataframe(
-                    [{
-                        "Fact": item["fact"],
-                        "Nguồn": ", ".join(item["source_ticket_ids"]) or "Nhập thủ công",
-                        "Gửi lúc": item["created_at"],
-                        "Trạng thái": status_labels.get(item["status"], item["status"]),
-                        "Lý do từ chối": item["rejection_reason"],
-                    } for item in submitted_facts],
-                    use_container_width=True, hide_index=True,
-                )
+                render_submitted_facts_table(submitted_facts, status_labels)
             else:
                 st.info("Chưa có fact nào được gửi.")
         else:
