@@ -45,6 +45,15 @@ div[data-testid="stMetric"] {border:1px solid #d8e2ec;border-top:3px solid #6e93
   box-shadow:0 5px 16px rgba(35,68,106,.055);min-height:112px;}
 div[data-testid="stMetric"] label {color:#58718a;font-weight:650;}
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {color:#193653;font-weight:760;font-size:1.9rem;}
+.system-status-card {display:flex;align-items:center;gap:13px;box-sizing:border-box;min-height:112px;padding:15px 17px;
+  border:1px solid #dcefe5;border-radius:13px;background:#f4fbf7;box-shadow:0 5px 16px rgba(35,68,106,.045);}
+.system-status-card.error {border-color:#f2dfe5;background:#fff7f9;}
+.system-status-dot {flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#20a879;box-shadow:0 0 0 5px #e0f3e9;}
+.system-status-card.error .system-status-dot {background:#d95778;box-shadow:0 0 0 5px #fde8ee;}
+.system-status-title {color:#285b48;font-size:.9rem;font-weight:750;line-height:1.35;}
+.system-status-card.error .system-status-title {color:#9b4059;}
+.system-status-subtitle {margin-top:4px;color:#658071;font-size:.72rem;line-height:1.4;}
+.system-status-card.error .system-status-subtitle {color:#987380;}
 div[data-testid="stSegmentedControl"] {margin:.15rem 0 1.25rem;width:100%;max-width:none;}
 div[data-testid="stSegmentedControl"] > div {width:100%;max-width:none;}
 div[data-testid="stSegmentedControl"] [role="radiogroup"] {gap:.4rem!important;padding:.35rem!important;background:#fff!important;
@@ -56,7 +65,7 @@ div[data-testid="stSegmentedControl"] [role="radio"]:hover {background:#f8fbff!i
 div[data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
 div[data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {background:#2457d6!important;border-color:#2457d6!important;
   color:#fff!important;box-shadow:0 2px 7px rgba(42,65,85,.12)!important;}
-div.st-key-triage_nav {padding:.35rem!important;background:#e8eff8;border:1px solid #d2deec;border-radius:12px;}
+div.st-key-triage_nav {padding:.35rem!important;background:#fff;border:1px solid #d2deec;border-radius:12px;}
 div.st-key-triage_nav [data-testid="stButton"] button {min-height:44px;border-radius:8px;border-color:transparent;}
 div.st-key-triage_nav [data-testid="stButton"] button[kind="secondary"] {background:transparent;color:#47617e;box-shadow:none;}
 div.st-key-triage_nav [data-testid="stButton"] button[kind="secondary"]:hover {background:#dce7f5;border-color:#dce7f5;color:#244f86;}
@@ -170,7 +179,13 @@ def render_triage_result(result: dict[str, Any], key_prefix: str) -> None:
     metrics[0].metric("Đội hỗ trợ", len(result["assignments"]))
     metrics[1].metric("Chẩn đoán", len(result["diagnoses"]))
     metrics[2].metric("Đề xuất", len(result["recommendations"]))
-    st.write("**Triệu chứng:** " + (" · ".join(f"`{item}`" for item in result["observations"]) or "Chưa nhập"))
+    with st.container(border=True):
+        st.markdown("**Triệu chứng ghi nhận**")
+        observations = result.get("observations", [])
+        if observations:
+            st.markdown("\n".join(f"- `{item}`" for item in observations))
+        else:
+            st.caption("Chưa ghi nhận triệu chứng.")
     left, right = st.columns(2)
     with left:
         st.markdown("#### Nhóm phụ trách")
@@ -294,7 +309,17 @@ if area == "Dashboard":
     cols[1].metric("Facts", len(current_facts))
     cols[2].metric("Rules", len(rule_data.get("rules", [])))
     cols[3].metric("Ticket đã xử lý", APP_STATE.ticket_run_count())
-    cols[4].metric("Trạng thái hệ thống", "ONLINE" if not kb_load_error else "ERROR")
+    system_status_class = "error" if kb_load_error else "online"
+    system_status_title = "Có lỗi hệ thống" if kb_load_error else "Đang hoạt động"
+    system_status_subtitle = "Knowledge Base chưa sẵn sàng" if kb_load_error else "Knowledge Base sẵn sàng"
+    cols[4].markdown(
+        f"<div class='system-status-card {system_status_class}'>"
+        "<span class='system-status-dot'></span><div>"
+        f"<div class='system-status-title'>{system_status_title}</div>"
+        f"<div class='system-status-subtitle'>{system_status_subtitle}</div>"
+        "</div></div>",
+        unsafe_allow_html=True,
+    )
     if status_text:
         st.error(status_text)
     st.markdown("### Bộ máy suy luận")
@@ -429,8 +454,7 @@ elif area == "Smart Ticket Triage":
             )
             stored = APP_STATE.get_ticket_run(selected_run_id)
             if stored:
-                st.caption(f"Ngày lưu: {stored['created_at']} · Triệu chứng: "
-                           + (", ".join(stored["observations"]) or "Không có"))
+                st.caption(f"Ngày lưu: {stored['created_at']} · Trạng thái: {stored['status']}")
                 if stored["status"] == "FAILED":
                     st.error(f"Ticket xử lý thất bại: {stored['result'].get('error', 'Không rõ nguyên nhân.')}")
                 elif stored["status"] == "PROCESSING":
