@@ -56,18 +56,11 @@ div[data-testid="stSegmentedControl"] [role="radio"]:hover {background:#f8fbff!i
 div[data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
 div[data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {background:#2457d6!important;border-color:#2457d6!important;
   color:#fff!important;box-shadow:0 2px 7px rgba(42,65,85,.12)!important;}
-div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radiogroup"] {
-  gap:.4rem!important;padding:.35rem!important;background:#e8eff8!important;
-  border:1px solid #d2deec!important;border-radius:12px!important;}
-div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"] {
-  border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;
-  color:#47617e!important;min-height:44px!important;}
-div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"]:hover {
-  background:#dce7f5!important;color:#244f86!important;}
-div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],
-div.st-key-triage_section [data-testid="stSegmentedControl"] [role="radio"][data-selected="true"] {
-  background:#2457d6!important;border-color:#2457d6!important;color:#fff!important;
-  box-shadow:0 2px 7px rgba(42,65,85,.14)!important;}
+div.st-key-triage_nav {padding:.35rem!important;background:#e8eff8;border:1px solid #d2deec;border-radius:12px;}
+div.st-key-triage_nav [data-testid="stButton"] button {min-height:44px;border-radius:8px;border-color:transparent;}
+div.st-key-triage_nav [data-testid="stButton"] button[kind="secondary"] {background:transparent;color:#47617e;box-shadow:none;}
+div.st-key-triage_nav [data-testid="stButton"] button[kind="secondary"]:hover {background:#dce7f5;border-color:#dce7f5;color:#244f86;}
+div.st-key-triage_nav [data-testid="stButton"] button[kind="primary"] {background:#2457d6;border-color:#2457d6;color:#fff;box-shadow:0 2px 7px rgba(42,65,85,.14);}
 section[data-testid="stSidebar"] {border-right:1px solid #e1e8f2;background:#fff;}
 section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:1.1rem;}
 .sidebar-brand {display:flex;align-items:center;gap:.75rem;padding:.25rem .4rem 1.15rem;margin-bottom:.55rem;border-bottom:1px solid #edf1f7;}
@@ -328,12 +321,21 @@ elif area == "Smart Ticket Triage":
     parser, observation_definitions, _ = make_parser()
     unary_observations = [p for p in observation_definitions if p.get("arity") == 1]
     multi_observations = [p for p in observation_definitions if p.get("arity", 0) > 1]
-    triage_section = st.segmented_control(
-        "Nhóm chức năng ticket",
-        ["Phân tích ticket", "Lịch sử", "Quản trị KB"],
-        default="Phân tích ticket", label_visibility="collapsed", width="stretch",
-        key="triage_section",
-    )
+    triage_sections = ["Phân tích ticket", "Lịch sử", "Quản trị KB"]
+    if st.session_state.get("triage_section_selected") not in triage_sections:
+        st.session_state.triage_section_selected = triage_sections[0]
+    with st.container(key="triage_nav"):
+        triage_columns = st.columns(3, gap="small")
+        for index, section in enumerate(triage_sections):
+            if triage_columns[index].button(
+                section,
+                key=f"triage_nav_{index}",
+                type="primary" if st.session_state.triage_section_selected == section else "secondary",
+                width="stretch",
+            ):
+                st.session_state.triage_section_selected = section
+                st.rerun()
+    triage_section = st.session_state.triage_section_selected
     if triage_section == "Phân tích ticket":
         st.caption("Nhập dữ liệu ticket, chọn observation đã xác nhận và chiến lược suy luận.")
         with st.form("ticket_triage_form", border=True):
