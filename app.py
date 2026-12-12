@@ -445,97 +445,136 @@ elif area == "Smart Ticket Triage":
                     render_triage_result(stored["result"], f"history_{selected_run_id}")
 
     elif triage_section == "Quản trị KB":
-        st.caption(
-            "Triệu chứng ticket được tự lưu riêng trong Lịch sử và tự đưa vào hàng chờ. "
-            "Chỉ facts được duyệt mới được dùng chung trong các lần suy luận tiếp theo."
+        kb_interface = st.segmented_control(
+            "Giao diện Knowledge Base", ["KB người dùng", "KB Admin"],
+            default="KB người dùng", label_visibility="collapsed", width="stretch",
+            key="kb_interface_mode",
         )
-        review_notice = st.session_state.pop("fact_review_notice", None)
-        if review_notice:
-            st.success(review_notice)
-        fact_form_col, fact_count_col = st.columns([3.5, 1], gap="large", vertical_alignment="center")
-        with fact_form_col:
-            with st.form("reusable_fact_form", border=True):
-                fact_expression = st.text_input(
-                    "Fact ground", placeholder="DNSLookupFailed(PC06)",
-                    help="Nhập predicate có sẵn trong vocabulary, chỉ dùng constants, không dùng biến.",
-                )
-                add_fact_submitted = st.form_submit_button("Lưu fact", type="primary")
-        if add_fact_submitted:
-            try:
-                fact = parser.parse_fact(fact_expression.strip())
-                if not fact.is_ground:
-                    raise ValueError("Fact phải ground, không được chứa biến.")
-                canonical_fact = format_predicate(fact)
-                was_added = APP_STATE.submit_fact(canonical_fact)
-                if was_added:
-                    st.success(f"Đã gửi fact để chờ duyệt: {canonical_fact}. Fact chưa được dùng trong suy luận.")
-                else:
-                    st.info(f"Fact này đã được gửi hoặc đã tồn tại với trạng thái khác: {canonical_fact}")
-            except Exception as exc:
-                st.error(str(exc))
-        with fact_count_col:
-            fact_counts = APP_STATE.fact_status_counts()
-            st.markdown(
-                "<div class='fact-count-card'>"
-                f"<div class='fact-count-item total'><span>Tổng đã gửi</span><span class='fact-count-value'>{fact_counts['total']}</span></div>"
-                f"<div class='fact-count-item'><span>Được duyệt</span><span class='fact-count-value'>{fact_counts['approved']}</span></div>"
-                f"<div class='fact-count-item'><span>Chờ duyệt</span><span class='fact-count-value'>{fact_counts['pending']}</span></div>"
-                f"<div class='fact-count-item'><span>Bị từ chối</span><span class='fact-count-value'>{fact_counts['rejected']}</span></div>"
-                "</div>",
-                unsafe_allow_html=True,
+        if kb_interface == "KB người dùng":
+            st.caption(
+                "Gửi fact để quản trị viên xem xét. Triệu chứng ticket cũng tự động xuất hiện trong danh sách này."
             )
-        reusable_facts = APP_STATE.list_facts()
-        pending_facts = APP_STATE.list_pending_facts()
-        if pending_facts:
-            st.markdown("#### Danh sách Facts đã gửi")
-            for index, item in enumerate(pending_facts):
-                fact_col, source_col, approve_col, reject_col = st.columns(
-                    [4, 2.1, 1, 1], vertical_alignment="center"
+            fact_form_col, fact_count_col = st.columns([3.5, 1], gap="large", vertical_alignment="center")
+            with fact_form_col:
+                with st.form("reusable_fact_form", border=True):
+                    fact_expression = st.text_input(
+                        "Fact ground", placeholder="DNSLookupFailed(PC06)",
+                        help="Nhập predicate có sẵn trong vocabulary, chỉ dùng constants, không dùng biến.",
+                    )
+                    add_fact_submitted = st.form_submit_button("Lưu fact", type="primary")
+            if add_fact_submitted:
+                try:
+                    fact = parser.parse_fact(fact_expression.strip())
+                    if not fact.is_ground:
+                        raise ValueError("Fact phải ground, không được chứa biến.")
+                    canonical_fact = format_predicate(fact)
+                    was_added = APP_STATE.submit_fact(canonical_fact)
+                    if was_added:
+                        st.success(f"Đã gửi fact để chờ duyệt: {canonical_fact}. Fact chưa được dùng trong suy luận.")
+                    else:
+                        st.info(f"Fact này đã được gửi hoặc đã tồn tại với trạng thái khác: {canonical_fact}")
+                except Exception as exc:
+                    st.error(str(exc))
+            with fact_count_col:
+                fact_counts = APP_STATE.fact_status_counts()
+                st.markdown(
+                    "<div class='fact-count-card'>"
+                    f"<div class='fact-count-item total'><span>Tổng đã gửi</span><span class='fact-count-value'>{fact_counts['total']}</span></div>"
+                    f"<div class='fact-count-item'><span>Được duyệt</span><span class='fact-count-value'>{fact_counts['approved']}</span></div>"
+                    f"<div class='fact-count-item'><span>Chờ duyệt</span><span class='fact-count-value'>{fact_counts['pending']}</span></div>"
+                    f"<div class='fact-count-item'><span>Bị từ chối</span><span class='fact-count-value'>{fact_counts['rejected']}</span></div>"
+                    "</div>",
+                    unsafe_allow_html=True,
                 )
-                fact_col.markdown(f"`{item['fact']}`")
-                sources = item["source_ticket_ids"]
-                source_label = ", ".join(sources) if sources else "Nhập thủ công"
-                source_col.caption(f"Nguồn: {source_label} · {item['created_at']}")
-                if approve_col.button(
-                    "Duyệt", type="primary", key=f"approve_fact_{index}", width="stretch"
-                ):
-                    if APP_STATE.approve_fact(item["fact"]):
-                        st.session_state.fact_review_notice = f"Đã duyệt fact {item['fact']}; fact sẽ được dùng trong suy luận tiếp theo."
-                        st.rerun()
-                if reject_col.button(
-                    "Từ chối", key=f"reject_fact_{index}", width="stretch"
-                ):
-                    if APP_STATE.reject_fact(item["fact"]):
-                        st.session_state.fact_review_notice = f"Đã từ chối fact {item['fact']}; fact không được dùng trong suy luận."
-                        st.rerun()
-                st.divider()
-        else:
-            st.info("Chưa có fact nào chờ duyệt.")
-        if reusable_facts:
-            st.markdown("#### Facts đã được duyệt và đang dùng")
-            managed_facts = APP_STATE.list_managed_facts()
-            for index, item in enumerate(managed_facts):
-                fact_col, source_col, remove_col = st.columns(
-                    [5, 2.1, 1], vertical_alignment="center"
-                )
-                fact_col.markdown(f"`{item['fact']}`")
-                sources = item["source_ticket_ids"]
-                source_col.caption("Nguồn: " + (", ".join(sources) if sources else "Nhập thủ công"))
-                if remove_col.button(
-                    "Xóa", key=f"remove_approved_fact_{index}", width="stretch"
-                ):
-                    if APP_STATE.remove_managed_fact(item["fact"]):
-                        st.session_state.fact_review_notice = f"Đã xóa fact {item['fact']} khỏi KB dùng chung."
-                        st.rerun()
-                st.divider()
-        rejected_facts = APP_STATE.list_rejected_facts()
-        if rejected_facts:
-            with st.expander("Facts đã bị từ chối"):
+            submitted_facts = APP_STATE.list_submitted_facts()
+            if submitted_facts:
+                status_labels = {"PENDING": "Chờ duyệt", "APPROVED": "Được duyệt", "REJECTED": "Bị từ chối"}
+                st.markdown("#### Danh sách Facts đã gửi")
                 st.dataframe(
-                    [{"Fact": item["fact"], "Nguồn": ", ".join(item["source_ticket_ids"]) or "Nhập thủ công",
-                      "Gửi lúc": item["created_at"]} for item in rejected_facts],
+                    [{
+                        "Fact": item["fact"],
+                        "Nguồn": ", ".join(item["source_ticket_ids"]) or "Nhập thủ công",
+                        "Gửi lúc": item["created_at"],
+                        "Trạng thái": status_labels.get(item["status"], item["status"]),
+                        "Lý do từ chối": item["rejection_reason"],
+                    } for item in submitted_facts],
                     use_container_width=True, hide_index=True,
                 )
+            else:
+                st.info("Chưa có fact nào được gửi.")
+        else:
+            st.caption("Duyệt facts gửi bởi người dùng và observations thu thập từ ticket trước khi đưa vào KB dùng chung.")
+            review_notice = st.session_state.pop("fact_review_notice", None)
+            if review_notice:
+                st.success(review_notice)
+            pending_facts = APP_STATE.list_pending_facts()
+            if pending_facts:
+                st.markdown("#### Facts chờ duyệt")
+                reject_target = st.session_state.get("kb_reject_target")
+                for index, item in enumerate(pending_facts):
+                    fact_col, source_col, approve_col, reject_col = st.columns(
+                        [4, 2.1, 1, 1], vertical_alignment="center"
+                    )
+                    fact_col.markdown(f"`{item['fact']}`")
+                    sources = item["source_ticket_ids"]
+                    source_col.caption("Nguồn: " + (", ".join(sources) if sources else "Nhập thủ công"))
+                    if approve_col.button(
+                        "Duyệt", type="primary", key=f"approve_fact_{index}", width="stretch"
+                    ):
+                        if APP_STATE.approve_fact(item["fact"]):
+                            st.session_state.fact_review_notice = f"Đã duyệt fact {item['fact']}; fact sẽ được dùng trong suy luận tiếp theo."
+                            st.session_state.pop("kb_reject_target", None)
+                            st.rerun()
+                    if reject_col.button(
+                        "Từ chối", key=f"reject_fact_{index}", width="stretch"
+                    ):
+                        st.session_state.kb_reject_target = item["fact"]
+                        st.rerun()
+                    if reject_target == item["fact"]:
+                        reason = st.text_area(
+                            "Nguyên nhân từ chối", key=f"reject_reason_{index}",
+                            placeholder="Nêu lý do fact không phù hợp hoặc chưa đủ căn cứ.",
+                        )
+                        confirm_col, cancel_col = st.columns([1, 1])
+                        if confirm_col.button("Xác nhận từ chối", key=f"confirm_reject_{index}"):
+                            try:
+                                if APP_STATE.reject_fact(item["fact"], reason):
+                                    st.session_state.fact_review_notice = f"Đã từ chối fact {item['fact']}."
+                                    st.session_state.pop("kb_reject_target", None)
+                                    st.rerun()
+                            except ValueError as exc:
+                                st.error(str(exc))
+                        if cancel_col.button("Hủy", key=f"cancel_reject_{index}"):
+                            st.session_state.pop("kb_reject_target", None)
+                            st.rerun()
+                    st.divider()
+            else:
+                st.info("Chưa có fact nào chờ duyệt.")
+
+            managed_facts = APP_STATE.list_managed_facts()
+            if managed_facts:
+                st.markdown("#### Facts đã duyệt và đang dùng")
+                for index, item in enumerate(managed_facts):
+                    fact_col, source_col, remove_col = st.columns(
+                        [5, 2.1, 1], vertical_alignment="center"
+                    )
+                    fact_col.markdown(f"`{item['fact']}`")
+                    source_col.caption("Nguồn: " + (", ".join(item["source_ticket_ids"]) or "Nhập thủ công"))
+                    if remove_col.button("Xóa", key=f"remove_approved_fact_{index}", width="stretch"):
+                        if APP_STATE.remove_managed_fact(item["fact"]):
+                            st.session_state.fact_review_notice = f"Đã xóa fact {item['fact']} khỏi KB dùng chung."
+                            st.rerun()
+                    st.divider()
+
+            rejected_facts = APP_STATE.list_rejected_facts()
+            if rejected_facts:
+                with st.expander("Facts đã bị từ chối"):
+                    st.dataframe(
+                        [{"Fact": item["fact"], "Nguồn": ", ".join(item["source_ticket_ids"]) or "Nhập thủ công",
+                          "Gửi lúc": item["created_at"], "Nguyên nhân từ chối": item["rejection_reason"]}
+                         for item in rejected_facts],
+                        use_container_width=True, hide_index=True,
+                    )
 
 
 elif area == "Inference Playground":
