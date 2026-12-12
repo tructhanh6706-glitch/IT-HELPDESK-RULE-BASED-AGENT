@@ -704,15 +704,12 @@ elif area == "Smart Ticket Triage":
                 )
                 for item in history
             }
-            history_select, rerun_button, reuse_button = st.columns(
-                [5, 1.6, 1.5], vertical_alignment="bottom"
+            history_select, reuse_button = st.columns(
+                [6, 1.5], vertical_alignment="bottom"
             )
             selected_run_id = history_select.selectbox(
                 "Ticket đã lưu", list(labels), format_func=lambda run_id: labels[run_id],
                 key="ticket_history_selection", width="stretch",
-            )
-            rerun_clicked = rerun_button.button(
-                "Chạy lại ticket", type="primary", key="rerun_saved_ticket", width="stretch"
             )
             reuse_clicked = reuse_button.button(
                 "Dùng kết quả", key="reuse_saved_result", width="stretch",
@@ -725,27 +722,11 @@ elif area == "Smart Ticket Triage":
                     st.error(f"Ticket xử lý thất bại: {stored['result'].get('error', 'Không rõ nguyên nhân.')}")
                 elif stored["status"] == "PROCESSING":
                     st.info("Ticket đang được xử lý.")
-                elif rerun_clicked:
-                    try:
-                        observations = [parser.parse_fact(item) for item in stored["observations"]]
-                        triage = make_ticket_triage_service(parser, observation_definitions)
-                        rerun_result = triage.triage(
-                            stored["ticket_id"], stored["device_id"], observations,
-                            strategy=stored["strategy"],
-                        )
-                        APP_STATE.save_ticket_run(rerun_result)
-                        st.session_state.triage_result = rerun_result
-                        st.session_state.replay_step = 0
-                        st.success("Đã chạy lại và lưu thành một bản ghi lịch sử mới.")
-                        render_triage_result(rerun_result, f"rerun_{selected_run_id}")
-                    except Exception as exc:
-                        st.error(str(exc))
-                elif reuse_clicked:
-                    st.session_state.triage_result = stored["result"]
-                    st.session_state.replay_step = 0
-                    st.success("Đã chọn kết quả. Mở khu vực Inference Replay & Explanation để xem lại.")
-                    render_triage_result(stored["result"], f"history_{selected_run_id}")
                 else:
+                    if reuse_clicked:
+                        st.session_state.triage_result = stored["result"]
+                        st.session_state.replay_step = 0
+                        st.success("Đã chọn kết quả. Mở khu vực Inference Replay & Explanation để xem lại.")
                     render_triage_result(stored["result"], f"history_{selected_run_id}")
 
     elif triage_section == "Quản trị KB":
@@ -890,8 +871,41 @@ elif area == "Smart Ticket Triage":
 
 elif area == "Inference Playground":
     parser, _, predicates = make_parser()
+    playground_kb = load_kb_with_user_facts(parser)
+    predicate_types = {
+        item["name"]: item.get("argument_types", [])
+        for item in predicates if item.get("name")
+    }
+    device_facts: dict[str, list[str]] = {}
+    for fact in playground_kb.facts:
+        for index, term in enumerate(fact.args):
+            arg_types = predicate_types.get(fact.name, [])
+            if index < len(arg_types) and arg_types[index] == "DeviceID":
+                device_id = getattr(term, "value", None)
+                if device_id:
+                    device_facts.setdefault(device_id, []).append(format_predicate(fact))
+
+    device_ids = sorted(device_facts)
+    if device_ids:
+        default_device = "PC10" if "PC10" in device_ids else device_ids[0]
+        selected_device = st.selectbox(
+            "Thiết bị có dữ liệu trong Knowledge Base", device_ids,
+            index=device_ids.index(default_device), key="playground_device",
+            help="Danh sách được lấy từ facts mẫu và facts đã được admin duyệt.",
+        )
+        with st.expander(f"Facts hiện có cho {selected_device} · {len(device_facts[selected_device])}"):
+            st.code("\n".join(sorted(set(device_facts[selected_device]))), language="text")
+    else:
+        selected_device = ""
+        st.info("Knowledge Base hiện chưa có facts gắn với thiết bị nào.")
+
     with st.form("playground_form", border=True):
-        query_text = st.text_input("Query", value="Recommend(PC10, ?action)")
+        query_text = st.text_input(
+            "Query",
+            value=f"Recommend({selected_device}, ?action)" if selected_device else "",
+            key=f"playground_query_{selected_device or 'empty'}",
+            help="Bạn vẫn có thể sửa query hoặc nhập một truy vấn Horn khác.",
+        )
         method = st.radio("Thuật toán", ["forward", "backward"], horizontal=True, format_func=lambda x: "Forward Chaining" if x == "forward" else "Backward Chaining (SLD)")
         run_query = st.form_submit_button("Chạy truy vấn", type="primary")
     if run_query:
