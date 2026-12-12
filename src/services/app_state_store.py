@@ -95,6 +95,18 @@ class AppStateStore:
             ).fetchall()
         return [dict(row) for row in rows]
 
+    def fact_status_counts(self) -> dict[str, int]:
+        """Return total fact submissions and counts by review status."""
+        with self._connection() as connection:
+            row = connection.execute(
+                """SELECT COUNT(*) AS total,
+                          COUNT(CASE WHEN status = 'APPROVED' THEN 1 END) AS approved,
+                          COUNT(CASE WHEN status = 'PENDING' THEN 1 END) AS pending,
+                          COUNT(CASE WHEN status = 'REJECTED' THEN 1 END) AS rejected
+                   FROM reusable_facts"""
+            ).fetchone()
+        return {key: int(row[key]) for key in ("total", "approved", "pending", "rejected")}
+
     def save_ticket_run(self, result: dict[str, Any]) -> int:
         """Save the complete triage result and return its persistent history ID."""
         with self._connection() as connection:

@@ -26,6 +26,7 @@ Streamlit prints the local URL in the terminal and opens the application in a br
 
 - **Lịch sử** lists saved triage runs across app restarts. Selecting a run restores the saved result and makes it available to Inference Replay. **Chạy lại ticket này** runs the saved observations against the current project KB and reusable facts, then creates a new history entry.
 - **Quản trị KB** accepts a ground fact using an existing predicate in the vocabulary, for example `DNSLookupFailed(PC06)`. The parser checks syntax, vocabulary, and groundness. New GUI submissions are stored as **Chờ duyệt** and are excluded from inference; duplicate submissions are ignored.
+- The fact summary shows total submissions, approved, pending, and rejected counts. Approved facts are the only submitted facts included in inference; pending and rejected submissions remain excluded.
 - Approved shared facts are loaded into each new ticket KB and into the Playground's session KB. Ticket observations are saved automatically with their ticket history and are not added to shared facts. The current GUI has no approval action yet; pending facts require the future admin review workflow before use.
 - Runtime state is stored in `data/app_state/helpdesk.sqlite3` using Python's built-in SQLite support. The file is local and ignored by Git; copy it separately when backing up history and fact submissions.
 - The Dashboard's processed-ticket and fact counts include persistent records/facts.

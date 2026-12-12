@@ -73,9 +73,10 @@ section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]
 .strategy-card.fc {border-top:3px solid #5d86b5;}
 .strategy-card.bc {border-top:3px solid #8aa6c8;}
 .strategy-card .eyebrow {font-size:.69rem;text-transform:uppercase;letter-spacing:.11em;font-weight:750;color:#496b91;margin-bottom:.55rem;}
-.fact-count-card {display:flex;width:100%!important;max-width:none;box-sizing:border-box;height:186px;flex-direction:column;align-items:center;justify-content:center;padding:1rem .75rem;border:1px solid #d8e2ec;border-radius:12px;background:#fff;text-align:center;}
-.fact-count-card-label {color:#5f7185;font-size:.88rem;font-weight:600;}
-.fact-count-card-value {margin-top:.35rem;color:#193653;font-size:1.8rem;font-weight:760;line-height:1.15;}
+.fact-count-card {display:flex;width:100%!important;max-width:none;box-sizing:border-box;height:186px;flex-direction:column;justify-content:center;gap:.45rem;padding:1rem 1.1rem;border:1px solid #d8e2ec;border-radius:12px;background:#fff;}
+.fact-count-item {display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#52677e;font-size:.82rem;line-height:1.1;}
+.fact-count-item.total {padding-bottom:.45rem;border-bottom:1px solid #e7edf5;color:#193653;font-weight:700;}
+.fact-count-value {color:#193653;font-size:1rem;font-weight:760;}
 .strategy-card h3 {font-size:1.16rem;margin:0 0 .55rem;color:#2a4055;}
 .strategy-card p {line-height:1.65;color:#53677b;margin:0;}
 div[data-testid="stRadio"] [role="radiogroup"] {gap:.4rem;}
@@ -458,17 +459,20 @@ elif area == "Smart Ticket Triage":
             except Exception as exc:
                 st.error(str(exc))
         with fact_count_col:
+            fact_counts = APP_STATE.fact_status_counts()
             st.markdown(
                 "<div class='fact-count-card'>"
-                "<div class='fact-count-card-label'>Chờ duyệt</div>"
-                f"<div class='fact-count-card-value'>{len(APP_STATE.list_pending_facts())}</div>"
+                f"<div class='fact-count-item total'><span>Tổng đã gửi</span><span class='fact-count-value'>{fact_counts['total']}</span></div>"
+                f"<div class='fact-count-item'><span>Được duyệt</span><span class='fact-count-value'>{fact_counts['approved']}</span></div>"
+                f"<div class='fact-count-item'><span>Chờ duyệt</span><span class='fact-count-value'>{fact_counts['pending']}</span></div>"
+                f"<div class='fact-count-item'><span>Bị từ chối</span><span class='fact-count-value'>{fact_counts['rejected']}</span></div>"
                 "</div>",
                 unsafe_allow_html=True,
             )
         reusable_facts = APP_STATE.list_facts()
         pending_facts = APP_STATE.list_pending_facts()
         if pending_facts:
-            st.markdown("#### Facts đang chờ duyệt")
+            st.markdown("#### Danh sách Facts đã gửi")
             st.dataframe(
                 [{"Fact": item["fact"], "Gửi lúc": item["created_at"], "Trạng thái": "Chờ duyệt"}
                  for item in pending_facts],
